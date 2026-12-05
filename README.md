@@ -14,14 +14,28 @@ When you see `Logged in as ...` in the window, type `/` in your server and you'l
 
 Close the window (or press Ctrl+C) to stop the bot.
 
-## Commands included
+## Using commands
 
-| Command | What it does |
-|---|---|
-| `/ping` | Replies with the bot's latency |
-| `/hello` | Greets you |
-| `/echo message:` | Repeats what you type |
-| `/help` | Lists all commands |
+Every command works two ways:
+
+- **Slash command:** type `/`, pick the command from the menu, fill in its options, press Enter.
+- **Mention the bot:** start your message with `@JakeBot` (pick the bot from the @ list), then the command and its options: `@JakeBot roll 20`
+
+| Slash | Mention | What it does |
+|---|---|---|
+| `/ping` | `@JakeBot ping` | Replies with the bot's latency |
+| `/hello` | `@JakeBot hello` | Greets you |
+| `/echo message:` | `@JakeBot echo hi everyone` | Repeats what you type |
+| `/roll sides:` | `@JakeBot roll 20` | Rolls a dice (6 sides if you leave the number out) |
+| `/help` | `@JakeBot help` | Lists all commands |
+
+Mention commands:
+- The mention has to come **first**. `hey @JakeBot ping` is ignored.
+- Capital letters don't matter.
+- If the bot doesn't know a command, it says so and points you to `help`.
+- In commands with several options, an option with spaces needs quotes, unless it's the last one. For example, with the template's `pick` command: `@JakeBot pick "ice cream" cake`
+
+You don't need to turn on the Message Content intent for this. Discord always lets a bot read messages that mention it.
 
 ## Project layout
 
@@ -38,8 +52,10 @@ macos_service.sh  runs the bot in the background on a Mac, starting at boot
 ## Adding your own commands
 
 1. Copy `cogs/_template.py` to a new file without the underscore, e.g. `cogs/fun.py`.
-2. Edit the commands inside.
+2. Edit the commands inside. The template has examples of text options, picking a user, mod-only commands and slow commands.
 3. Restart the bot. Every file in `cogs/` (not starting with `_`) is loaded automatically.
+
+Commands made with `@commands.hybrid_command` work as both `/name` and `@JakeBot name`, and show up in `help` automatically.
 
 ## Hosting on a Mac home server
 
@@ -87,6 +103,7 @@ It asks for your Mac password, then waits until the bot has logged in.
 
 ## Troubleshooting
 
+- **`@JakeBot something` does nothing:** make sure the bot is running and that the mention is the first thing in the message. When you type `@`, pick the bot itself (it has an **APP** tag), not a role with the same name.
 - **Commands don't appear:** set `GUILD_ID` in `.env` and restart. Without it, commands are registered globally, which can take a while. You may also need to restart Discord (Ctrl+R).
 - **`PrivilegedIntentsRequired` error:** you uncommented an intent in `bot.py` without turning it on in the Developer Portal (Bot tab → Privileged Gateway Intents).
 - **`Improper token has been passed`:** the token in `.env` is wrong. Reset it in the Developer Portal and paste the new one.

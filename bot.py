@@ -1,6 +1,10 @@
 """Entry point for the Discord bot.
 
 Run with:  python bot.py
+
+Commands work two ways:
+  /roll 20               slash command
+  @JakeBot roll 20       mention the bot, then the command
 """
 
 import logging
@@ -22,14 +26,37 @@ COGS_DIR = Path(__file__).parent / "cogs"
 log = logging.getLogger("bot")
 
 
+def mention_prefixes(bot: commands.Bot, message: discord.Message) -> list[str]:
+    """Messages starting with @Bot are treated as commands.
+
+    Also accepts the bot's own role, which Discord's @ menu sometimes
+    suggests instead of the bot when they share a name.
+    """
+    prefixes = commands.when_mentioned(bot, message)
+    role = message.guild.self_role if message.guild else None
+    if role is not None:
+        prefixes.append(f"<@&{role.id}> ")
+    return prefixes
+
+
 class Bot(commands.Bot):
     def __init__(self) -> None:
         intents = discord.Intents.default()
         # Privileged intents: turn these on here AND in the Developer Portal
         # (Bot tab -> Privileged Gateway Intents) only if you need them.
-        # intents.message_content = True  # read message text / use "!" prefix commands
+        # Not needed for @mention commands: Discord always lets a bot read
+        # messages that mention it.
+        # intents.message_content = True  # read the text of every message
         # intents.members = True          # member join/leave events, full member lists
-        super().__init__(command_prefix="!", intents=intents)
+        super().__init__(
+            command_prefix=mention_prefixes,
+            intents=intents,
+            help_command=None,  # we have our own /help in cogs/general.py
+            case_insensitive=True,  # "@Bot Ping" works the same as "@Bot ping"
+            strip_after_prefix=True,  # extra spaces after the mention are fine
+            # Never let the bot ping @everyone or roles, and don't ping people it replies to.
+            allowed_mentions=discord.AllowedMentions(everyone=False, roles=False, replied_user=False),
+        )
 
     async def setup_hook(self) -> None:
         # Load every cogs/*.py file (files starting with "_" are skipped).
@@ -57,15 +84,51 @@ class Bot(commands.Bot):
         log.info("Logged in as %s (ID: %s)", self.user, self.user.id)
         log.info("Connected to %d server(s)", len(self.guilds))
 
+    async def on_message(self, message: discord.Message) -> None:
+        if message.author.bot:
+            return
+        # Someone sent just "@Bot" with nothing after it: point them to help.
+        if message.content.strip() in {p.strip() for p in mention_prefixes(self, message)}:
+            me = message.guild.me if message.guild else self.user
+            await message.reply(f"Hi! Type `@{me.display_name} help` to see what I can do.")
+            return
+        await self.process_commands(message)
+
+    async def on_command_error(self, ctx: commands.Context, error: commands.CommandError) -> None:
+        """Friendly replies when a command goes wrong (both @mention and slash)."""
+        if isinstance(error, commands.HybridCommandError):
+            error = error.original
+        me = f"@{ctx.me.display_name}"
+
+        if isinstance(error, commands.CommandNotFound):
+            message = f"I don't know `{ctx.invoked_with}`. Type `{me} help` to see what I can do."
+        elif isinstance(error, commands.MissingRequiredArgument):
+            usage = f"{me} {ctx.command.qualified_name} {ctx.command.signature}".strip()
+            message = f"You left out `{error.param.name}`. Try: `{usage}`"
+        elif isinstance(error, commands.BadArgument):
+            message = f"That doesn't look right: {error}"
+        elif isinstance(error, (commands.MissingPermissions, app_commands.MissingPermissions)):
+            message = "You don't have permission to use that command."
+        elif isinstance(error, (commands.CommandOnCooldown, app_commands.CommandOnCooldown)):
+            message = f"Slow down! Try again in {error.retry_after:.1f}s."
+        elif isinstance(error, (commands.NoPrivateMessage, app_commands.NoPrivateMessage)):
+            message = "That command only works in a server."
+        else:
+            log.error("Error in command %s", ctx.command, exc_info=error)
+            message = "Something went wrong running that command."
+
+        await ctx.reply(message, ephemeral=True)  # ephemeral: only they see it (slash only)
+
     async def on_app_command_error(
         self, interaction: discord.Interaction, error: app_commands.AppCommandError
     ) -> None:
+        """Friendly replies for slash-only commands (app_commands.command)."""
         if isinstance(error, app_commands.MissingPermissions):
             message = "You don't have permission to use that command."
         elif isinstance(error, app_commands.CommandOnCooldown):
             message = f"Slow down! Try again in {error.retry_after:.1f}s."
         else:
-            log.exception("Error in /%s", interaction.command and interaction.command.name, exc_info=error)
+            log.error("Error in /%s", interaction.command and interaction.command.name, exc_info=error)
             message = "Something went wrong running that command."
 
         if interaction.response.is_done():
