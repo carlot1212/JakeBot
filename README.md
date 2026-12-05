@@ -37,13 +37,30 @@ Mention commands:
 
 You don't need to turn on the Message Content intent for this. Discord always lets a bot read messages that mention it.
 
+## Game night reminders
+
+The bot pings `@everyone` in `#general` about game night twice: at 10 AM on the Monday of that week, and at 10 AM on the day itself.
+
+1. **Create the event in Discord:** click the server name → **Create Event**, and put "Game Night" in the name. You can make it repeat weekly.
+2. **Let the bot ping everyone:** Server Settings → **Roles** → JakeBot → turn on **Mention @everyone, @here, and All Roles**. Without it, the message shows `@everyone` but nobody gets notified.
+3. **Check it:** type `@JakeBot gamenight` (admins only). The bot shows the game nights it found and when each reminder will go out.
+
+Good to know:
+- The bot only posts while it's running. If it's off at 10 AM, it posts as soon as it's back, as long as it's still the same day and game night hasn't started.
+- If game night is on a Monday, it gets one reminder that day, not two.
+- Days and times follow the clock of the computer running the bot.
+- To change the channel, the time or the wording, edit the settings at the top of `cogs/gamenight.py` and restart the bot.
+
 ## Project layout
 
 ```
 bot.py            starts the bot, loads cogs, syncs slash commands
 cogs/general.py   the starter commands above
+cogs/gamenight.py game night reminders
+cogs/fun.py       joke commands
 cogs/_template.py copy this to add your own commands
 .env              your token and server ID (secret - don't share)
+data/             remembers which reminders were sent (created by the bot)
 start.bat         sets up and runs the bot on Windows
 start.sh          sets up and runs the bot in a Mac/Linux Terminal
 macos_service.sh  runs the bot in the background on a Mac, starting at boot
