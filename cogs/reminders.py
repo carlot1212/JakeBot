@@ -1,15 +1,15 @@
-"""Game night reminders.
+"""Event reminders.
 
-Pings @everyone in #general about game night twice:
+Pings @everyone in #general about every upcoming event on your server's
+Events tab, twice:
   - on the Monday of the week it's happening
   - on the day itself
 
-The bot finds game night on your server's Events tab: any upcoming event
-with "game night" in its name. Create the event in Discord (it can repeat
-weekly) and the bot takes care of the reminders.
+Create the event in Discord (it can repeat weekly) and the bot takes care
+of the reminders.
 
-Admins can type  @JakeBot gamenight  (or /gamenight) to see what the bot
-found and when it will post.
+Admins can type  @JakeBot reminders  (or /reminders) to see which events
+the bot found and when it will post.
 
 Days and times follow the clock of the computer the bot runs on. The bot
 only posts while it's running.
@@ -26,14 +26,14 @@ from discord.ext import commands, tasks
 from discord.utils import format_dt
 
 # ---- Settings: change these to taste -------------------------------------
-EVENT_NAME = "game night"  # events whose name contains this (capitals and spaces don't matter)
 CHANNEL = "general"  # channel to post in
 POST_HOUR = 10  # post at 10:00 in the morning (24-hour clock: 18 = 6 PM)
+ONLY_NAMED = ""  # "" = every event. Put e.g. "game night" to only remind about events with that in their name
 
 # {name} = event name, {weekday} = e.g. Friday, {time} = start time
 # (shown in each person's own time zone), {link} = the event card
-WEEK_MESSAGE = "@everyone 🎮 **{name}** is this {weekday} at {time}! {link}"
-TODAY_MESSAGE = "@everyone 🎮 **{name}** is today at {time}! {link}"
+WEEK_MESSAGE = "@everyone 📅 **{name}** is this {weekday} at {time}! {link}"
+TODAY_MESSAGE = "@everyone 📅 **{name}** is today at {time}! {link}"
 # ---------------------------------------------------------------------------
 
 # Remembers which reminders went out, so a restart doesn't post them twice.
@@ -48,11 +48,14 @@ def now() -> datetime:
     return datetime.now().astimezone()
 
 
-def is_game_night(event: discord.ScheduledEvent) -> bool:
+def gets_reminders(event: discord.ScheduledEvent) -> bool:
+    if event.status is not discord.EventStatus.scheduled:
+        return False  # already started, finished or cancelled
+
     def simplify(text: str) -> str:
         return text.lower().replace(" ", "")
 
-    return event.status is discord.EventStatus.scheduled and simplify(EVENT_NAME) in simplify(event.name)
+    return simplify(ONLY_NAMED) in simplify(event.name)  # always true when ONLY_NAMED is ""
 
 
 def planned_posts(event: discord.ScheduledEvent) -> list[tuple[str, str, datetime, datetime, str]]:
@@ -66,7 +69,7 @@ def planned_posts(event: discord.ScheduledEvent) -> list[tuple[str, str, datetim
 
     posts = []
     monday = day - timedelta(days=day.weekday())
-    if monday != day:  # when game night is on a Monday, the day-of reminder covers it
+    if monday != day:  # when the event is on a Monday, the day-of reminder covers it
         # If the bot is offline at POST_HOUR, it still posts when it comes back that Monday.
         end_of_monday = at(monday + timedelta(days=1), 0)
         posts.append(("week", "Monday reminder", at(monday, POST_HOUR), min(end_of_monday, start), WEEK_MESSAGE))
@@ -79,7 +82,7 @@ def planned_posts(event: discord.ScheduledEvent) -> list[tuple[str, str, datetim
     ]
 
 
-class GameNight(commands.Cog):
+class Reminders(commands.Cog):
     def __init__(self, bot: commands.Bot) -> None:
         self.bot = bot
         self.sent = self.load_sent()
@@ -99,7 +102,7 @@ class GameNight(commands.Cog):
             current = now()
             for guild in self.bot.guilds:
                 for event in guild.scheduled_events:
-                    if not is_game_night(event):
+                    if not gets_reminders(event):
                         continue
                     for key, _, post_from, post_until, message in planned_posts(event):
                         if key not in self.sent and post_from <= current < post_until:
@@ -107,7 +110,7 @@ class GameNight(commands.Cog):
                                 self.sent.add(key)
                                 self.save_sent()
         except Exception:
-            log.exception("Game night check failed")
+            log.exception("Event reminder check failed")
 
     @check.before_loop
     async def before_check(self) -> None:
@@ -116,20 +119,20 @@ class GameNight(commands.Cog):
     async def post(self, guild: discord.Guild, message: str) -> bool:
         channel, problem = self.find_channel(guild)
         if channel is None:
-            self.warn(f"{guild.id}:{problem}", f"Can't post the game night reminder in {guild.name}: {problem}")
+            self.warn(f"{guild.id}:{problem}", f"Can't post event reminders in {guild.name}: {problem}")
             return False
         if not channel.permissions_for(guild.me).mention_everyone:
             self.warn(
                 f"{guild.id}:ping",
-                f"Posting the game night reminder in {guild.name} without the @everyone ping: "
+                f"Posting event reminders in {guild.name} without the @everyone ping: "
                 "give the bot's role the 'Mention @everyone, @here, and All Roles' permission",
             )
         try:
             await channel.send(message, allowed_mentions=PING_EVERYONE)
         except discord.HTTPException as error:
-            self.warn(f"{guild.id}:send", f"Couldn't post the game night reminder in {guild.name}: {error}")
+            self.warn(f"{guild.id}:send", f"Couldn't post an event reminder in {guild.name}: {error}")
             return False
-        log.info("Posted game night reminder in %s #%s", guild.name, channel.name)
+        log.info("Posted event reminder in %s #%s", guild.name, channel.name)
         return True
 
     def find_channel(self, guild: discord.Guild) -> tuple[discord.TextChannel | None, str]:
@@ -160,18 +163,18 @@ class GameNight(commands.Cog):
         SENT_FILE.parent.mkdir(exist_ok=True)
         SENT_FILE.write_text(json.dumps(sorted(self.sent), indent=2), encoding="utf-8")
 
-    # ---- @JakeBot gamenight: check what the bot will do --------------------
+    # ---- @JakeBot reminders: check what the bot will do --------------------
 
-    @commands.hybrid_command(name="gamenight", description="See when the game night reminders go out", hidden=True)
+    @commands.hybrid_command(name="reminders", description="See when the event reminders go out", hidden=True)
     @commands.guild_only()
     @commands.has_permissions(manage_guild=True)
     @app_commands.default_permissions(manage_guild=True)  # only admins see it in the / menu
-    async def gamenight(self, ctx: commands.Context) -> None:
-        events = sorted((e for e in ctx.guild.scheduled_events if is_game_night(e)), key=lambda e: e.start_time)
+    async def reminders(self, ctx: commands.Context) -> None:
+        events = sorted((e for e in ctx.guild.scheduled_events if gets_reminders(e)), key=lambda e: e.start_time)
         if not events:
+            which = f'with "{ONLY_NAMED}" in the name' if ONLY_NAMED else "on the Events tab"
             await ctx.reply(
-                f'I don\'t see any upcoming event with "{EVENT_NAME}" in its name. '
-                "Create one on the server's Events tab and I'll remind everyone.",
+                f"I don't see any upcoming events {which}. Create one and I'll remind everyone.",
                 ephemeral=True,
             )
             return
@@ -191,19 +194,24 @@ class GameNight(commands.Cog):
                     status = "skipped (the bot was offline then, or the event was made later)"
                 lines.append(f"- {label}: {status}")
 
+        # Where it posts, and any problem, goes first so it never gets cut off below.
         channel, problem = self.find_channel(ctx.guild)
         if channel is None:
-            lines.append(f"\n⚠️ I can't post: {problem}.")
+            notes = [f"⚠️ I can't post: {problem}."]
         else:
-            lines.append(f"\nReminders go to {channel.mention}.")
+            notes = [f"Reminders go to {channel.mention}."]
             if not channel.permissions_for(ctx.guild.me).mention_everyone:
-                lines.append(
+                notes.append(
                     "⚠️ I'm not allowed to ping @everyone there. Give my role the "
                     "**Mention @everyone, @here, and All Roles** permission."
                 )
 
-        await ctx.reply("\n".join(lines), ephemeral=True)
+        # Discord messages max out at 2000 characters; a busy Events tab can go past that.
+        text = "\n".join(notes + [""] + lines)
+        if len(text) > 2000:
+            text = text[:1990].rsplit("\n", 1)[0] + "\n…"
+        await ctx.reply(text, ephemeral=True)
 
 
 async def setup(bot: commands.Bot) -> None:
-    await bot.add_cog(GameNight(bot))
+    await bot.add_cog(Reminders(bot))
