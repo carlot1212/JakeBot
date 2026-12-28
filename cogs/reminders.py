@@ -1,9 +1,9 @@
 """Event reminders.
 
 Pings @everyone in #general about every upcoming event on your server's
-Events tab, twice:
+Events tab, at 10 AM Pacific time:
   - on the Monday of the week it's happening
-  - on the day itself
+  - on the day itself (or the day before, for events at 10 AM or earlier)
 
 Create the event in Discord (it can repeat weekly) and the bot takes care
 of the reminders.
@@ -11,14 +11,14 @@ of the reminders.
 Admins can type  @JakeBot reminders  (or /reminders) to see which events
 the bot found and when it will post.
 
-Days and times follow the clock of the computer the bot runs on. The bot
-only posts while it's running.
+The bot only posts while it's running.
 """
 
 import json
 import logging
 from datetime import datetime, time, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import discord
 from discord import app_commands
@@ -28,12 +28,16 @@ from discord.utils import format_dt
 # ---- Settings: change these to taste -------------------------------------
 CHANNEL = "general"  # channel to post in
 POST_HOUR = 10  # post at 10:00 in the morning (24-hour clock: 18 = 6 PM)
+TIME_ZONE = "America/Los_Angeles"  # Pacific time: PST in winter, PDT in summer
 ONLY_NAMED = ""  # "" = every event. Put e.g. "game night" to only remind about events with that in their name
 
 # {name} = event name, {weekday} = e.g. Friday, {time} = start time
 # (shown in each person's own time zone), {link} = the event card
 WEEK_MESSAGE = "@everyone 📅 **{name}** is this {weekday} at {time}! {link}"
 TODAY_MESSAGE = "@everyone 📅 **{name}** is today at {time}! {link}"
+# Events at POST_HOUR or earlier would already have started by then, so they
+# get this one at POST_HOUR the day before instead.
+TOMORROW_MESSAGE = "@everyone 📅 **{name}** is tomorrow at {time}! {link}"
 # ---------------------------------------------------------------------------
 
 # Remembers which reminders went out, so a restart doesn't post them twice.
@@ -43,9 +47,16 @@ PING_EVERYONE = discord.AllowedMentions(everyone=True, users=False, roles=False)
 
 log = logging.getLogger(__name__)
 
+try:
+    ZONE = ZoneInfo(TIME_ZONE)
+except ZoneInfoNotFoundError:
+    # Happens on Windows without the tzdata package (pip install -r requirements.txt).
+    log.warning("Don't know the time zone %r; using this computer's clock instead", TIME_ZONE)
+    ZONE = None  # astimezone(None) = the computer's own time zone
+
 
 def now() -> datetime:
-    return datetime.now().astimezone()
+    return datetime.now().astimezone(ZONE)
 
 
 def gets_reminders(event: discord.ScheduledEvent) -> bool:
@@ -60,21 +71,30 @@ def gets_reminders(event: discord.ScheduledEvent) -> bool:
 
 def planned_posts(event: discord.ScheduledEvent) -> list[tuple[str, str, datetime, datetime, str]]:
     """The reminders for one event: (id, label, post from, post until, message)."""
-    start = event.start_time.astimezone()
+    start = event.start_time.astimezone(ZONE)
     day = start.date()
     fields = {"name": event.name, "weekday": start.strftime("%A"), "time": format_dt(start, "t"), "link": event.url}
 
     def at(d, hour):
-        return datetime.combine(d, time(hour)).astimezone()
+        moment = datetime.combine(d, time(hour), tzinfo=ZONE)
+        return moment if ZONE else moment.astimezone()
 
+    def end_of(d):
+        return min(at(d + timedelta(days=1), 0), start)
+
+    # Each reminder can go out from POST_HOUR until the end of that day (or
+    # until the event starts), so if the bot is offline at POST_HOUR it still
+    # posts when it comes back.
     posts = []
     monday = day - timedelta(days=day.weekday())
-    if monday != day:  # when the event is on a Monday, the day-of reminder covers it
-        # If the bot is offline at POST_HOUR, it still posts when it comes back that Monday.
-        end_of_monday = at(monday + timedelta(days=1), 0)
-        posts.append(("week", "Monday reminder", at(monday, POST_HOUR), min(end_of_monday, start), WEEK_MESSAGE))
-    # An event starting before POST_HOUR gets its reminder an hour before it starts.
-    posts.append(("today", "Day-of reminder", min(at(day, POST_HOUR), start - timedelta(hours=1)), start, TODAY_MESSAGE))
+    if at(day, POST_HOUR) < start:
+        posts.append(("today", "Day-of reminder", at(day, POST_HOUR), start, TODAY_MESSAGE))
+    else:
+        day_before = day - timedelta(days=1)
+        if day_before != monday:  # the Monday reminder already covers that day
+            posts.append(("today", "Day-before reminder", at(day_before, POST_HOUR), end_of(day_before), TOMORROW_MESSAGE))
+    if monday != day:  # an event on a Monday just gets the day-of reminder
+        posts.insert(0, ("week", "Monday reminder", at(monday, POST_HOUR), end_of(monday), WEEK_MESSAGE))
 
     return [
         (f"{event.id}:{day.isoformat()}:{kind}", label, post_from, post_until, message.format(**fields))

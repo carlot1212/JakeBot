@@ -39,7 +39,7 @@ You don't need to turn on the Message Content intent for this. Discord always le
 
 ## Event reminders
 
-The bot pings `@everyone` in `#general` about every event on your server's Events tab, twice: at 10 AM on the Monday of that week, and at 10 AM on the day itself.
+The bot pings `@everyone` in `#general` about every event on your server's Events tab, twice: at 10 AM Pacific time on the Monday of that week, and at 10 AM Pacific on the day itself.
 
 1. **Create the event in Discord:** click the server name → **Create Event**. You can make it repeat weekly.
 2. **Let the bot ping everyone:** Server Settings → **Roles** → JakeBot → turn on **Mention @everyone, @here, and All Roles**. Without it, the message shows `@everyone` but nobody gets notified.
@@ -48,8 +48,10 @@ The bot pings `@everyone` in `#general` about every event on your server's Event
 Good to know:
 - The bot only posts while it's running. If it's off at 10 AM, it posts as soon as it's back, as long as it's still the same day and the event hasn't started.
 - An event on a Monday gets one reminder that day, not two.
-- Days and times follow the clock of the computer running the bot.
-- To change the channel, the time or the wording, or to only remind about some events, edit the settings at the top of `cogs/reminders.py` and restart the bot.
+- An event at 10 AM or earlier would already have started by 10 AM that day, so it gets "is tomorrow at…" at 10 AM the day before instead. If the day before is the Monday, the Monday reminder covers it.
+- An event created after its Monday only gets the second reminder.
+- Reminders always go by Pacific time (PST, or PDT in summer), whatever time zone the computer running the bot is set to. The event time in the message shows in each person's own time zone.
+- To change the channel, the time, the time zone or the wording, or to only remind about some events, edit the settings at the top of `cogs/reminders.py` and restart the bot.
 
 ## Project layout
 
