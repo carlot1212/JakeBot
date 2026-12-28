@@ -1,0 +1,113 @@
+# Answers for Jake's Word. Add or remove words freely: spaces or new lines between
+# them, in any order. The game only uses the lengths in LENGTHS in word_game.py,
+# which is 5 letters every day. The other lengths are here in case you change that.
+
+# 4 letters
+able acid arch army atom aunt baby bake bald band bark barn bath bead beam bean bear beef bell belt bend bike
+bird blue boat body bold bone book boot bowl brag bulk burn bush cafe cake calm camp cape card cart cave chef
+chin chip city clap claw clay clip club coal coat coin cold comb cook cork corn cozy crab crew crop crow cube
+curl dark dawn deer desk dice dirt dish dive dock dome door dove drum duck dune dusk dust east echo edge envy
+epic exam exit face fact fair fake farm fern film fish five flag flat flea flip foam fold folk food foot fork
+fort frog fuel game gate gift glow glue goal goat gold golf gown grid grin hair half hall hand harp hawk heat
+herb hero hike hill hint hive hole home hood hook horn huge hunt iron jazz joke jump junk kale keen kelp kind
+king kite knee knot lace lake lamb lamp lava lawn lazy leaf lime lion loaf lock loud luck lung mail maze meal
+melt mild milk mint mist moon moss moth nail neck nest nose oath oven palm pear pile pine plum poem pond quiz
+raft rain rich ring road roof rope rose ruby rust sail salt sand seal seed ship shoe silk sink snow soap sock
+sofa soup star stew swan tail tent tide tile toad tool tree tuna twin vase vest vine wave whip wild wind wing
+wolf wool yard yarn yoga zero zinc zoom
+
+# 5 letters
+above acorn actor acute adapt admit adopt adult again agent agile agree ahead aisle alarm album alert algae
+alien alike alive alley allow aloud amaze amber amuse angel angle angry ankle apart apple apply apron arena
+argue arise armor aroma array arrow aside asset atlas attic audio avoid awake award aware awful bacon badge
+bagel baker basic basil basin batch beach beard bench berry bingo birth bison black blank blaze bleak blend
+blimp blink bliss block bloom blunt blush board bonus boost booth bound brace brain brake brand brass brave
+bread brick bride brisk broad broil brook broom brown brush buddy build bunch bunny burst buyer cabin cable
+cacao cache cadet camel canal candy canoe caper cargo carry carve catch cause cedar chain chair chalk chant
+chaos charm chase cheap check cheek cheer chess chest chick chief child chili chime chirp chive choir chord
+chunk cider cinch civic civil claim clamp clash clasp class clean clear clerk click cliff climb cling cloak
+clock close cloth cloud clove clown coach coast cobra cocoa comet comic conch coral couch count court cover
+crack craft cramp crane crash crate crawl craze crazy cream creek creep crest crisp cross crowd crown crumb
+crust cubic cumin curry cycle daily dairy daisy dance decal decay decoy delta denim depot depth derby diary
+digit diner ditch diver dizzy dodge donut dough dozen draft drain drama drawn dread dream dress drift drill
+drink drive droop drove dryer dwell eager eagle earth easel eight elbow elder elite ember empty enjoy enter
+entry equal equip erase error essay evade event exact exist extra fable fairy faith false fancy fault favor
+feast fence ferry fetch fever fiber field fifth fifty fight final finch first flair flake flame flank flare
+flash flask fleet flick fling float flock flood floor flour fluff fluid flute focus foggy force forge found
+foyer frame fresh fried front frost froth frown fruit fudge fungi funny gauge gecko genie genre ghost giant
+glass glaze gleam glide globe gloom glory gloss glove goose grace grade grain grand grant grape graph grasp
+grass grate gravy great green greet grill grind groan groom group grove growl grown guard guess guest guide
+guild gusty habit handy happy hasty hatch haven hazel heart heavy hedge hello hippo hobby hoist holly honey
+honor horse hotel house hover human humor hurry husky icing ideal igloo image index inner input irony issue
+ivory jelly jewel jiffy joint jolly judge juice jumbo jumpy karma kayak kazoo kebab kiosk knack knead kneel
+knife knock known koala label labor lance large laser latch later latte laugh layer leafy learn least ledge
+legal lemon level light lilac limit linen liner llama lobby local lodge lofty logic loose lotus lower loyal
+lucky lumpy lunar lunch lyric macaw magic major maker mango manor maple march marsh match maybe mayor medal
+medic melon mercy merit merry metal meter might mimic miner minor model moist money month moose moral mossy
+motor mound mount mouse mouth movie muddy mulch mural music nacho naval nerve never newly night ninja ninth
+noble noise north notch novel nurse nutty oasis occur ocean offer often olive onion opera orbit organ other
+otter ounce outer owner ozone paint panda paper party pasta paste patio pause peace peach pearl pedal penny
+perch petal phase phone photo piano piece pilot pinch pixel pizza place plaid plain plane plank plant plate
+plaza plead pluck plume plump plush point poise poker polar polka poppy porch pouch pound power prank press
+price pride prime print prior prism prize probe proof prose proud prune pulse punch pupil puppy purse quack
+quail quake quart queen query quest queue quick quiet quill quilt quirk quota quote radar radio rally ranch
+rapid ratio raven reach react ready realm rebel recap refer relax relay reply retro rhino rhyme rider ridge
+right rigid rinse ripen risky rival river roast robin robot rocky rogue roomy rough round route rover rowdy
+royal rural rusty salad salsa sandy satin sauce savor scale scare scarf scene scent scoop scope score scout
+scrap scrub sense serve seven shade shake shape share shark sharp shave shawl sheep sheet shelf shell shift
+shine shiny shirt shock shore short shout shove shrub silky silly since siren sixth sixty skate skier skill
+skirt skunk slate sleek sleep sleet slice slide slope sloth small smart smell smile smirk smoke smoky snack
+snail snake sneak sniff soggy solar solid solve sonic sorry sound south space spade spare spark speak speed
+spell spend spice spicy spike spine split spoon sport spray sprig squad stack staff stage stair stake stale
+stamp stand stare start state steak steal steam steel steep steer stern stick stiff still sting stock stone
+stool store stork storm story stout stove strap straw stray strip strum study stuff stump style suede sugar
+suite sunny super surge sushi swamp swarm sweet swift swing swirl swoop sword syrup table taffy tango tasty
+teach tempo tenth thank theme thick thing think third thorn three throw thumb tidal tiger tight timer title
+toast tooth topaz topic torch total touch tough towel tower toxic trace track trade trail train trait trash
+treat trend trial tribe trick troop trout truck truly trunk trust truth tulip tutor twice twirl twist ultra
+uncle under unite unity until upper upset urban usage usher usual vague valid value vapor vault verse video
+vinyl viola visit vital vivid vocal voice vouch vowel wacky wagon waist waltz watch water wedge weigh weird
+whale wheat wheel where which while whirl whisk white whole windy witch witty woman world worry worth would
+woven wrist write wrong yacht yeast yield yodel young zebra zesty
+
+# 6 letters
+action almond anchor animal answer arcade artist asleep autumn badger bakery ballet bamboo banana bandit
+banner barrel basket battle beacon beaver bottle branch breeze bridge bright bronze bubble bucket buffet
+button cactus camera candle canyon carpet carrot castle cattle celery cement cereal cheese cherry chorus
+cinema circle circus clever closet clover coffee collar comedy cookie copper corner cotton cousin cradle
+crayon cruise dagger danger desert dinner divide doctor donkey double dragon drawer earwax effort eleven
+engine escape fabric falcon family farmer faucet fiddle finger flavor flight flower forest fossil freeze
+fridge friend frozen galaxy garage garden garlic ginger goblet gopher gravel guitar hammer hamper harbor
+hazard helmet hermit hockey hollow hunter iguana insect island jacket jaguar jersey jigsaw jungle kernel
+kettle kidney kitten ladder laptop lather launch lawyer legend lesson letter lizard locket lounge magnet
+marble market meadow mellow memory middle mirror mitten monkey muffin museum napkin nature needle nickel
+noodle number nutmeg orange orchid oyster paddle palace parade parrot pastry peanut pebble pencil pepper
+pickle picnic pigeon pillow pirate planet plaque pocket poetry police polite pretty prince puddle puppet
+purple puzzle rabbit radish ravine record ribbon riddle ripple rocket rubber saddle sailor salmon school
+screen secret shadow shovel shower shrimp silver singer sister sketch soccer spider spiral spirit spring
+square squash stable statue sticky stream street summer sunset supper switch tablet tailor tattoo temple
+tennis thirst throat throne ticket timber tissue toggle tomato tongue travel trophy tunnel turkey turtle
+umpire useful valley vanish velvet violet violin voyage waffle wallet walnut walrus window winner winter
+wisdom wizard wonder yellow yogurt zigzag zipper
+
+# 7 letters
+airport amazing ancient antique apricot archery avocado balance balcony balloon banquet battery bedroom
+between bicycle biscuit blanket blossom boulder bravery brother buffalo burrito cabbage cabinet captain
+caramel cartoon cashier catalog ceiling century ceramic chapter charger chicken chimney classic climber
+coconut college comfort compass concert contest cottage country crystal culture curious curtain cushion
+cyclone cypress deliver dentist desktop diamond digital display dolphin drawing dresser drizzle drummer
+eclipse elegant emerald emperor evening example explore factory fashion feather fiction fifteen fireman
+fishing flannel fortune freedom freezer gallery garbage general giraffe glacier gondola gorilla granite
+gravity grocery habitat haircut halibut hallway hammock hamster harmony harvest healthy history holiday
+horizon hundred iceberg imagine jackpot journey justice ketchup kingdom kitchen lantern lasagna laundry
+leather leopard library lobster lottery luggage machine magical mailbox mammoth manager mansion meeting
+mermaid message mineral miracle mistake mixture monster morning musical mustard mystery natural nervous
+network nothing nursery oatmeal octopus opinion orchard ostrich package painter pancake panther parsley
+partner passion patient patriot payment peacock pelican penguin perfect picture pioneer plastic popcorn
+portion postage pottery prairie present printer problem program protein pudding pumpkin pyramid quarter
+raccoon rainbow reptile reunion romance rooster sailing sandbox sardine sausage scallop scholar science
+scooter seafood seaweed seventy shampoo shelter shuffle silence soldier sparrow spatula spinach stadium
+station storage strange student sunrise surface surgeon sweater swimmer tadpole teacher texture theater
+thunder tornado tractor traffic trainer trapeze treetop trumpet tsunami twinkle unicorn uniform vampire
+vanilla village vinegar volcano voltage walkway warrior weather website wedding weekend welcome whisker
+whisper whistle winning witness wrestle writing

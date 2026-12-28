@@ -27,6 +27,8 @@ Every command works two ways:
 | `/hello` | `@JakeBot hello` | Greets you |
 | `/echo message:` | `@JakeBot echo hi everyone` | Repeats what you type |
 | `/roll sides:` | `@JakeBot roll 20` | Rolls a dice (6 sides if you leave the number out) |
+| `/word` | `@JakeBot word` | Plays today's word game (see below) |
+| `/wordscores` | `@JakeBot wordscores` | Shows today's results and everyone's totals |
 | `/help` | `@JakeBot help` | Lists all commands |
 
 Mention commands:
@@ -36,6 +38,25 @@ Mention commands:
 - In commands with several options, an option with spaces needs quotes, unless it's the last one. For example, with the template's `pick` command: `@JakeBot pick "ice cream" cake`
 
 You don't need to turn on the Message Content intent for this. Discord always lets a bot read messages that mention it.
+
+## Jake's Word
+
+A daily word game. Everyone gets the same secret 5-letter word and 7 guesses to find it.
+
+Type `/word`, then click **Guess**. After each guess:
+
+- 🟢 right letter, right spot
+- 🟣 in the word, but in another spot
+- ⚫ not in the word
+
+Only you see your board. When you finish, the bot posts how you did in the channel without giving the word away, with a **Play** button for everyone else.
+
+Good to know:
+- The new word arrives at midnight Pacific time.
+- Any letters count as a guess, even if they don't spell a real word.
+- The bot picks each day's word at random, so nobody can look up what's coming, not even in the code.
+- Scores are saved in `data/word_game.json`. Copy that file somewhere now and then if you'd hate to lose your streaks.
+- To add or remove words, edit `games/words.txt`. To change the number of guesses, or have longer words on some days, edit the settings at the top of `games/word_game.py`. Restart the bot after changing settings.
 
 ## Event reminders
 
@@ -61,9 +82,11 @@ bot.py            starts the bot, loads cogs, syncs slash commands
 cogs/general.py   the starter commands above
 cogs/reminders.py event reminders
 cogs/fun.py       joke commands
+cogs/word.py      Jake's Word: commands and buttons
+games/            Jake's Word: rules and word list
 cogs/_template.py copy this to add your own commands
 .env              your token and server ID (secret - don't share)
-data/             remembers which reminders were sent (created by the bot)
+data/             sent reminders and word game scores (created by the bot)
 start.bat         sets up and runs the bot on Windows
 start.sh          sets up and runs the bot in a Mac/Linux Terminal
 macos_service.sh  runs the bot in the background on a Mac, starting at boot
