@@ -13,7 +13,7 @@ if [[ ! -x .venv/bin/python ]]; then
     echo "Setting up for the first time..."
     python3 -m venv .venv
 fi
-if ! .venv/bin/python -c "import discord, dotenv, certifi, tzdata" 2>/dev/null; then
+if ! .venv/bin/python -c "import discord, dotenv, certifi, tzdata; discord.ui.LayoutView" 2>/dev/null; then
     .venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt
 fi
 

@@ -1,18 +1,21 @@
 """Rules and scores for Jake's Word, the daily word game.
 
-There's no Discord code in here: cogs/word.py handles the commands and buttons.
+There's no Discord code in here: cogs/word.py handles the commands and buttons,
+and games/word_window.py the pop-out window.
 """
 
 import json
 import logging
 import os
 import secrets
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 # ---- Settings: change these to taste -------------------------------------
 LENGTHS = (5, 5, 5, 5, 5, 5, 5)  # letters in the word, Monday to Sunday (4 to 7)
 MAX_GUESSES = 7
+ZONE = ZoneInfo("America/Los_Angeles")  # the new word arrives at midnight here
 # ---------------------------------------------------------------------------
 
 WORDS_FILE = Path(__file__).parent / "words.txt"
@@ -23,6 +26,15 @@ NEAR = "near"  # in the word, but in another spot
 MISS = "miss"  # not in the word (or not that many times)
 
 log = logging.getLogger(__name__)
+
+
+def today() -> date:
+    return datetime.now(ZONE).date()
+
+
+def next_word_at(day: date) -> datetime:
+    """When the word after this day's word arrives."""
+    return datetime.combine(day + timedelta(days=1), time(), tzinfo=ZONE)
 
 
 def load_words() -> dict[int, list[str]]:

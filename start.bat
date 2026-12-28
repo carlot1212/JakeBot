@@ -7,7 +7,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 
 rem Install anything from requirements.txt that's missing (first run, or after an update).
-".venv\Scripts\python.exe" -c "import discord, dotenv, certifi, tzdata" 2>nul || (
+".venv\Scripts\python.exe" -c "import discord, dotenv, certifi, tzdata; discord.ui.LayoutView" 2>nul || (
     ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt || goto :error
 )
 

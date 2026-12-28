@@ -43,11 +43,18 @@ You don't need to turn on the Message Content intent for this. Discord always le
 
 A daily word game. Everyone gets the same secret 5-letter word and 7 guesses to find it.
 
-Type `/word`, then click **Guess**. After each guess:
+Type `/word` to play. There are two versions, and they share the same word, guesses and scores:
+
+- **In chat:** tap letters on a keyboard in a private message that updates as you play. This works right away.
+- **In a pop-out window:** a full game screen where you can type on a real keyboard. It needs [some setup](#setting-up-the-pop-out-window) first. After that, `/word` and **Play** open the window, and **Play in chat** is there for anyone who can't open it.
+
+After each guess:
 
 - 🟢 right letter, right spot
 - 🟣 in the word, but in another spot
 - ⚫ not in the word
+
+The keyboard remembers what you've used: letters turn green or purple, and letters that aren't in the word fade.
 
 Only you see your board. When you finish, the bot posts how you did in the channel without giving the word away, with a **Play** button for everyone else.
 
@@ -57,6 +64,40 @@ Good to know:
 - The bot picks each day's word at random, so nobody can look up what's coming, not even in the code.
 - Scores are saved in `data/word_game.json`. Copy that file somewhere now and then if you'd hate to lose your streaks.
 - To add or remove words, edit `games/words.txt`. To change the number of guesses, or have longer words on some days, edit the settings at the top of `games/word_game.py`. Restart the bot after changing settings.
+
+### Setting up the pop-out window
+
+The window is a web page that the bot serves and Discord shows inside the app (Discord calls this an "Activity"). Discord needs an `https://` address to reach the bot. These steps use [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel), which gives a Mac one that stays the same. Only the game is reachable through it.
+
+**1. Give the bot an address** (on the Mac that runs the bot)
+
+1. Install [Tailscale](https://tailscale.com/download/mac) and sign in. Set it to open at login.
+2. In Tailscale's **Settings**, find **CLI integration** → **Show me how** → **Install Now**.
+3. In Terminal, run the command below. The first time, it gives you a link to approve Funnel.
+
+   ```bash
+   tailscale funnel --bg 8765
+   ```
+
+4. It prints an address like `https://your-mac.something.ts.net`. Copy it.
+
+**2. Turn it on in Discord** ([Developer Portal](https://discord.com/developers/applications) → your app)
+
+1. **OAuth2** → **Redirects**: add `https://127.0.0.1` and save. Discord requires one, but nothing uses it.
+2. **OAuth2** → **Client Secret**: copy it (you may have to reset it to see it). On the Mac, add it to `.env`:
+
+   ```
+   DISCORD_CLIENT_SECRET=paste-it-here
+   ```
+
+3. **Activities** → **URL Mappings**: set the `/` prefix to your address, without `https://`.
+4. **Activities** → **Settings**: turn on **Enable Activities**, and tick the platforms people play on (web/desktop, iOS, Android).
+
+**3. Restart the bot** with `bash macos_service.sh restart`, then type `/word`.
+
+**Who can open it:** Discord limits apps it hasn't verified. You can open the window, and so can people you add to the app as testers or put on its developer team, in servers with fewer than 25 members. Check [Discord's current rules](https://support-dev.discord.com/hc/en-us/articles/26576097154199-What-are-Verified-and-Unverified-Activities). Everyone else can use **Play in chat**.
+
+To turn the window off, clear `DISCORD_CLIENT_SECRET` in `.env`, restart the bot and run `tailscale funnel reset`.
 
 ## Event reminders
 
@@ -82,8 +123,8 @@ bot.py            starts the bot, loads cogs, syncs slash commands
 cogs/general.py   the starter commands above
 cogs/reminders.py event reminders
 cogs/fun.py       joke commands
-cogs/word.py      Jake's Word: commands and buttons
-games/            Jake's Word: rules and word list
+cogs/word.py      Jake's Word: commands and the version in chat
+games/            Jake's Word: rules, word list and the pop-out window
 cogs/_template.py copy this to add your own commands
 .env              your token and server ID (secret - don't share)
 data/             sent reminders and word game scores (created by the bot)
@@ -102,7 +143,7 @@ Commands made with `@commands.hybrid_command` work as both `/name` and `@JakeBot
 
 ## Hosting on a Mac home server
 
-The bot only connects *out* to Discord, so you don't need to open any ports on your router.
+The bot only connects *out* to Discord, so you don't need to open any ports on your router. (That's still true with the Jake's Word window: the tunnel takes care of it.)
 
 **1. Install Python 3.10 or newer** on the Mac. Use [Homebrew](https://brew.sh) (`brew install python`) or the installer from [python.org](https://www.python.org/downloads/macos/). The Python that comes with macOS is too old.
 
@@ -151,5 +192,8 @@ It asks for your Mac password, then waits until the bot has logged in.
 - **`PrivilegedIntentsRequired` error:** you uncommented an intent in `bot.py` without turning it on in the Developer Portal (Bot tab → Privileged Gateway Intents).
 - **`Improper token has been passed`:** the token in `.env` is wrong. Reset it in the Developer Portal and paste the new one.
 - **Bot is online but says "The application did not respond":** check the bot's window for an error message (on the Mac service: `bash macos_service.sh logs`).
+- **Jake's Word opens in chat instead of the window:** check the bot's log. It says why: no client secret, or Activities aren't turned on in the Developer Portal.
+- **The Jake's Word window stays blank:** open your `ts.net` address in a browser. "This game runs inside Discord" means the tunnel works, so check the URL mapping. Anything else means the tunnel or the bot isn't running.
+- **The window says Discord couldn't confirm who you are:** if the log says `invalid_client`, the client secret in `.env` is wrong.
 - **Mac: `$'\r': command not found`:** the `.sh` file got Windows line endings while being copied. Fix it with `sed -i '' $'s/\r$//' *.sh`.
 - **Mac: `CERTIFICATE_VERIFY_FAILED`:** the scripts already handle this. If you run `bot.py` some other way, use `start.sh` instead.

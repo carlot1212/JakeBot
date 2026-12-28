@@ -23,6 +23,10 @@ GUILD_ID = os.getenv("GUILD_ID", "").strip()
 
 COGS_DIR = Path(__file__).parent / "cogs"
 
+# Discord's own "Launch" command (see sync_globally).
+LAUNCH_TYPE = 4
+LAUNCH_FIELDS = ("id", "type", "name", "description", "handler", "integration_types", "contexts")
+
 log = logging.getLogger("bot")
 
 
@@ -77,8 +81,22 @@ class Bot(commands.Bot):
             synced = await self.tree.sync(guild=guild)
             log.info("Synced %d slash command(s) to server %s", len(synced), GUILD_ID)
         else:
-            synced = await self.tree.sync()
-            log.info("Synced %d slash command(s) globally", len(synced))
+            await self.sync_globally()
+
+    async def sync_globally(self) -> None:
+        """Like self.tree.sync(), but keeps the "Launch" command.
+
+        Discord adds that command itself when Activities are turned on (for the
+        Jake's Word window), and doesn't accept a list of commands without it.
+        """
+        launch = [
+            {key: command[key] for key in LAUNCH_FIELDS if command.get(key)}  # Discord rejects empty ones
+            for command in await self.http.get_global_commands(self.application_id)
+            if command["type"] == LAUNCH_TYPE
+        ]
+        commands = [command.to_dict(self.tree) for command in self.tree.get_commands()]
+        await self.http.bulk_upsert_global_commands(self.application_id, payload=commands + launch)
+        log.info("Synced %d slash command(s) globally", len(commands))
 
     async def on_ready(self) -> None:
         log.info("Logged in as %s (ID: %s)", self.user, self.user.id)
