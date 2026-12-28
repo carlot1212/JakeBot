@@ -77,11 +77,23 @@ class WordGame:
         """
         key = day.isoformat()
         if key not in self.words:
-            choices = load_words()[LENGTHS[day.weekday()]]
-            used = set(self.words.values())
-            self.words[key] = secrets.choice([w for w in choices if w not in used] or choices)
+            self.words[key] = self.pick(day)
             self.save()
         return self.words[key]
+
+    def pick(self, day: date) -> str:
+        """A random word of the day's length that hasn't been used yet."""
+        choices = load_words()[LENGTHS[day.weekday()]]
+        used = set(self.words.values())
+        return secrets.choice([w for w in choices if w not in used] or choices)
+
+    def reset(self, day: date) -> int:
+        """Give the day a new word and clear everyone's guesses for it. Returns how many players had any."""
+        key = day.isoformat()
+        self.words[key] = self.pick(day)
+        cleared = len(self.games.pop(key, {}))
+        self.save()
+        return cleared
 
     def guesses(self, day: date, player: int) -> list[str]:
         return self.games.get(day.isoformat(), {}).get(str(player), {}).get("guesses", [])

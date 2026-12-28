@@ -64,6 +64,7 @@ Good to know:
 - The bot picks each day's word at random, so nobody can look up what's coming, not even in the code.
 - Scores are saved in `data/word_game.json`. Copy that file somewhere now and then if you'd hate to lose your streaks.
 - To add or remove words, edit `games/words.txt`. To change the number of guesses, or have longer words on some days, edit the settings at the top of `games/word_game.py`. Restart the bot after changing settings.
+- To play again on the same day while testing, type `/wordreset` (admins only). It picks a new word and clears everyone's guesses for today, including finished games. Earlier days stay as they are.
 
 ### Setting up the pop-out window
 

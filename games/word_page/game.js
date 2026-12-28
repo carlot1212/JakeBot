@@ -117,7 +117,7 @@ async function enter() {
     const before = board;
     board = await ask("api/guess", { day: board.day, word: typed });
     const counted = board.day === before.day && board.guesses.length > before.guesses.length;
-    if (counted || board.day !== before.day || board.over) typed = "";
+    if (!board.note || board.day !== before.day || board.over) typed = "";
     draw(counted);
     if (board.note) wrong(board.note);
   } catch (error) {

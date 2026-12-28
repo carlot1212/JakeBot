@@ -8,6 +8,7 @@ The window needs some setup (see the README). Without it, everything is in chat.
 
   /word          play today's word
   /wordscores    today's results and everyone's totals
+  /wordreset     new word for today, for testing (admins only)
 
 The rules, and settings like the number of guesses, are in games/word_game.py.
 The words are in games/words.txt. The window is in games/word_window.py.
@@ -20,6 +21,7 @@ from pathlib import Path
 from string import ascii_lowercase
 
 import discord
+from discord import app_commands
 from discord.ext import commands
 from discord.utils import escape_markdown, format_dt
 
@@ -289,6 +291,21 @@ class Word(commands.Cog):
         if rows:
             embed.add_field(name="All time", value=shorten(rows), inline=False)
         await ctx.send(embed=embed, view=self.play_buttons())
+
+    @commands.hybrid_command(name="wordreset", description="Start today's word over with a new word", hidden=True)
+    @commands.guild_only()
+    @commands.has_permissions(manage_guild=True)
+    @app_commands.default_permissions(manage_guild=True)  # only admins see it in the / menu
+    async def wordreset(self, ctx: commands.Context) -> None:
+        cleared = self.game.reset(today())
+        self.typed.clear()
+        log.info("%s reset today's word", ctx.author)
+        players = f"{cleared} player{'' if cleared == 1 else 's'}"
+        await ctx.reply(
+            f"Today has a new word, and today's guesses are cleared ({players}). Earlier days are unchanged.\n"
+            "Type `/word` to play. If your board is already open, close it and open it again.",
+            ephemeral=True,
+        )
 
 
 def shorten(lines: list[str]) -> str:
