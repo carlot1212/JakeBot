@@ -50,6 +50,7 @@ Good to know:
 - An event on a Monday gets one reminder that day, not two.
 - An event at 10 AM or earlier would already have started by 10 AM that day, so it gets "is tomorrow at…" at 10 AM the day before instead. If the day before is the Monday, the Monday reminder covers it.
 - An event created after its Monday only gets the second reminder.
+- If you change an event, the reminders still to come use its new day, time and name. If you cancel it, they stop.
 - Reminders always go by Pacific time (PST, or PDT in summer), whatever time zone the computer running the bot is set to. The event time in the message shows in each person's own time zone.
 - To change the channel, the time, the time zone or the wording, or to only remind about some events, edit the settings at the top of `cogs/reminders.py` and restart the bot.
 

@@ -85,20 +85,28 @@ def planned_posts(event: discord.ScheduledEvent) -> list[tuple[str, str, datetim
     # Each reminder can go out from POST_HOUR until the end of that day (or
     # until the event starts), so if the bot is offline at POST_HOUR it still
     # posts when it comes back.
+    #
+    # The first item is what gets remembered as sent. The Monday reminder is
+    # remembered by week, so moving an event to another day that week doesn't
+    # ping everyone a second time.
     posts = []
     monday = day - timedelta(days=day.weekday())
+    day_before = day - timedelta(days=1)
+    monday_key = f"{monday}:week"
     if at(day, POST_HOUR) < start:
-        posts.append(("today", "Day-of reminder", at(day, POST_HOUR), start, TODAY_MESSAGE))
-    else:
-        day_before = day - timedelta(days=1)
-        if day_before != monday:  # the Monday reminder already covers that day
-            posts.append(("today", "Day-before reminder", at(day_before, POST_HOUR), end_of(day_before), TOMORROW_MESSAGE))
+        posts.append((f"{day}:today", "Day-of reminder", at(day, POST_HOUR), start, TODAY_MESSAGE))
+    elif day_before != monday:
+        posts.append(
+            (f"{day}:day-before", "Day-before reminder", at(day_before, POST_HOUR), end_of(day_before), TOMORROW_MESSAGE)
+        )
+    else:  # early on a Tuesday: the Monday reminder is the only one, so it has to go out for this day
+        monday_key = f"{day}:day-before"
     if monday != day:  # an event on a Monday just gets the day-of reminder
-        posts.insert(0, ("week", "Monday reminder", at(monday, POST_HOUR), end_of(monday), WEEK_MESSAGE))
+        posts.insert(0, (monday_key, "Monday reminder", at(monday, POST_HOUR), end_of(monday), WEEK_MESSAGE))
 
     return [
-        (f"{event.id}:{day.isoformat()}:{kind}", label, post_from, post_until, message.format(**fields))
-        for kind, label, post_from, post_until, message in posts
+        (f"{event.id}:{key}", label, post_from, post_until, message.format(**fields))
+        for key, label, post_from, post_until, message in posts
     ]
 
 
