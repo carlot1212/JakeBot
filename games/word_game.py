@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 # ---- Settings: change these to taste -------------------------------------
 LENGTHS = (5, 5, 5, 5, 5, 5, 5)  # letters in the word, Monday to Sunday (4 to 7)
-MAX_GUESSES = 7
+MAX_GUESSES = 6
 ZONE = ZoneInfo("America/Los_Angeles")  # the new word arrives at midnight here
 # ---------------------------------------------------------------------------
 

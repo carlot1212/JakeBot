@@ -29,6 +29,8 @@ Every command works two ways:
 | `/roll sides:` | `@JakeBot roll 20` | Rolls a dice (6 sides if you leave the number out) |
 | `/word` | `@JakeBot word` | Plays today's word game (see below) |
 | `/wordscores` | `@JakeBot wordscores` | Shows today's results and everyone's totals |
+| `/stack` | `@JakeBot stack` | Plays today's Jake's Stack (see below) |
+| `/stackscores` | `@JakeBot stackscores` | Shows today's Jake's Stack results and totals |
 | `/help` | `@JakeBot help` | Lists all commands |
 
 Mention commands:
@@ -41,12 +43,9 @@ You don't need to turn on the Message Content intent for this. Discord always le
 
 ## Jake's Word
 
-A daily word game. Everyone gets the same secret 5-letter word and 7 guesses to find it.
+A daily word game. Everyone gets the same secret 5-letter word and 6 guesses to find it.
 
-Type `/word` to play. There are two versions, and they share the same word, guesses and scores:
-
-- **In chat:** tap letters on a keyboard in a private message that updates as you play. This works right away.
-- **In a pop-out window:** a full game screen where you can type on a real keyboard. It needs [some setup](#setting-up-the-pop-out-window) first. After that, `/word` and **Play** open the window, and **Play in chat** is there for anyone who can't open it.
+Type `/word` to play. It opens in a pop-out window, where you can type on a real keyboard or tap the one on screen. The window needs [some setup](#setting-up-the-pop-out-window) first, and nobody can play until that's done.
 
 After each guess:
 
@@ -96,9 +95,19 @@ The window is a web page that the bot serves and Discord shows inside the app (D
 
 **3. Restart the bot** with `bash macos_service.sh restart`, then type `/word`.
 
-**Who can open it:** Discord limits apps it hasn't verified. You can open the window, and so can people you add to the app as testers or put on its developer team, in servers with fewer than 25 members. Check [Discord's current rules](https://support-dev.discord.com/hc/en-us/articles/26576097154199-What-are-Verified-and-Unverified-Activities). Everyone else can use **Play in chat**.
+**Who can open it:** Discord limits apps it hasn't verified. You can open the window, and so can people you add to the app as testers or put on its developer team, in servers with fewer than 25 members. Check [Discord's current rules](https://support-dev.discord.com/hc/en-us/articles/26576097154199-What-are-Verified-and-Unverified-Activities). Nobody else can play.
 
-To turn the window off, clear `DISCORD_CLIENT_SECRET` in `.env`, restart the bot and run `tailscale funnel reset`.
+To turn both games off, clear `DISCORD_CLIENT_SECRET` in `.env`, restart the bot and run `tailscale funnel reset`.
+
+## Jake's Stack
+
+A daily guessing game: how many of one thing make another, like bowling balls and a car. Everyone gets the same 4 questions, with 3 tries at each. Getting within 10% scores 3, 2 or 1 points depending on the try.
+
+Type `/stack` to play. It opens in the same pop-out window as Jake's Word, so [set that up](#setting-up-the-pop-out-window) first. Buttons at the top of the window switch between the two games. When you finish, the bot posts your score in the channel without giving any answers away.
+
+- New questions arrive at midnight Pacific time. With 20 questions in the list, they come around again after 5 days.
+- To add questions or change the rules, edit the top of `games/stack_game.py` and restart the bot. Keep every answer under 100,000.
+- Scores are saved in `data/stack_game.json`.
 
 ## Event reminders
 
@@ -124,8 +133,9 @@ bot.py            starts the bot, loads cogs, syncs slash commands
 cogs/general.py   the starter commands above
 cogs/reminders.py event reminders
 cogs/fun.py       joke commands
-cogs/word.py      Jake's Word: commands and the version in chat
-games/            Jake's Word: rules, word list and the pop-out window
+cogs/word.py      Jake's Word: commands and results
+cogs/stack.py     Jake's Stack: commands and results
+games/            both games: rules, word list and the pop-out window
 cogs/_template.py copy this to add your own commands
 .env              your token and server ID (secret - don't share)
 data/             sent reminders and word game scores (created by the bot)
@@ -193,7 +203,7 @@ It asks for your Mac password, then waits until the bot has logged in.
 - **`PrivilegedIntentsRequired` error:** you uncommented an intent in `bot.py` without turning it on in the Developer Portal (Bot tab → Privileged Gateway Intents).
 - **`Improper token has been passed`:** the token in `.env` is wrong. Reset it in the Developer Portal and paste the new one.
 - **Bot is online but says "The application did not respond":** check the bot's window for an error message (on the Mac service: `bash macos_service.sh logs`).
-- **Jake's Word opens in chat instead of the window:** check the bot's log. It says why: no client secret, or Activities aren't turned on in the Developer Portal.
+- **A game says it can't open right now:** check the bot's log. It says why: no client secret, the window's port is taken, or Activities aren't turned on in the Developer Portal.
 - **The Jake's Word window stays blank:** open your `ts.net` address in a browser. "This game runs inside Discord" means the tunnel works, so check the URL mapping. Anything else means the tunnel or the bot isn't running.
 - **The window says Discord couldn't confirm who you are:** if the log says `invalid_client`, the client secret in `.env` is wrong.
 - **Mac: `$'\r': command not found`:** the `.sh` file got Windows line endings while being copied. Fix it with `sed -i '' $'s/\r$//' *.sh`.

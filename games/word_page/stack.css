@@ -1,0 +1,57 @@
+/* Jake's Stack. Everything starts with #stack, so it doesn't change Jake's Word (style.css). */
+#stack {
+  --paper: #f4ead5; --card: #fffaf0; --ink: #2d2a26; --quiet: #6d6559; --line: #d8c9aa; --teal: #0f766e; --rust: #b4471d;
+  height: 100%;
+  overflow-y: auto;
+  padding: calc(var(--top) + 20px) max(calc(var(--right) + 16px), calc(50% - 300px)) calc(var(--bottom) + 32px) max(calc(var(--left) + 16px), calc(50% - 300px));
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.45 Georgia, "Times New Roman", serif;
+}
+#stack header { display: flex; justify-content: space-between; align-items: end; gap: 12px; text-align: left; }
+#stack h1 { font-size: 30px; line-height: 1.1; }
+#stack header p, #stack .small { color: var(--quiet); font-size: 15px; }
+#stack #s-score { font-weight: 700; white-space: nowrap; }
+#stack .card { margin-top: 18px; padding: 22px 20px; background: var(--card); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 var(--line); }
+#stack h2 { font-size: 25px; line-height: 1.3; margin: 6px 0 20px; }
+#stack h2 b { color: var(--teal); }
+#stack h2 i { color: var(--rust); font-style: normal; }
+#stack h3 { margin-top: 20px; font-size: 17px; }
+#stack .switch { min-height: 0; background: none; color: var(--teal); text-decoration: underline; padding: 0; }
+#s-help { margin-top: 22px; }
+
+/* --part is how much of the full size to draw, from 0 to 1. */
+#s-scene { display: flex; align-items: flex-end; justify-content: space-around; height: 230px; margin-bottom: 18px; padding: 0 10px 14px; overflow: hidden; border-radius: 4px; background: linear-gradient(#cfe6e2, #f7e3bd 88%, #a9824f 88%); }
+#s-scene .mine { --full: 165px; font-size: calc(var(--full) * var(--part)); line-height: 1.1; transition: font-size 0.12s; }
+#s-scene .big { font-size: 110px; line-height: 1.1; }
+#s-scene .result { display: flex; flex-direction: column; align-items: center; font-size: 13px; line-height: 1.3; }
+#s-scene .result b { padding: 1px 8px; margin-bottom: 4px; background: var(--card); border-radius: 4px; }
+#s-scene .result div { --full: 150px; font-size: calc(var(--full) * var(--part)); line-height: 1.1; transform-origin: bottom; animation: s-grow 0.7s ease-out; }
+@keyframes s-grow { from { transform: scale(0); } }
+
+#s-amount { display: block; width: 100%; font: 700 46px/1.1 Georgia, serif; text-align: center; color: var(--ink); background: none; border: 0; border-bottom: 3px dashed var(--line); border-radius: 0; user-select: text; -webkit-user-select: text; }
+#s-rail { position: relative; height: 34px; margin: 22px 11px 0; border-bottom: 3px solid var(--ink); }
+#s-rail .out { position: absolute; top: 12px; bottom: 0; background: repeating-linear-gradient(45deg, var(--line) 0 5px, transparent 5px 10px); }
+#s-rail .pin { position: absolute; bottom: 0; width: 4px; height: 24px; margin-left: -2px; background: var(--rust); }
+#s-rail .pin.answer { height: 34px; background: var(--teal); }
+#s-slider { width: 100%; height: 32px; margin: 0; accent-color: var(--teal); cursor: pointer; }
+#stack .ends { display: flex; justify-content: space-between; }
+#s-hint { min-height: 1.5em; margin-top: 14px; font-weight: 700; text-align: center; }
+#s-fact { margin-top: 6px; text-align: center; }
+#s-go { width: 100%; min-height: 50px; margin-top: 16px; font: 700 18px Georgia, serif; color: #fff; background: var(--teal); border-radius: 6px; }
+#stack :focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+#stack ul { list-style: none; padding: 0; margin-top: 16px; }
+#stack li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+#stack li span { overflow-wrap: anywhere; }
+#stack li b { white-space: nowrap; }
+
+@media (max-width: 520px) {
+  #s-scene { padding: 0 4px 14px; }
+  #s-scene .mine { --full: 130px; }
+  #s-scene .result div { --full: 95px; }
+  #s-scene .big { font-size: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #s-scene .mine { transition: none; }
+  #s-scene .result div { animation: none; }
+}

@@ -1,5 +1,6 @@
-// The pop-out window for Jake's Word. The bot (games/word_window.py) serves this
-// page and does all the checking, so the answer is never in here.
+// The pop-out window for Jake's Word, plus signing in and switching to Jake's Stack
+// (stack.js). The bot (games/word_window.py) serves this page and does all the
+// checking, so the answers are never in here.
 
 const KEYS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 const $ = (id) => document.getElementById(id);
@@ -96,7 +97,7 @@ async function signIn() {
   const page = discord.page;
   const data = await ask("api/login", { code, guild: page.get("guild_id"), channel: page.get("channel_id") });
   session = data.session;
-  return data.board;
+  return data;
 }
 
 // ---- playing -----------------------------------------------------------------
@@ -265,24 +266,36 @@ async function refresh() {
 // ---- starting up ---------------------------------------------------------------
 
 function show(text, canRetry) {
-  $("game").hidden = true;
+  $("game").hidden = $("stack").hidden = true;
   $("message").hidden = false;
   $("message-text").textContent = text;
   $("retry").hidden = !canRetry;
 }
 
+async function openGame(name) {
+  if (name === "stack") await stack.load();
+  else board = await ask("api/board");
+  $("message").hidden = true;
+  $("stack").hidden = name !== "stack";
+  $("game").hidden = name === "stack";
+  if (name !== "stack") draw();
+}
+
+function switchTo(name) {
+  openGame(name).catch((error) => show(error.message, true));
+}
+
 let connected = null;
 
 async function start() {
-  if (!discord.page.has("frame_id")) return show("This game runs inside Discord. Type /word in your server to play.", false);
-  show("Opening Jake's Word…", false);
+  if (!discord.page.has("frame_id")) return show("This game runs inside Discord. Type /word or /stack in your server to play.", false);
+  show("Opening the game…", false);
   try {
     connected ??= discord.connect();
     await connected;
-    board = await signIn();
-    $("message").hidden = true;
-    $("game").hidden = false;
-    draw();
+    const data = await signIn();
+    board = data.board;
+    await openGame(data.game);
     window.focus(); // so typing works right away
   } catch (error) {
     show(error.message, true);
@@ -290,7 +303,7 @@ async function start() {
 }
 
 document.addEventListener("keydown", (event) => {
-  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if ($("game").hidden || event.ctrlKey || event.metaKey || event.altKey) return;
   const onButton = event.target.closest?.("button");
   if (event.key === "Enter" && !onButton) press("enter");
   else if (event.key === "Backspace") press("back");
@@ -305,5 +318,7 @@ $("keyboard").addEventListener("click", (event) => {
 // Tapping a key shouldn't select it, or the real Enter key would press it again.
 $("keyboard").addEventListener("mousedown", (event) => event.preventDefault());
 $("retry").addEventListener("click", start);
+$("to-stack").addEventListener("click", () => switchTo("stack"));
+$("to-word").addEventListener("click", () => switchTo("word"));
 setInterval(countDown, 10000);
 start();

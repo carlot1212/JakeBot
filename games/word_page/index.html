@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Jake's Word</title>
+  <title>Jake's Word and Jake's Stack</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stack.css">
 </head>
 <!-- The bot fills in APP_ID when it serves this page. -->
 <body data-app="APP_ID">
   <main id="game" hidden>
     <header>
       <h1>Jake's Word</h1>
-      <p id="date"></p>
+      <p id="day"><span id="date"></span> · <button id="to-stack" class="switch" type="button">Play Jake's Stack</button></p>
       <ul id="legend">
         <li class="hit">right spot</li>
         <li class="near">wrong spot</li>
@@ -25,10 +26,35 @@
       <div id="result" hidden></div>
     </section>
   </main>
+  <main id="stack" hidden>
+    <header>
+      <div>
+        <h1>Jake's Stack</h1>
+        <p><span id="s-date"></span> · <button id="to-word" class="switch" type="button">Play Jake's Word</button></p>
+      </div>
+      <p id="s-score"></p>
+    </header>
+    <section class="card" id="s-game">
+      <p class="small" id="s-round"></p>
+      <h2 id="s-question"></h2>
+      <div id="s-scene" aria-hidden="true"></div>
+      <input id="s-amount" inputmode="numeric" autocomplete="off" aria-label="Your guess">
+      <div id="s-rail" aria-hidden="true"></div>
+      <input id="s-slider" type="range" min="0" max="1000" aria-label="Slide to change your guess">
+      <div class="ends small"><span>1</span><span id="s-most"></span></div>
+      <p id="s-hint" role="status"></p>
+      <p id="s-fact"></p>
+      <button id="s-go" type="button"></button>
+      <ul id="s-tries" aria-label="Your tries"></ul>
+    </section>
+    <section class="card" id="s-end" hidden></section>
+    <p class="small" id="s-help"></p>
+  </main>
   <div id="message" role="status">
-    <p id="message-text">Opening Jake's Word…</p>
+    <p id="message-text">Opening the game…</p>
     <button id="retry" type="button" hidden>Try again</button>
   </div>
+  <script src="stack.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

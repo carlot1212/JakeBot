@@ -42,7 +42,8 @@ body {
 
 header { text-align: center; }
 h1 { font-size: 22px; line-height: 1.2; }
-#date { color: var(--quiet); font-size: 14px; }
+#day { color: var(--quiet); font-size: 14px; }
+.switch { padding: 2px 8px; border-radius: 6px; font-size: 13px; }
 #legend { list-style: none; padding: 0; margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; color: var(--quiet); font-size: 13px; }
 #legend li::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
 #legend .hit::before { background: var(--hit); }

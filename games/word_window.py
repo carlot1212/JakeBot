@@ -1,8 +1,11 @@
-"""The pop-out window for Jake's Word (a Discord "Activity").
+"""The pop-out window for Jake's Word and Jake's Stack (a Discord "Activity").
+
+An app only gets one window, so both games are on the same page.
 
 Discord shows a web page inside the app. This serves that page, works out who's
-playing, and checks their guesses. It uses the same words, scores and streaks as
-the version in chat. The page itself is in games/word_page/.
+playing, and checks their guesses. The rules and
+scores are in games/word_game.py and games/stack_game.py, and the page itself is
+in games/word_page/.
 
 It only listens on this computer. A tunnel (see the README) lets Discord reach it.
 """
@@ -17,6 +20,7 @@ import aiohttp
 import discord
 from aiohttp import web
 
+from games import stack_game
 from games.word_game import MAX_GUESSES, check, next_word_at, today
 
 # ---- Settings -------------------------------------------------------------
@@ -47,6 +51,7 @@ class WordWindow:
         self.cog = cog  # the Word cog in cogs/word.py
         self.secret = secret
         self.players: dict[str, Player] = {}  # session -> who it belongs to
+        self.wants: dict[int, str] = {}  # player ID -> the game they're opening
 
     async def start(self) -> None:
         app = web.Application(client_max_size=4096)
@@ -57,6 +62,10 @@ class WordWindow:
             web.post("/api/login", self.login),
             web.get("/api/board", self.board),
             web.post("/api/guess", self.guess),
+            web.get("/stack.css", self.file),
+            web.get("/stack.js", self.file),
+            web.get("/api/stack", self.stack),
+            web.post("/api/stack/guess", self.stack_guess),
         ])
         self.runner = web.AppRunner(app, access_log=None)
         await self.runner.setup()
@@ -77,7 +86,7 @@ class WordWindow:
         return web.Response(text=html, content_type="text/html", headers={"Cache-Control": "no-cache"})
 
     async def file(self, request: web.Request) -> web.FileResponse:
-        # Only the two files listed in start() get here.
+        # Only the files listed in start() get here.
         return web.FileResponse(PAGE / request.path.lstrip("/"), headers={"Cache-Control": "no-cache"})
 
     # ---- who's playing ------------------------------------------------------------
@@ -110,7 +119,7 @@ class WordWindow:
         self.players = {key: player for key, player in self.players.items() if now - player.since < SESSION_LENGTH}
         session = secrets.token_urlsafe(32)
         player = self.players[session] = Player(user_id, member.display_name, guild.id, channel, now)
-        return web.json_response({"session": session, "board": self.describe(player)})
+        return web.json_response({"session": session, "board": self.describe(player), "game": self.wants.pop(user_id, "word")})
 
     async def user_id(self, code: str) -> int | None:
         """Swap the page's one-time code for the player's Discord ID."""
@@ -159,11 +168,14 @@ class WordWindow:
 
         wrong = game.guess(day, player.id, player.name, player.guild, str(data.get("word")))
         if wrong is None and game.is_over(day, player.id) and player.channel is not None:
-            try:
-                await player.channel.send(**self.cog.result(player.id, player.name, day))
-            except discord.HTTPException as error:
-                log.warning("Couldn't post a Jake's Word result: %s", error)
+            await self.post(player, self.cog.result(player.id, player.name, day))
         return web.json_response(self.describe(player, wrong or ""))
+
+    async def post(self, player: Player, result: dict) -> None:
+        try:
+            await player.channel.send(**result)
+        except discord.HTTPException as error:
+            log.warning("Couldn't post a game result: %s", error)
 
     def describe(self, player: Player, note: str = "") -> dict:
         """Everything the page needs to draw the board. The word is only in it once they've finished."""
@@ -186,6 +198,66 @@ class WordWindow:
             board["next"] = next_word_at(day).timestamp()
             board["results"] = [{"name": name, "score": score} for name, score in game.results_on(day, player.guild)]
         return board
+
+    # ---- playing Jake's Stack ---------------------------------------------------------
+
+    async def stack(self, request: web.Request) -> web.Response:
+        player = self.player(request)
+        if player is None:
+            return problem("Signed out.", 401)
+        return web.json_response(self.describe_stack(player))
+
+    async def stack_guess(self, request: web.Request) -> web.Response:
+        player = self.player(request)
+        if player is None:
+            return problem("Signed out.", 401)
+        data = await read(request)
+        cog, day = self.cog.bot.get_cog("Stack"), today()
+        if data.get("day") != day.isoformat():
+            return web.json_response(self.describe_stack(player, "There are new questions! Here are today's."))
+        question, amount = data.get("question"), data.get("amount")
+        if type(question) is not int or type(amount) is not int:
+            return problem("That isn't a number.")
+
+        wrong = cog.game.guess(day, player.id, player.name, player.guild, question, amount)
+        if wrong is None and cog.game.is_over(day, player.id) and player.channel is not None:
+            await self.post(player, cog.result(player.id, player.name, day))
+        return web.json_response(self.describe_stack(player, wrong or ""))
+
+    def describe_stack(self, player: Player, note: str = "") -> dict:
+        """Everything the page needs. An answer is only in it once they've finished that question."""
+        game, day = self.cog.bot.get_cog("Stack").game, today()
+        points, questions = game.points(day, player.id), []
+        for i, (q, tries) in enumerate(zip(game.questions_on(day), game.tries(day, player.id))):
+            small, ask, big, small_size, big_size, unit, small_picture, big_picture = q
+            question = {
+                "small": small,
+                "ask": ask,
+                "big": big,
+                "pictures": [small_picture, big_picture],
+                "tries": [{"amount": n, "mark": stack_game.mark(n, q)} for n in tries],
+                "done": game.is_done(day, player.id, i),
+                "points": points[i],
+            }
+            if question["done"]:
+                question["answer"] = stack_game.answer_to(q)
+                question["fact"] = f"{big_size:,} {unit} ÷ {small_size:,} {unit}"
+            questions.append(question)
+        state = {
+            "day": day.isoformat(),
+            "date": f"{day:%A, %B} {day.day}",
+            "max": stack_game.TRIES,
+            "most": stack_game.MOST,
+            "close": round(stack_game.CLOSE * 100),
+            "questions": questions,
+            "over": all(q["done"] for q in questions),
+            "note": note,
+        }
+        if state["over"]:
+            state["streak"] = game.streak(day, player.id)
+            state["next"] = next_word_at(day).timestamp()
+            state["results"] = [{"name": n, "score": score} for n, score in game.results_on(day, player.guild)]
+        return state
 
 
 async def read(request: web.Request) -> dict:
