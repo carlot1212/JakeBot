@@ -1,11 +1,11 @@
-"""The pop-out window for Jake's Word and Jake's Stack (a Discord "Activity").
+"""The pop-out window for all the games (a Discord "Activity").
 
-An app only gets one window, so both games are on the same page.
+An app only gets one window, so every game is on the same page, with a menu to
+pick one.
 
 Discord shows a web page inside the app. This serves that page, works out who's
-playing, and checks their guesses. The rules and
-scores are in games/word_game.py and games/stack_game.py, and the page itself is
-in games/word_page/.
+playing, and checks their guesses. The page is in games/word_page/. The rules and
+scores are in games/word_game.py, games/stack_game.py and games/daily/.
 
 It only listens on this computer. A tunnel (see the README) lets Discord reach it.
 """
@@ -23,6 +23,7 @@ import discord
 from aiohttp import web
 
 from games import stack_game
+from games.daily_game import FOLDER, DailyGame
 from games.word_game import MAX_GUESSES, check, next_word_at, today
 
 # ---- Settings -------------------------------------------------------------
@@ -68,6 +69,12 @@ class WordWindow:
             web.get("/stack.js", self.file),
             web.get("/api/stack", self.stack),
             web.post("/api/stack/guess", self.stack_guess),
+            web.get("/daily.css", self.file),
+            web.get("/daily.js", self.file),
+            web.get(r"/games/{game}/{file:page\.(?:js|css)}", self.game_file),
+            web.get("/api/menu", self.menu),
+            web.get("/api/daily/{game}", self.daily),
+            web.post("/api/daily/{game}", self.daily_move),
         ])
         self.runner = web.AppRunner(app, access_log=None)
         await self.runner.setup()
@@ -76,6 +83,10 @@ class WordWindow:
         except OSError:
             await self.runner.cleanup()
             raise
+
+    @property
+    def games(self) -> dict[str, DailyGame]:
+        return self.cog.bot.get_cog("Daily").games
 
     async def stop(self) -> None:
         await self.runner.cleanup()
@@ -88,10 +99,22 @@ class WordWindow:
         # Discord can hold on to old copies of the other files, which breaks the page after an update.
         # Adding ?v=... that changes with the file's contents makes it fetch the new one.
         html = re.sub(r'(?<=href="|\ssrc=")[a-z]+\.(?:css|js)(?=")', self.versioned, html)
+        tags = []
+        for game in self.games:
+            folder = FOLDER / game
+            tags.append(f'<link rel="stylesheet" href="games/{game}/page.css?v={version(folder / "page.css")}">')
+            tags.append(f'<script src="games/{game}/page.js?v={version(folder / "page.js")}"></script>')
+        html = html.replace("<!-- GAMES -->", "\n  ".join(tags))
         return web.Response(text=html, content_type="text/html", headers={"Cache-Control": "no-store"})
 
     def versioned(self, name: re.Match) -> str:
-        return f"{name[0]}?v={hashlib.sha256((PAGE / name[0]).read_bytes()).hexdigest()[:12]}"
+        return f"{name[0]}?v={version(PAGE / name[0])}"
+
+    async def game_file(self, request: web.Request) -> web.FileResponse:
+        if request.match_info["game"] not in self.games:
+            raise web.HTTPNotFound
+        path = FOLDER / request.match_info["game"] / request.match_info["file"]
+        return web.FileResponse(path, headers={"Cache-Control": "no-cache"})
 
     async def file(self, request: web.Request) -> web.FileResponse:
         # Only the files listed in start() get here.
@@ -104,7 +127,7 @@ class WordWindow:
         guild_id, channel_id = number(data.get("guild")), number(data.get("channel"))
         guild = self.cog.bot.get_guild(guild_id)
         if guild is None:
-            return problem("Open Jake's Word from a server that has JakeBot in it.")
+            return problem("Open the games from a server that has JakeBot in it.")
 
         user_id = await self.user_id(str(data.get("code")))
         if user_id is None:
@@ -127,7 +150,7 @@ class WordWindow:
         self.players = {key: player for key, player in self.players.items() if now - player.since < SESSION_LENGTH}
         session = secrets.token_urlsafe(32)
         player = self.players[session] = Player(user_id, member.display_name, guild.id, channel, now)
-        return web.json_response({"session": session, "board": self.describe(player), "game": self.wants.pop(user_id, "word")})
+        return web.json_response({"session": session, "board": self.describe(player), "game": self.wants.pop(user_id, "menu")})
 
     async def user_id(self, code: str) -> int | None:
         """Swap the page's one-time code for the player's Discord ID."""
@@ -143,14 +166,14 @@ class WordWindow:
                     answer = await reply.json()
                     if reply.status != 200:
                         # "invalid_client" means DISCORD_CLIENT_SECRET in .env is wrong.
-                        log.warning("Discord refused a Jake's Word sign-in: %s", answer.get("error"))
+                        log.warning("Discord refused a game sign-in: %s", answer.get("error"))
                         return None
                 headers = {"Authorization": f"Bearer {answer['access_token']}"}
                 async with http.get(f"{DISCORD}/users/@me", headers=headers) as reply:
                     reply.raise_for_status()
                     return int((await reply.json())["id"])
         except (aiohttp.ClientError, TimeoutError) as error:
-            log.warning("Couldn't reach Discord for a Jake's Word sign-in: %s", error)
+            log.warning("Couldn't reach Discord for a game sign-in: %s", error)
             return None
 
     def player(self, request: web.Request) -> Player | None:
@@ -266,6 +289,77 @@ class WordWindow:
             state["next"] = next_word_at(day).timestamp()
             state["results"] = [{"name": n, "score": score} for n, score in game.results_on(day, player.guild)]
         return state
+
+    # ---- the games in games/daily/ -------------------------------------------------------
+
+    async def menu(self, request: web.Request) -> web.Response:
+        player = self.player(request)
+        if player is None:
+            return problem("Signed out.", 401)
+        day, stack = today(), self.cog.bot.get_cog("Stack").game
+        items = [
+            ("word", "Jake's Word", "Guess the five-letter word", "🔤", self.cog.game.is_over(day, player.id)),
+            ("stack", "Jake's Stack", "How many of these make one of those?", "🥞", stack.finished(day, player.id)),
+        ]
+        items += [(g.id, g.name, g.blurb, g.icon, g.finished(day, player.id)) for g in self.games.values()]
+        keys = ("id", "name", "blurb", "icon", "done")
+        return web.json_response({"date": pretty(day), "games": [dict(zip(keys, item)) for item in items]})
+
+    async def daily(self, request: web.Request) -> web.Response:
+        player, game = self.player(request), self.games.get(request.match_info["game"])
+        if player is None:
+            return problem("Signed out.", 401)
+        if game is None:
+            return problem("There's no such game.", 404)
+        return web.json_response(self.describe_daily(game, player))
+
+    async def daily_move(self, request: web.Request) -> web.Response:
+        player, game = self.player(request), self.games.get(request.match_info["game"])
+        if player is None:
+            return problem("Signed out.", 401)
+        if game is None:
+            return problem("There's no such game.", 404)
+        data, day = await read(request), today()
+        if data.get("day") != day.isoformat():
+            return web.json_response(self.describe_daily(game, player, "There's a new game! Here's today's."))
+        move = data.get("move")
+        if not isinstance(move, dict):
+            return problem("That move didn't work.")
+
+        wrong = game.make_move(day, player.id, player.name, player.guild, move)
+        if wrong is None and game.finished(day, player.id) and player.channel is not None:
+            await self.post(player, self.cog.bot.get_cog("Daily").result(game, player.id, day))
+        return web.json_response(self.describe_daily(game, player, wrong or ""))
+
+    def describe_daily(self, game: DailyGame, player: Player, note: str = "") -> dict:
+        """Everything the page needs. Each game's view() decides what the player may know."""
+        day = today()
+        puzzle, play = game.day(day)["puzzle"], game.play_of(day, player.id)
+        state = {
+            "id": game.id,
+            "name": game.name,
+            "day": day.isoformat(),
+            "date": pretty(day),
+            "score": game.score(puzzle, play),
+            "max": game.max_score(puzzle),
+            "over": game.is_over(puzzle, play),
+            "note": note,
+            "view": game.view(puzzle, play),
+        }
+        if state["over"]:
+            state["streak"] = game.streak(day, player.id)
+            state["next"] = next_word_at(day).timestamp()
+            state["results"] = [{"name": n, "score": score} for n, score, _ in game.results_on(day, player.guild)]
+        return state
+
+
+def pretty(day) -> str:
+    return f"{day:%A, %B} {day.day}"
+
+
+def version(file: Path) -> str:
+    """Changes whenever the file does."""
+    return hashlib.sha256(file.read_bytes()).hexdigest()[:12]
 
 
 async def read(request: web.Request) -> dict:

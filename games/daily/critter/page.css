@@ -1,0 +1,138 @@
+/* Jake's Critter: a garden at dusk. */
+
+#daily.g-critter {
+  --bg: #37306d;
+  --ink: #fff6df;
+  --soft: #dcd9f3;
+  --card: #234a46;
+  --edge: #7fa08f;
+  --accent: #ffc655;
+  --on-accent: #2b2145;
+  --leaf: #2f6a53;
+  --petal: #f0f6da; /* the animals' cards */
+  --petal-ink: #1f3529;
+  background: linear-gradient(#37306d, #553d7c 38%, #2a4d52 78%, #1f4a40);
+}
+/* Not a grid: the parts that stick to the top and bottom need the whole column to move in. */
+#daily.g-critter #d-game { display: flex; flex-direction: column; gap: 14px; }
+#daily.g-critter #d-game h2 { font-size: 18px; line-height: 1.25; }
+
+/* ---- the garden ---- */
+
+#daily.g-critter .scene {
+  position: relative;
+  aspect-ratio: 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(#29265e, #6a4687 42%, #d9776f 68%, #f2a65e);
+  scroll-margin-top: calc(var(--top) + 12px);
+}
+#daily.g-critter .scene svg { display: block; width: 100%; height: 100%; }
+#daily.g-critter .moon { fill: #fdf0c8; }
+#daily.g-critter .glow { fill: #fdf0c8; opacity: 0.18; }
+#daily.g-critter .crater { fill: #ecd9a2; }
+#daily.g-critter .hills { fill: #6b4a7c; }
+#daily.g-critter .b0 { fill: #2b5b57; }
+#daily.g-critter .b1 { fill: #1d4539; }
+#daily.g-critter .grass { fill: #12302a; }
+#daily.g-critter .eyes ellipse { fill: #ffe98f; }
+#daily.g-critter .eyes circle { fill: #14211c; }
+#daily.g-critter .eyes { transform-box: fill-box; transform-origin: center; }
+#daily.g-critter .firefly { fill: #8f86ad; }
+#daily.g-critter .firefly.lit { fill: #fff3a6; }
+#daily.g-critter .halo { opacity: 0.35; }
+#daily.g-critter .critter {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  font-size: clamp(64px, 20vw, 118px);
+  line-height: 1;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.45));
+}
+
+/* ---- who it was ---- */
+
+#daily.g-critter .reveal { padding: 16px 18px; text-align: center; color: var(--petal-ink); background: var(--petal); border-radius: 28px 8px; }
+#daily.g-critter #d-game .reveal h2 { font-size: 30px; line-height: 1.15; }
+#daily.g-critter .reveal ul { list-style: none; margin-top: 10px; padding: 0; display: grid; gap: 6px; }
+
+/* ---- animals left, points and misses ---- */
+
+#daily.g-critter .status { position: sticky; top: calc(var(--top) + 6px); z-index: 1; padding: 8px 10px; text-align: center; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; }
+#daily.g-critter .counts { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+#daily.g-critter .counts b { display: block; font-size: 22px; line-height: 1.1; color: var(--accent); }
+#daily.g-critter .counts span { font-size: 13px; }
+#daily.g-critter .news { margin-top: 4px; font-weight: 700; font-size: 15px; }
+
+/* ---- the animals ---- */
+
+#daily.g-critter .tiles { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 6px; }
+#daily.g-critter .tile {
+  position: relative;
+  min-width: 0;
+  min-height: 64px;
+  padding: 6px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--petal-ink);
+  background: var(--petal);
+  border: 3px solid transparent;
+  border-radius: 14px;
+}
+#daily.g-critter .tile .icon { font-size: 26px; line-height: 1.1; }
+#daily.g-critter .tile .name { max-width: 100%; font-size: 12px; line-height: 1.15; overflow-wrap: anywhere; }
+#daily.g-critter .tile[aria-pressed="true"] { background: #ffe39a; border-color: #d9822b; }
+#daily.g-critter .tile:disabled { opacity: 1; }
+#daily.g-critter .tile.it { background: var(--accent); border-color: #fff; }
+#daily.g-critter .tile.out { color: var(--soft); background: rgb(0 0 0 / 0.14); border: 1px dashed #8f88b8; }
+#daily.g-critter .tile.out .icon { opacity: 0.35; filter: grayscale(1); }
+#daily.g-critter .tile.out .name { text-decoration: line-through; }
+#daily.g-critter .tile.wrong::after { content: "✗"; position: absolute; top: 2px; right: 6px; font-size: 18px; line-height: 1; color: #ffb3a1; }
+
+/* ---- the questions ---- */
+
+#daily.g-critter .questions ul { list-style: none; margin-top: 8px; padding: 0; display: grid; gap: 8px; }
+#daily.g-critter .questions li { min-width: 0; }
+#daily.g-critter .ask { width: 100%; height: 100%; min-height: 46px; padding: 8px 14px; text-align: left; line-height: 1.25; color: var(--ink); background: var(--leaf); border: 1px solid #86b79a; border-radius: 22px 6px; }
+#daily.g-critter .asked { min-height: 46px; padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; line-height: 1.25; background: rgb(0 0 0 / 0.2); border: 1px solid transparent; border-radius: 22px 6px; }
+#daily.g-critter .answer { flex: none; display: grid; justify-items: center; }
+#daily.g-critter .answer b { min-width: 58px; padding: 1px 8px; text-align: center; color: #1b2b20; background: #b8e986; border-radius: 9px; }
+#daily.g-critter .no .answer b { background: #ffb8a3; }
+#daily.g-critter .answer small { font-size: 12px; color: var(--soft); }
+
+/* ---- "Is it the lion?" ---- */
+
+#daily.g-critter .confirm { position: sticky; bottom: calc(var(--bottom) + 10px); z-index: 2; padding: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--petal-ink); background: var(--petal); border-radius: 16px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.5); }
+#daily.g-critter .confirm p { flex: 1 1 200px; line-height: 1.3; }
+#daily.g-critter .confirm small { display: block; font-size: 14px; }
+#daily.g-critter .confirm button { flex: 1 1 90px; min-height: 46px; padding: 8px 14px; }
+#daily.g-critter .guess { color: var(--on-accent); background: var(--accent); }
+#daily.g-critter .cancel { color: var(--petal-ink); background: #cfdcb4; }
+#daily.g-critter .confirm :focus-visible { outline-color: #7a3d00; }
+
+/* If something goes wrong, show it on screen no matter where they've scrolled to. */
+#daily.g-critter #d-note:not(:empty) { position: sticky; bottom: calc(var(--bottom) + 10px); z-index: 3; padding: 10px; color: var(--petal-ink); background: #ffd9c7; border-radius: 12px; }
+#daily.g-critter:has(.confirm) #d-note:not(:empty) { bottom: calc(var(--bottom) + 140px); }
+
+@media (min-width: 560px) {
+  #daily.g-critter .tiles { grid-template-columns: repeat(5, 1fr); }
+  #daily.g-critter .tile .icon { font-size: 30px; }
+  #daily.g-critter .tile .name { font-size: 13px; }
+  #daily.g-critter .questions ul { grid-template-columns: 1fr 1fr; }
+  #daily.g-critter .confirm button { flex: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #daily.g-critter .eyes { animation: critter-blink 5s infinite; animation-delay: calc(var(--i) * -0.77s); }
+  #daily.g-critter .firefly.lit { animation: critter-drift 6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); }
+  #daily.g-critter .critter { animation: critter-pop 0.6s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; }
+  #daily.g-critter .leaving { animation: critter-leave 0.6s ease-out backwards; }
+}
+@keyframes critter-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
+@keyframes critter-drift { from { transform: translate(-4px, 3px); } to { transform: translate(5px, -4px); opacity: 0.75; } }
+@keyframes critter-pop { from { transform: translate(-50%, 100%); } }
+@keyframes critter-leave { from { color: var(--petal-ink); background: var(--petal); transform: scale(1.05); } }

@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Jake's Word and Jake's Stack</title>
+  <title>Jake's Games</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="stack.css">
+  <link rel="stylesheet" href="daily.css">
 </head>
 <!-- The bot fills in APP_ID when it serves this page. -->
 <body data-app="APP_ID">
   <main id="game" hidden>
     <header>
       <h1>Jake's Word</h1>
-      <p id="day"><span id="date"></span> · <button id="to-stack" class="switch" type="button">Play Jake's Stack</button></p>
+      <p id="day"><span id="date"></span> · <button class="switch to-menu" type="button">All games</button></p>
       <ul id="legend">
         <li class="hit">right spot</li>
         <li class="near">wrong spot</li>
@@ -30,7 +31,7 @@
     <header>
       <div>
         <h1>Jake's Stack</h1>
-        <p><span id="s-date"></span> · <button id="to-word" class="switch" type="button">Play Jake's Word</button></p>
+        <p><span id="s-date"></span> · <button class="switch to-menu" type="button">All games</button></p>
       </div>
       <p id="s-score"></p>
     </header>
@@ -50,11 +51,32 @@
     <section class="card" id="s-end" hidden></section>
     <p class="small" id="s-help"></p>
   </main>
+  <main id="menu" hidden>
+    <h1>Jake's Games</h1>
+    <p id="menu-date"></p>
+    <ul id="menu-list"></ul>
+  </main>
+  <!-- The games in games/daily/ are all drawn in here. -->
+  <main id="daily" hidden>
+    <header>
+      <div>
+        <h1 id="d-name"></h1>
+        <p><span id="d-date"></span> · <button class="switch to-menu" type="button">All games</button></p>
+      </div>
+      <p id="d-score"></p>
+    </header>
+    <p id="d-help"></p>
+    <section id="d-game"></section>
+    <p id="d-note" role="status"></p>
+    <section id="d-end" hidden></section>
+  </main>
   <div id="message" role="status">
     <p id="message-text">Opening the game…</p>
     <button id="retry" type="button" hidden>Try again</button>
   </div>
   <script src="stack.js"></script>
+  <script src="daily.js"></script>
+  <!-- GAMES -->
   <script src="game.js"></script>
 </body>
 </html>

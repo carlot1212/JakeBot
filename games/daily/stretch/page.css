@@ -1,0 +1,71 @@
+/* Jake's Stretch: a sunny page with a pink rubber band across the top. */
+
+#daily.g-stretch {
+  --bg: #ffd233;
+  --ink: #2a1a5e;
+  --soft: #4e3f7a;
+  --card: #ffffff;
+  --edge: #d9cff5;
+  --accent: #4b2bd6;
+  --on-accent: #ffffff;
+  --band: #d81b5b;
+  background: radial-gradient(circle at 12px 12px, #ffdd66 5px, transparent 5.5px) 0 0 / 40px 40px, var(--bg);
+}
+#daily.g-stretch #d-end { border-radius: 22px; box-shadow: 0 5px 0 #dfa800; }
+#daily.g-stretch #d-game { margin-top: 10px; }
+
+/* ---- the band ----
+   --pull is how far it's stretched, from 0 to 1. Everything is placed from --end,
+   which is where Jake is holding it. */
+
+#daily.g-stretch .scene { position: relative; height: 128px; overflow: hidden; border-radius: 12px; }
+#daily.g-stretch .scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; height: 4px; border-radius: 2px; background: var(--ink); }
+#daily.g-stretch .scene > * { --end: calc(84px + (100% - 150px) * var(--pull)); position: absolute; }
+#daily.g-stretch .tick { left: var(--end); bottom: 0; transform: translateX(-50%); font-size: 13px; font-weight: 700; line-height: 18px; }
+#daily.g-stretch .post { left: 20px; bottom: 26px; width: 14px; height: 74px; border-radius: 7px 7px 0 0; background: var(--accent); }
+#daily.g-stretch .band {
+  left: 12px;
+  bottom: calc(53px + 10px * var(--pull));
+  width: calc(var(--end) - 12px);
+  height: calc(36px - 20px * var(--pull));
+  border: calc(8px - 4px * var(--pull)) solid var(--band);
+  border-radius: 18px;
+}
+#daily.g-stretch .ghost { border-width: 2px; border-style: dashed; border-color: var(--ink); opacity: 0; }
+#daily.g-stretch .ghost.on { opacity: 0.75; }
+#daily.g-stretch .jake { left: calc(var(--end) - 10px); bottom: 24px; width: 72px; height: 92px; }
+#daily.g-stretch .jake svg { display: block; overflow: visible; }
+#daily.g-stretch .jake.strain .calm, #daily.g-stretch .jake:not(.strain) .effort { display: none; }
+#daily.g-stretch .band, #daily.g-stretch .jake { transition: all 0.8s cubic-bezier(0.3, 1.7, 0.5, 1); }
+
+/* Tied back together after a snap. */
+#daily.g-stretch .knot { position: absolute; left: 50%; top: -12px; width: 16px; height: 16px; margin-left: -8px; border: 4px solid var(--band); border-radius: 50% 50% 50% 0; background: var(--bg); transform: rotate(-45deg); }
+#daily.g-stretch .snap { left: 50%; top: 4px; padding: 4px 16px; border-radius: 999px; color: var(--on-accent); background: var(--ink); font-size: 24px; transform: translateX(-50%) rotate(-5deg); animation: g-stretch-snap 1.6s both; }
+@keyframes g-stretch-snap {
+  0% { opacity: 0; transform: translateX(-50%) rotate(-20deg) scale(0.3); }
+  15% { opacity: 1; transform: translateX(-50%) rotate(-5deg) scale(1.25); }
+  25%, 75% { opacity: 1; transform: translateX(-50%) rotate(-5deg) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) rotate(-5deg) scale(1); }
+}
+
+/* ---- the cards ---- */
+
+#daily.g-stretch .card { margin-top: 12px; padding: 16px; border-radius: 22px; background: var(--card); box-shadow: 0 5px 0 #dfa800; overflow-wrap: anywhere; }
+#daily.g-stretch .card h2 { font-size: 24px; line-height: 1.2; outline: none; }
+#daily.g-stretch .soft { color: var(--soft); font-size: 15px; }
+#daily.g-stretch .missed { margin-top: 8px; padding: 8px 12px; border-left: 5px solid var(--band); border-radius: 6px; background: #ffe9f0; font-size: 15px; }
+#daily.g-stretch input { display: block; width: 100%; height: 50px; margin: 12px 0 6px; padding: 0 14px; border: 2px solid var(--accent); border-radius: 14px; background: #f7f4ff; font-size: 20px; }
+#daily.g-stretch button.main { min-height: 50px; border-radius: 999px; font-size: 18px; font-weight: 700; box-shadow: 0 4px 0 #2f1896; }
+#daily.g-stretch button.main:active { transform: translateY(3px); box-shadow: 0 1px 0 #2f1896; }
+
+#daily.g-stretch .top { display: flex; justify-content: space-between; gap: 12px; }
+#daily.g-stretch .top b { color: var(--ink); white-space: nowrap; }
+#daily.g-stretch .answer { font-size: 22px; font-weight: 700; line-height: 1.25; }
+#daily.g-stretch small { color: var(--soft); font-size: 14px; font-weight: 400; white-space: nowrap; }
+#daily.g-stretch .card ul, #daily.g-stretch .card ol { padding: 0; list-style: none; }
+#daily.g-stretch .card ol > li { margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--edge); }
+
+@media (prefers-reduced-motion: reduce) {
+  #daily.g-stretch .band, #daily.g-stretch .jake { transition: none; }
+  #daily.g-stretch .snap { animation: none; }
+}

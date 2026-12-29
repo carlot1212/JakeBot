@@ -1,0 +1,49 @@
+/* The menu, and what the games in games/daily/ share. Each game changes the colors
+   (and anything else) in its own page.css, under its own class, like .g-slice. */
+
+#menu, #daily {
+  height: 100%;
+  overflow-y: auto;
+  padding: calc(var(--top) + 20px) max(calc(var(--right) + 16px), calc(50% - 300px)) calc(var(--bottom) + 32px) max(calc(var(--left) + 16px), calc(50% - 300px));
+}
+
+#menu h1 { font-size: 28px; }
+#menu-date { color: var(--quiet); }
+#menu-list { list-style: none; padding: 0; margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+#menu-list button { width: 100%; height: 100%; min-height: 68px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-align: left; }
+#menu-list .done { opacity: 0.6; }
+#menu-list .icon { font-size: 28px; line-height: 1; }
+#menu-list .text { display: grid; }
+#menu-list small { color: var(--quiet); font-size: 13px; font-weight: 400; }
+
+/* Colors a game can change. The defaults suit a dark page. */
+#daily {
+  --bg: #17161c; /* the page */
+  --ink: #f3f1f8; /* text */
+  --soft: #b3afc0; /* quieter text */
+  --card: #24222c; /* boxes */
+  --edge: #4b4857; /* lines and borders */
+  --accent: #7c4fe0; /* buttons */
+  --on-accent: #ffffff; /* text on buttons */
+  background: var(--bg);
+  color: var(--ink);
+}
+#daily header { display: flex; justify-content: space-between; align-items: end; gap: 12px; text-align: left; }
+#daily h1 { font-size: 28px; line-height: 1.1; }
+#daily header p, #daily .quiet, #d-help { color: var(--soft); font-size: 15px; }
+#daily #d-score { font-weight: 700; white-space: nowrap; }
+#daily .switch { padding: 0; background: none; color: inherit; text-decoration: underline; }
+#d-help { margin-top: 10px; }
+#d-game { margin-top: 18px; }
+#d-note { min-height: 1.5em; margin-top: 12px; font-weight: 700; text-align: center; }
+#d-end { margin-top: 8px; padding: 18px; background: var(--card); border: 1px solid var(--edge); border-radius: 12px; }
+#d-end h3 { margin-top: 16px; font-size: 15px; }
+#d-end ul { list-style: none; padding: 0; }
+#d-end li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--edge); }
+#d-end li span { overflow-wrap: anywhere; }
+
+/* For a game's main button: make("button", "main", "Check") */
+#d-game button.main { width: 100%; min-height: 48px; margin-top: 14px; color: var(--on-accent); background: var(--accent); }
+#d-game button:disabled { opacity: 0.45; cursor: default; transform: none; filter: none; }
+#d-game input { font: inherit; color: inherit; user-select: text; -webkit-user-select: text; }
+#daily :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

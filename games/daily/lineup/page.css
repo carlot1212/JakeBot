@@ -1,0 +1,135 @@
+/* Jake's Line-Up: school photo day, with a painted backdrop, curtains and steps to stand on. */
+
+#daily.g-lineup {
+  --bg: #cfe8ea;
+  --ink: #12313a;
+  --soft: #34565f;
+  --card: #ffffff;
+  --edge: #7ba6ae;
+  --accent: #a3213b;
+  --on-accent: #ffffff;
+  --good: #1d6b45;
+  --gold: #f4c64e;
+  background: radial-gradient(circle at 15% 8%, #e6f5f4, transparent 45%), radial-gradient(circle at 90% 55%, #dcf0f0, transparent 50%), var(--bg);
+}
+
+/* ---- the photo ---- */
+
+#daily.g-lineup .stage {
+  container-type: inline-size;
+  position: relative;
+  height: 184px;
+  scroll-margin-top: calc(var(--top) + 16px);
+  overflow: hidden;
+  border: 8px solid #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgb(18 49 58 / 0.3);
+  /* Height lines over a blotchy painted backdrop. */
+  background:
+    repeating-linear-gradient(to top, transparent 0 23px, rgb(255 255 255 / 0.4) 23px 24px),
+    radial-gradient(circle at 30% 40%, #8fc3c4, transparent 55%),
+    radial-gradient(circle at 75% 30%, #7bb3bb, transparent 50%),
+    #4f8d9a;
+}
+/* A curtain on each side, and a gold rail along the top. */
+#daily.g-lineup .stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--gold), #c9932a) top / 100% 5px,
+    repeating-linear-gradient(to right, #8c1a31 0 4px, #b52c48 4px 8px) left / 16px 100%,
+    repeating-linear-gradient(to left, #8c1a31 0 4px, #b52c48 4px 8px) right / 16px 100%;
+  background-repeat: no-repeat;
+}
+#daily.g-lineup .group { position: absolute; inset: 0 18px; display: flex; }
+#daily.g-lineup .spot { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: end; }
+#daily.g-lineup .head { font-size: clamp(20px, 7cqw, 36px); line-height: 1.15; font-weight: 700; color: #ffffff; }
+#daily.g-lineup .body {
+  width: 78%;
+  max-width: 38px;
+  height: 26px;
+  border-radius: 9px 9px 0 0;
+  background: #33525c;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: center;
+}
+#daily.g-lineup .right .body { background: var(--good); }
+#daily.g-lineup .wrong .body { background: var(--accent); }
+/* Everyone stands a bit higher than the one before. */
+#daily.g-lineup .step {
+  width: 100%;
+  height: calc(20px + var(--i) * 8px);
+  border-top: 3px solid #f0cf96;
+  border-right: 1px solid #a87b3c;
+  background: #d9ab66;
+  color: #3d2708;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+#daily.g-lineup .flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; animation: lineup-flash 0.7s ease-out; }
+@keyframes lineup-flash { from { opacity: 1; } }
+
+/* ---- the line ---- */
+
+#daily.g-lineup h2 { margin-top: 16px; font-size: 21px; line-height: 1.25; }
+#daily.g-lineup .tip { min-height: 1.4em; margin-top: 4px; }
+#daily.g-lineup .tip:focus { outline: none; }
+#daily.g-lineup .end { margin: 12px 0 6px; font-size: 14px; font-weight: 700; }
+#daily.g-lineup .end::before { content: "▲ "; color: var(--accent); }
+#daily.g-lineup .end.last { margin: 6px 0 0; }
+#daily.g-lineup .end.last::before { content: "▼ "; }
+
+#daily.g-lineup .line { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+#daily.g-lineup .row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 42px 42px; gap: 6px; align-items: stretch; }
+#daily.g-lineup .place { align-self: center; font-size: 17px; font-weight: 700; text-align: center; }
+
+#daily.g-lineup .row button { min-height: 50px; padding: 0; color: var(--ink); background: var(--card); border: 1px solid var(--edge); border-radius: 8px; }
+#daily.g-lineup .row button:hover { filter: none; border-color: var(--ink); }
+#daily.g-lineup .up, #daily.g-lineup .down { font-size: 14px; }
+
+#daily.g-lineup .card,
+#daily.g-lineup .row button.card {
+  min-height: 50px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  text-align: left;
+}
+#daily.g-lineup .picture { flex: none; width: 28px; font-size: 24px; line-height: 1.1; text-align: center; }
+#daily.g-lineup .text { min-width: 0; display: grid; line-height: 1.25; overflow-wrap: anywhere; }
+#daily.g-lineup .text b { font-size: 15px; }
+#daily.g-lineup .text small { color: var(--soft); font-size: 13px; font-weight: 400; }
+
+#daily.g-lineup .row.picked button.card { background: var(--gold); border: 2px solid var(--ink); }
+#daily.g-lineup .row.picked .text small { color: var(--ink); }
+#daily.g-lineup .row.target button.card { border: 2px dashed var(--accent); }
+
+#daily.g-lineup .locked .card, #daily.g-lineup .missed .card { grid-column: 2 / -1; }
+#daily.g-lineup .locked .card { background: #dff3e6; border-color: var(--good); }
+#daily.g-lineup .locked .text small, #daily.g-lineup .locked .how { color: var(--good); font-weight: 700; }
+#daily.g-lineup .missed .how { color: var(--accent); }
+#daily.g-lineup .how { flex: none; max-width: 40%; margin-left: auto; font-size: 13px; font-weight: 700; text-align: right; }
+
+#daily.g-lineup #d-game .main { min-height: 56px; }
+#daily.g-lineup .main small { display: block; font-size: 13px; font-weight: 400; }
+
+/* Small phones: more room for the names. */
+@media (max-width: 379px) {
+  #daily.g-lineup .row { grid-template-columns: 20px minmax(0, 1fr) 40px 40px; gap: 5px; }
+  #daily.g-lineup .card, #daily.g-lineup .row button.card { padding: 5px 6px; gap: 6px; }
+  #daily.g-lineup .picture { width: 26px; font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #daily.g-lineup .flash { animation: none; }
+}

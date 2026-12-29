@@ -1,0 +1,201 @@
+/* Jake's Leftovers: the inside of a fridge. Glass shelves, containers with lids, and masking tape labels. */
+#daily.g-leftovers {
+  --bg: #d5e6ea;
+  --ink: #16323d;
+  --soft: #37535f;
+  --card: #f7fcfd;
+  --edge: #8fb0bb;
+  --accent: #0b6378;
+  --on-accent: #ffffff;
+  --tape: #f3e3b3;
+  --marker: #27231b;
+  --written: 700 13px/1.15 "Marker Felt", "Comic Sans MS", "Trebuchet MS", sans-serif;
+  background: linear-gradient(#e6f1f4, #c6dce2);
+}
+#daily.g-leftovers button { color: var(--ink); }
+#daily.g-leftovers button.main { color: var(--on-accent); }
+#daily.g-leftovers ul { list-style: none; padding: 0; }
+
+/* A strip of masking tape with torn ends. */
+#daily.g-leftovers .tape {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 7px;
+  background: var(--tape);
+  color: var(--marker);
+  font: var(--written);
+  transform: rotate(-1.5deg);
+  clip-path: polygon(0 0, 3px 25%, 0 50%, 3px 75%, 0 100%, 100% 100%, calc(100% - 3px) 75%, 100% 50%, calc(100% - 3px) 25%, 100% 0);
+}
+
+/* ---- the fridge ---- */
+
+#daily.g-leftovers .fridge {
+  position: relative;
+  padding: 26px 8px 0;
+  overflow: hidden;
+  border: 6px solid #fbfdfd;
+  border-radius: 20px;
+  background:
+    radial-gradient(90% 170px at 50% 0, #fff8d8, transparent),
+    repeating-linear-gradient(90deg, transparent 0 26px, rgb(120 170 184 / 0.18) 26px 28px),
+    linear-gradient(#f4fbfd, #d3e8ef);
+  box-shadow: 0 0 0 2px #93afb8, inset 0 0 0 2px #b4cbd2, 0 14px 26px rgb(22 50 61 / 0.25);
+}
+/* The light in the ceiling. */
+#daily.g-leftovers .fridge::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: calc(50% - 45px);
+  width: 90px;
+  height: 9px;
+  border-radius: 0 0 8px 8px;
+  background: #fffdf0;
+  box-shadow: 0 0 0 1px #cdbf86, 0 3px 16px 5px #ffeea0;
+}
+
+/* Every row of containers stands on a pane of glass. The glass is drawn on the whole
+   list, so it runs from wall to wall however many containers are in a row. */
+#daily.g-leftovers .shelves {
+  --row: 88px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: var(--row);
+  column-gap: 8px;
+  margin: 0 -8px;
+  padding: 0 11px;
+  background: repeating-linear-gradient(
+    transparent 0 calc(var(--row) - 11px),
+    rgb(255 255 255 / 0.95) calc(var(--row) - 11px) calc(var(--row) - 9px),
+    rgb(98 176 178 / 0.65) calc(var(--row) - 9px) calc(var(--row) - 4px),
+    rgb(22 50 61 / 0.12) calc(var(--row) - 4px) var(--row)
+  );
+}
+#daily.g-leftovers .shelves.two { grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: center; }
+#daily.g-leftovers .shelves li { container-type: inline-size; display: flex; align-items: end; padding-bottom: 11px; }
+/* Shrinks long words to fit the container. --letters is how many the word has. */
+#daily.g-leftovers .shelves .tape { font-size: min(15px, calc((100cqw - 18px) / (var(--letters) * 0.76))); }
+
+#daily.g-leftovers .tub {
+  --lid: #2f7fb8;
+  --food: #8fbf5a;
+  position: relative;
+  width: 100%;
+  height: 56px;
+  padding: 0 2px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgb(60 105 120 / 0.55);
+  border-top: 0;
+  border-radius: 4px 4px 12px 12px;
+  background: linear-gradient(rgb(255 255 255 / 0.75) 34%, var(--food) 34%);
+  transition: transform 0.15s;
+}
+#daily.g-leftovers .tub::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -3px;
+  right: -3px;
+  height: 11px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(rgb(255 255 255 / 0.45), transparent 60%), var(--lid);
+  box-shadow: 0 1px 0 rgb(22 50 61 / 0.35);
+}
+/* A jar of jam, a foil tray, a round bowl and a lunch tub. */
+#daily.g-leftovers .kind1 { --lid: #c9a227; --food: #c4475a; border-radius: 14px 14px 8px 8px; }
+#daily.g-leftovers .kind1::before { left: 12%; right: 12%; height: 13px; top: -11px; }
+#daily.g-leftovers .kind2 { --lid: #e9eef0; --food: #a9b7bd; border-radius: 2px 2px 16px 16px; background: repeating-linear-gradient(100deg, #c9d4d8 0 7px, #a9b7bd 7px 12px); }
+#daily.g-leftovers .kind3 { --lid: #d9573b; --food: #f0b83e; border-radius: 4px 4px 28px 28px; }
+#daily.g-leftovers .kind4 { --lid: #5f8f3e; --food: #ef9a5b; border-radius: 3px; }
+
+#daily.g-leftovers .tub[aria-pressed="true"] { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+#daily.g-leftovers .tub[aria-pressed="true"] .tape { background: #ffffff; }
+#daily.g-leftovers .tub[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: -14px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 14px/22px sans-serif;
+}
+
+/* The ice drawer at the bottom, with a cube for every mistake that's left. */
+#daily.g-leftovers .drawer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  margin: 6px -2px 6px;
+  border: 2px solid #9dbdc7;
+  border-radius: 6px 6px 12px 12px;
+  background: linear-gradient(rgb(255 255 255 / 0.9), rgb(214 235 242 / 0.9));
+  font-size: 15px;
+  font-weight: 700;
+}
+#daily.g-leftovers .ice { display: flex; align-items: end; gap: 6px; }
+#daily.g-leftovers .ice i { width: 18px; height: 18px; border: 2px solid #5aa3bb; border-radius: 4px; background: linear-gradient(135deg, #ffffff 30%, #a9dcec 30%); transform: rotate(-4deg); }
+#daily.g-leftovers .ice i.melted { width: 22px; height: 6px; border-radius: 50%; background: #a9dcec; transform: none; }
+
+/* ---- lunchboxes ---- */
+
+#daily.g-leftovers .box0 { --lid: #d9573b; --dark: #8a2c17; --tint: #ffe9e1; }
+#daily.g-leftovers .box1 { --lid: #2f9284; --dark: #14564c; --tint: #ddf3ee; }
+#daily.g-leftovers .box2 { --lid: #7d5bb0; --dark: #472c74; --tint: #eee6f9; }
+#daily.g-leftovers .missed { --lid: #a7b9bf; --dark: #566c75; --tint: #eef3f5; }
+
+#daily.g-leftovers .boxes { display: grid; gap: 18px; margin: 12px 0 14px; }
+#daily.g-leftovers .lunchbox { position: relative; padding-bottom: 10px; border: 2px solid var(--dark); border-radius: 14px; background: var(--tint); text-align: center; }
+/* The handle, and the latch that holds the lid shut. */
+#daily.g-leftovers .lunchbox::before { content: ""; position: absolute; top: -13px; left: calc(50% - 32px); width: 64px; height: 13px; border: 4px solid var(--dark); border-bottom: 0; border-radius: 10px 10px 0 0; }
+#daily.g-leftovers .lid { position: relative; padding: 8px 10px 12px; border-bottom: 3px solid var(--dark); border-radius: 11px 11px 0 0; background: var(--lid); }
+#daily.g-leftovers .lid::after { content: ""; position: absolute; bottom: -9px; left: calc(50% - 11px); width: 22px; height: 14px; border: 2px solid var(--dark); border-radius: 4px; background: #f4d77a; }
+#daily.g-leftovers .lid .tape { font-size: 15px; }
+#daily.g-leftovers .lunchbox p { padding: 12px 8px 0; font-weight: 700; overflow-wrap: anywhere; }
+#daily.g-leftovers .missed { border-style: dashed; }
+#daily.g-leftovers .missed .lid { transform: rotate(-1.5deg) translateY(-3px); }
+#daily.g-leftovers .missed .lid::after { display: none; }
+#daily.g-leftovers .lunchbox small { display: block; color: var(--soft); font-size: 14px; }
+#daily.g-leftovers .new .lid { animation: leftovers-close 0.45s ease-in; }
+
+/* ---- the counter in front of the fridge ---- */
+
+#daily.g-leftovers .counter { margin-top: 20px; }
+#daily.g-leftovers h2 { font-size: 18px; line-height: 1.3; }
+#daily.g-leftovers .tray { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; padding: 9px; border: 2px solid var(--dark); border-radius: 14px; background: var(--lid); }
+#daily.g-leftovers .tray span { min-height: 34px; display: grid; place-items: center; border-radius: 8px; background: var(--tint); color: var(--marker); font: var(--written); font-size: 14px; box-shadow: inset 0 3px 5px rgb(22 50 61 / 0.25); }
+#daily.g-leftovers .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+#daily.g-leftovers .tools button, #daily.g-leftovers .choice { min-height: 46px; padding: 6px 12px; background: var(--card); border: 2px solid var(--edge); }
+
+#daily.g-leftovers .choice { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; text-align: left; }
+#daily.g-leftovers .choice::before { content: ""; flex: none; width: 18px; height: 18px; border: 2px solid var(--accent); border-radius: 50%; }
+#daily.g-leftovers .choice[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+#daily.g-leftovers .choice[aria-pressed="true"]::before { background: radial-gradient(var(--accent) 45%, transparent 50%); }
+
+#daily.g-leftovers .tried-title { margin-top: 16px; font-size: 15px; }
+#daily.g-leftovers .tried li { margin-top: 6px; padding: 7px 12px; border-left: 5px solid #d9573b; border-radius: 4px; background: #fdf6cf; font-size: 14px; overflow-wrap: anywhere; }
+#daily.g-leftovers .link { margin: 10px 4px 12px; text-align: center; }
+#daily.g-leftovers .verdict { margin-top: 18px; font-weight: 700; text-align: center; }
+
+@media (max-width: 350px) {
+  #daily.g-leftovers .shelves { --row: 80px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #daily.g-leftovers .tub { height: 50px; }
+}
+@media (min-width: 480px) {
+  #daily.g-leftovers .shelves { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@keyframes leftovers-close {
+  from { transform: translateY(-20px) rotate(-7deg); }
+  80% { transform: translateY(2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #daily.g-leftovers .tub { transition: none; }
+  #daily.g-leftovers .new .lid { animation: none; }
+}

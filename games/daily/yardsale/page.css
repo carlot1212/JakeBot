@@ -1,0 +1,133 @@
+/* Jake's Yard Sale: a sunny front lawn, a cardboard sign, and tables with paper price tags. */
+
+#daily.g-yardsale {
+  --bg: #a9da6e;
+  --ink: #22310f;
+  --soft: #3a4a24;
+  --card: #ffffff;
+  --edge: #6d9440;
+  --accent: #b8301a;
+  --on-accent: #ffffff;
+  --wood: #8a5526;
+  --tag: #ffe48f;
+  --hand: "Segoe Print", "Marker Felt", "Chalkboard SE", "Comic Sans MS", casual, ui-rounded, sans-serif;
+  background:
+    radial-gradient(circle at calc(100% - 44px) 34px, #ffe37d 0 40px, rgb(255 240 170 / 0.7) 42px, transparent 100px),
+    linear-gradient(#bfe6f7, #dcf1e4 110px, transparent 200px),
+    repeating-linear-gradient(90deg, transparent 0 60px, #a1d365 60px 120px),
+    var(--bg);
+  background-attachment: local; /* scrolls with the page */
+}
+#daily.g-yardsale h1, #daily.g-yardsale h2 { font-family: var(--hand); }
+#daily.g-yardsale h2 { font-size: 18px; line-height: 1.3; }
+#daily.g-yardsale #d-game { margin-top: 10px; }
+
+/* ---- the fence and the bunting ---- */
+
+#daily.g-yardsale .fence { display: block; width: 100%; }
+#daily.g-yardsale .wood { fill: #ffffff; stroke: #b4c4a4; stroke-width: 1.5; }
+#daily.g-yardsale .string { fill: none; stroke: #6b4a2a; stroke-width: 2.5; }
+#daily.g-yardsale .flag-0 { fill: #cf3b27; }
+#daily.g-yardsale .flag-1 { fill: #2468ab; }
+#daily.g-yardsale .flag-2 { fill: #7d42ad; }
+#daily.g-yardsale .flag-3 { fill: #15755f; }
+#daily.g-yardsale .fence text { fill: #ffffff; font: 700 21px var(--hand); }
+
+/* ---- the deals, on a cardboard sign ---- */
+
+#daily.g-yardsale .sign {
+  padding: 10px 12px 12px;
+  color: #33200e;
+  background: repeating-linear-gradient(90deg, rgb(90 50 10 / 0.07) 0 2px, transparent 2px 8px), #dcae74;
+  border: 2px solid var(--wood);
+  border-radius: 4px 7px 3px 6px;
+  box-shadow: 0 4px 0 rgb(50 70 20 / 0.3);
+}
+#daily.g-yardsale .title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+#daily.g-yardsale .title span { font-size: 14px; }
+#daily.g-yardsale .sign ol { margin-top: 4px; padding-left: 24px; }
+#daily.g-yardsale .sign li { padding: 3px 0 3px 2px; line-height: 1.35; }
+#daily.g-yardsale .sign li::marker { font-size: 14px; }
+#daily.g-yardsale .thing { font-weight: 700; white-space: nowrap; }
+#daily.g-yardsale .known { padding: 0 5px; font-size: 14px; background: var(--tag); border: 1px solid var(--wood); border-radius: 7px 3px 3px 7px; }
+
+/* While playing, the deals stay in sight on screens with enough room. */
+@media (min-height: 700px) {
+  #daily.g-yardsale .stays { position: sticky; top: 0; z-index: 1; }
+  #daily.g-yardsale .stays ~ .tables :is(input, button) { scroll-margin-top: 330px; }
+}
+
+/* ---- the tables ---- */
+
+#daily.g-yardsale .tables { list-style: none; margin-top: 16px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+#daily.g-yardsale .table { flex: 1 1 250px; max-width: 340px; display: flex; flex-direction: column; }
+#daily.g-yardsale .table::after { content: ""; height: 11px; margin: 0 16px; border: solid var(--wood); border-width: 0 7px; } /* the legs */
+#daily.g-yardsale .top { min-height: 54px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 7px solid var(--wood); }
+#daily.g-yardsale .icon { align-self: end; font-size: 40px; line-height: 1.12; }
+#daily.g-yardsale .cloth {
+  flex: 1;
+  margin: 0 5px;
+  padding: 5px 10px 13px;
+  font-size: 15px;
+  line-height: 1.3;
+  background: repeating-linear-gradient(90deg, var(--check) 0 8px, transparent 8px 16px) bottom / 100% 8px no-repeat, var(--cloth);
+}
+#daily.g-yardsale .table:nth-child(1) { --cloth: #ffe0da; --check: #e58d7e; }
+#daily.g-yardsale .table:nth-child(2) { --cloth: #fff3bd; --check: #dcb640; }
+#daily.g-yardsale .table:nth-child(3) { --cloth: #d9edff; --check: #7fb1dd; }
+#daily.g-yardsale .table:nth-child(4) { --cloth: #ebe0ff; --check: #ac8fdb; }
+#daily.g-yardsale .table:nth-child(5) { --cloth: #ffe6cb; --check: #e3a05c; }
+#daily.g-yardsale .about b::first-letter { text-transform: uppercase; }
+#daily.g-yardsale .about b { display: inline-block; margin-right: 2px; }
+#daily.g-yardsale .hint { margin-top: 2px; font-weight: 700; }
+#daily.g-yardsale .hint:empty { display: none; }
+
+/* ---- price tags ---- */
+
+#daily.g-yardsale .price { display: flex; align-items: center; gap: 4px; }
+#daily.g-yardsale .tag {
+  min-width: 70px;
+  height: 42px;
+  padding: 0 10px 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 20px/1 var(--hand);
+  color: #33200e;
+  /* The hole for the string */
+  background: radial-gradient(circle at 11px 50%, #7fae48 0 3.5px, var(--wood) 4px 5px, transparent 5.5px), var(--tag);
+  border: 2px solid var(--wood);
+  border-radius: 16px 4px 4px 16px;
+}
+#daily.g-yardsale .blank { width: 84px; background-color: #ffffff; cursor: text; }
+#daily.g-yardsale .blank:focus-within { outline: 3px solid var(--accent); outline-offset: 1px; }
+#daily.g-yardsale .tag input { width: 100%; min-width: 0; height: 100%; padding: 0 0 0 2px; background: none; border: 0; border-radius: 0; }
+#daily.g-yardsale .tag input:focus-visible { outline: none; }
+#daily.g-yardsale .tag input::placeholder { color: #6f5a45; opacity: 1; }
+#daily.g-yardsale .step { width: 42px; height: 42px; padding: 0; font-size: 24px; line-height: 1; color: var(--ink); background: #ffffff; border: 2px solid var(--edge); border-radius: 50%; }
+#daily.g-yardsale .missed .tag { background-color: #f3e9dc; border-style: dashed; }
+
+#daily.g-yardsale .left { margin-top: 8px; font-weight: 700; text-align: center; }
+
+/* ---- after a try ---- */
+
+#daily.g-yardsale .box { margin-top: 16px; padding: 12px; background: var(--card); border: 1px solid var(--edge); border-radius: 12px; }
+#daily.g-yardsale .tries { list-style: none; padding: 0; }
+#daily.g-yardsale .tries li { padding: 6px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--edge); }
+#daily.g-yardsale .tries b { grid-column: 1 / -1; font-size: 14px; }
+#daily.g-yardsale .guess { display: grid; justify-items: center; font-size: 15px; white-space: nowrap; }
+#daily.g-yardsale .guess span:first-child { font-size: 20px; line-height: 1.3; }
+#daily.g-yardsale .guess.right { font-weight: 700; }
+#daily.g-yardsale .key { margin-top: 8px; color: var(--soft); font-size: 14px; text-align: center; }
+#daily.g-yardsale .steps { padding-left: 24px; }
+#daily.g-yardsale .steps li { padding: 3px 0; }
+
+/* A price you just got right swings on its string. */
+@media (prefers-reduced-motion: no-preference) {
+  #daily.g-yardsale .new .tag { transform-origin: 11px 50%; animation: yard-swing 0.8s ease-out; }
+}
+@keyframes yard-swing {
+  0% { transform: rotate(28deg); }
+  35% { transform: rotate(-14deg); }
+  70% { transform: rotate(7deg); }
+}

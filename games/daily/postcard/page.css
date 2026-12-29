@@ -1,0 +1,105 @@
+/* Jake's Postcard: an airmail postcard in blue ink, in front of a sunset over the sea. */
+
+#daily.g-postcard {
+  --bg: #93e0dc;
+  --ink: #12304f;
+  --soft: #274766;
+  --card: #ffffff;
+  --edge: #a9c3d6;
+  --accent: #b8243a;
+  --on-accent: #ffffff;
+  --pen: #1f3f94; /* Jake's pen */
+  --hand: "Bradley Hand", "Segoe Print", "Noteworthy", "Ink Free", "Chalkboard SE", cursive;
+  --airmail: repeating-linear-gradient(135deg, #cf2f42 0 14px, #fdfdff 14px 28px, #2456a6 28px 42px, #fdfdff 42px 56px);
+  background:
+    linear-gradient(#0000 calc(100% - 84px), #62c8d3 0, #8adbdc),
+    radial-gradient(circle at 50% calc(100% - 84px), #ffd35c 0 110px, #0000 111px),
+    linear-gradient(#ffeab800 5%, #ffeab8d9 50%, #ffb29cf2 92%),
+    repeating-conic-gradient(from 5deg at 50% calc(100% - 84px), #93e0dc 0 10deg, #b4eee6 10deg 20deg);
+}
+#daily.g-postcard .pc-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- the postcard ---- */
+
+#daily.g-postcard .pc-card { padding: 9px; background: var(--airmail); border-radius: 5px; box-shadow: 0 10px 24px #12304f4d; scroll-margin-top: calc(var(--top) + 12px); }
+#daily.g-postcard .pc-paper { position: relative; padding: 12px; background: #fdfdff; color: var(--pen); }
+#daily.g-postcard .pc-paper::after { content: ""; display: block; clear: both; }
+
+#daily.g-postcard .pc-side { float: right; margin: 0 0 8px 10px; }
+#daily.g-postcard .pc-post { position: relative; width: 98px; }
+#daily.g-postcard .pc-stamp { display: block; width: 66px; margin-left: auto; filter: drop-shadow(0 1px 1.5px #12304f80); }
+#daily.g-postcard .pc-stamp text { font-family: system-ui, sans-serif; }
+#daily.g-postcard .pc-postmark { position: absolute; left: 0; top: 13px; width: 112px; max-width: none; transform: rotate(-9deg); opacity: 0.8; pointer-events: none; }
+#daily.g-postcard .pc-postmark text { fill: #24324a; font-family: system-ui, sans-serif; }
+#daily.g-postcard .pc-line { fill: none; stroke: #24324a; stroke-width: 1.6; }
+#daily.g-postcard .pc-address { display: none; }
+
+#daily.g-postcard .pc-from { font: 700 17px/1.4 var(--hand); }
+#daily.g-postcard .pc-city { display: inline-block; max-width: 100%; font-size: 27px; overflow-wrap: anywhere; }
+#daily.g-postcard .pc-city + small { display: block; font-size: 16px; }
+#daily.g-postcard .pc-city .pc-smudge { display: inline-block; width: 116px; height: 34px; vertical-align: middle; }
+
+#daily.g-postcard .pc-text { clear: both; }
+#daily.g-postcard .pc-text ol { list-style: none; padding: 0; }
+#daily.g-postcard .pc-text li { margin-top: 8px; font: 16px/1.5 var(--hand); overflow-wrap: break-word; }
+#daily.g-postcard .pc-sign { margin-top: 10px; font: 700 17px/1.4 var(--hand); text-align: right; }
+
+/* The line a guess just cleared up */
+#daily.g-postcard .pc-card:not(.pc-open) .pc-fresh { padding: 2px 6px; margin-inline: -6px; background: #fff3b8; border-radius: 6px; }
+
+#daily.g-postcard .pc-smudge { display: block; width: 100%; height: 24px; fill: none; stroke: var(--pen); stroke-linecap: round; filter: blur(1.6px); }
+#daily.g-postcard li:nth-child(even) .pc-smudge { width: 84%; }
+#daily.g-postcard .pc-blot { stroke-width: 17; opacity: 0.2; }
+#daily.g-postcard .pc-scribble { stroke-width: 2.6; opacity: 0.45; }
+
+/* ---- guessing ---- */
+
+#daily.g-postcard .pc-picker { margin-top: 18px; scroll-margin-top: calc(var(--top) + 12px); }
+#daily.g-postcard .pc-picker label { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+#daily.g-postcard .pc-picker label span { color: var(--soft); }
+#daily.g-postcard .pc-box { display: flex; gap: 8px; margin-top: 6px; }
+#daily.g-postcard .pc-box input { flex: 1; min-width: 0; height: 50px; padding: 0 12px; background: #ffffff; border: 2px solid var(--ink); border-radius: 10px; font-size: 17px; }
+#daily.g-postcard .pc-box input::placeholder { color: #5b7088; opacity: 1; }
+#daily.g-postcard .pc-box .main { width: auto; min-width: 92px; min-height: 50px; margin: 0; padding: 0 16px; }
+#daily.g-postcard .pc-found { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 1px; background: var(--edge); border-radius: 10px; overflow: hidden; }
+#daily.g-postcard .pc-found:not(:empty) { border: 1px solid var(--edge); }
+#daily.g-postcard .pc-found button { width: 100%; min-height: 46px; padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #ffffff; color: var(--ink); border-radius: 0; text-align: left; }
+#daily.g-postcard .pc-found button:hover, #daily.g-postcard .pc-found button:focus-visible { background: #dff5f4; filter: none; }
+#daily.g-postcard .pc-found button:focus-visible { outline-offset: -3px; }
+#daily.g-postcard .pc-found button span { color: var(--soft); font-size: 14px; font-weight: 400; text-align: right; }
+#daily.g-postcard .pc-hint { min-height: 1.5em; margin: 8px 0; font-size: 15px; font-weight: 700; }
+
+/* On a phone, room to scroll the list up above the keyboard. */
+@media (pointer: coarse) {
+  #daily.g-postcard:has(.pc-box input:focus) { padding-bottom: 80vh; }
+}
+
+/* ---- the guesses ---- */
+
+#daily.g-postcard .pc-guesses { list-style: none; padding: 0; display: grid; gap: 8px; }
+#daily.g-postcard .pc-open + .pc-guesses { margin-top: 18px; }
+#daily.g-postcard .pc-guesses li { padding: 9px 12px 9px 18px; display: flex; align-items: center; gap: 12px; background: var(--airmail) left / 7px 100% no-repeat, #ffffff; border-radius: 8px; box-shadow: 0 2px 6px #12304f33; }
+#daily.g-postcard .pc-mark { font-size: 24px; line-height: 1; }
+#daily.g-postcard .pc-words { flex: 1; min-width: 0; display: grid; overflow-wrap: anywhere; }
+#daily.g-postcard .pc-words span { color: var(--soft); font-size: 15px; }
+#daily.g-postcard .pc-arrow { flex: none; width: 34px; height: 34px; fill: var(--accent); }
+#daily.g-postcard .pc-right { outline: 3px solid #1c7a4c; }
+
+/* Wide enough for a real postcard: message on the left, stamp and address on the right. */
+@media (min-width: 560px) {
+  #daily.g-postcard .pc-paper { padding: 16px; display: grid; grid-template: "from side" auto "text side" 1fr / minmax(0, 1fr) 168px; column-gap: 18px; }
+  #daily.g-postcard .pc-from { grid-area: from; }
+  #daily.g-postcard .pc-text { grid-area: text; }
+  #daily.g-postcard .pc-side { grid-area: side; float: none; margin: 0; padding-left: 16px; border-left: 1px solid var(--edge); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  #daily.g-postcard .pc-post { width: 100%; }
+  #daily.g-postcard .pc-stamp { width: 82px; }
+  #daily.g-postcard .pc-postmark { top: 15px; width: 146px; }
+  #daily.g-postcard .pc-address { display: grid; gap: 10px; padding-bottom: 12px; font: 16px/1.4 var(--hand); }
+  #daily.g-postcard .pc-address span { border-bottom: 1px solid var(--edge); }
+  #daily.g-postcard .pc-city { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #daily.g-postcard .pc-fresh { animation: pc-clear-up 0.9s ease-out backwards; }
+}
+@keyframes pc-clear-up { from { filter: blur(6px); opacity: 0.3; } }

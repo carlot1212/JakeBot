@@ -1,5 +1,5 @@
-// The pop-out window for Jake's Word, plus signing in and switching to Jake's Stack
-// (stack.js). The bot (games/word_window.py) serves this page and does all the
+// The pop-out window for Jake's Word, plus signing in and switching between games
+// (stack.js and daily.js). The bot (games/word_window.py) serves this page and does all the
 // checking, so the answers are never in here.
 
 const KEYS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
@@ -266,19 +266,32 @@ async function refresh() {
 // ---- starting up ---------------------------------------------------------------
 
 function show(text, canRetry) {
-  $("game").hidden = $("stack").hidden = true;
+  showOnly(null);
   $("message").hidden = false;
   $("message-text").textContent = text;
   $("retry").hidden = !canRetry;
 }
 
+function showOnly(id) {
+  for (const main of ["game", "stack", "daily", "menu"]) $(main).hidden = main !== id;
+}
+
 async function openGame(name) {
-  if (name === "stack") await stack.load();
-  else board = await ask("api/board");
-  $("message").hidden = true;
-  $("stack").hidden = name !== "stack";
-  $("game").hidden = name === "stack";
-  if (name !== "stack") draw();
+  daily.leave();
+  if (name === "word") {
+    board = await ask("api/board");
+    $("message").hidden = true;
+    showOnly("game");
+    draw();
+  } else if (name === "stack") {
+    await stack.load();
+    $("message").hidden = true;
+    showOnly("stack");
+  } else {
+    const id = await (name in games ? daily.load(name) : daily.loadMenu());
+    $("message").hidden = true;
+    showOnly(id);
+  }
 }
 
 function switchTo(name) {
@@ -288,7 +301,11 @@ function switchTo(name) {
 let connected = null;
 
 async function start() {
-  if (!discord.page.has("frame_id")) return show("This game runs inside Discord. Type /word or /stack in your server to play.", false);
+  if (document.body.dataset.preview) {
+    session = "preview"; // games/preview.py, for trying the games without Discord
+    return switchTo(location.hash.slice(1) || "menu");
+  }
+  if (!discord.page.has("frame_id")) return show("The games run inside Discord. Type /play in your server.", false);
   show("Opening the game…", false);
   try {
     connected ??= discord.connect();
@@ -318,7 +335,6 @@ $("keyboard").addEventListener("click", (event) => {
 // Tapping a key shouldn't select it, or the real Enter key would press it again.
 $("keyboard").addEventListener("mousedown", (event) => event.preventDefault());
 $("retry").addEventListener("click", start);
-$("to-stack").addEventListener("click", () => switchTo("stack"));
-$("to-word").addEventListener("click", () => switchTo("word"));
+document.querySelectorAll(".to-menu").forEach((button) => button.addEventListener("click", () => switchTo("menu")));
 setInterval(countDown, 10000);
 start();

@@ -1,0 +1,221 @@
+/* Jake's Shelf: a wooden bookcase against a painted wall, with a cat asleep on top. */
+
+#daily.g-shelf {
+  --bg: #c3d3c4; /* the wall */
+  --ink: #2c2118;
+  --soft: #54473a;
+  --card: #e0e9dd;
+  --edge: #5c725e;
+  --accent: #97391b;
+  --on-accent: #ffffff;
+  --emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+}
+
+/* ---- the bookcase ---- */
+
+#daily.g-shelf .cat { height: 40px; }
+#daily.g-shelf .cat svg { display: block; height: 100%; margin: 0 7% 0 auto; }
+
+#daily.g-shelf .case {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 6px;
+  margin: 7px 6px 0;
+  padding: 10px 9px 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #9c6832, #bf8446 5%, #ad743a 50%, #bf8446 95%, #94602c);
+  box-shadow: 0 14px 20px -6px rgb(45 35 20 / 0.45), inset 0 0 0 1px #7a4e24;
+}
+/* the board on top, and the feet */
+#daily.g-shelf .case::before {
+  content: "";
+  position: absolute;
+  inset: -7px -6px auto;
+  height: 13px;
+  border-radius: 4px;
+  background: linear-gradient(#e3b57c, #b97e42);
+  box-shadow: 0 2px 4px rgb(45 25 5 / 0.45);
+}
+#daily.g-shelf .case::after {
+  content: "";
+  position: absolute;
+  inset: 100% 12px auto;
+  height: 8px;
+  background: linear-gradient(90deg, #6b4322 26px, transparent 26px calc(100% - 26px), #6b4322 calc(100% - 26px));
+}
+
+#daily.g-shelf .spot {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 88px;
+  padding: 0;
+  border-radius: 0;
+  color: var(--ink);
+  background: none;
+}
+#daily.g-shelf .spot:focus-visible { outline-color: #fff6df; outline-offset: -5px; z-index: 1; }
+
+/* the space an object stands in */
+#daily.g-shelf .nook {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 1px;
+  font: 40px/1.1 var(--emoji);
+  background: radial-gradient(ellipse at 50% 0, #a06f3d, #6a4322 95%);
+  box-shadow: inset 0 9px 10px -5px rgb(30 15 0 / 0.6), inset 6px 0 7px -5px rgb(30 15 0 / 0.5), inset -6px 0 7px -5px rgb(30 15 0 / 0.5);
+  text-shadow: 0 3px 5px rgb(30 15 0 / 0.55);
+}
+/* fairy lights along the top */
+#daily.g-shelf .spot:nth-child(-n + 3) .nook::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0 auto;
+  height: 14px;
+  background: radial-gradient(circle, #fff6d2 2px, #ffcf5c 3px, rgb(255 200 80 / 0.35) 4px, transparent 7px) 50% 0 / 22px 14px repeat-x;
+}
+
+/* the front of the board it stands on, with its name */
+#daily.g-shelf .plate {
+  display: grid;
+  place-items: center;
+  min-height: 22px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  background: linear-gradient(#e5b981, #cc965a);
+  box-shadow: 0 2px 3px rgb(30 15 0 / 0.45);
+}
+
+/* picked up, or a place to put what they've picked up */
+#daily.g-shelf .held .nook { padding-bottom: 12px; outline: 3px dashed #ffe9b0; outline-offset: -5px; }
+#daily.g-shelf .held .plate { color: #ffe9b0; background: #2c1806; }
+#daily.g-shelf .open .nook { outline: 2px dashed #ffe9b0; outline-offset: -8px; }
+
+#daily.g-shelf .tick {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  width: 20px;
+  border-radius: 50%;
+  color: #1c5a30;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+}
+
+#daily.g-shelf .news { margin-top: 16px; font-weight: 700; text-align: center; outline: none; }
+#daily.g-shelf .won .news { font-size: 20px; }
+
+/* ---- the cat ---- */
+
+#daily.g-shelf .cat .body { fill: #4b4552; transform-box: fill-box; transform-origin: 50% 100%; animation: shelf-breathe 4s ease-in-out infinite; }
+#daily.g-shelf .cat .head { fill: #5d5666; }
+#daily.g-shelf .cat .ear, #daily.g-shelf .cat .nose { fill: #e0a29a; }
+#daily.g-shelf .cat .tail, #daily.g-shelf .cat .stripe, #daily.g-shelf .cat .shut, #daily.g-shelf .cat .mouth { fill: none; stroke-linecap: round; }
+#daily.g-shelf .cat .tail { stroke: #4b4552; stroke-width: 7; }
+#daily.g-shelf .cat .stripe { stroke: #37323d; stroke-width: 3; }
+#daily.g-shelf .cat .shut, #daily.g-shelf .cat .mouth { stroke: #f3dfc0; stroke-width: 1.8; }
+#daily.g-shelf .cat .open { display: none; }
+#daily.g-shelf .cat .open circle { fill: #f7d354; }
+#daily.g-shelf .cat .open path { stroke: #1f1a24; stroke-width: 2; }
+#daily.g-shelf .won .cat .open { display: inline; }
+#daily.g-shelf .won .cat .shut { display: none; }
+
+/* ---- the cardboard box ---- */
+
+#daily.g-shelf .box {
+  margin-top: 14px;
+  padding: 8px 10px 10px;
+  border: 1px solid #8f6a3c;
+  border-top-width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(#d6b181, #c69d68);
+}
+#daily.g-shelf .box .quiet { color: var(--ink); text-align: center; }
+#daily.g-shelf .things { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+#daily.g-shelf .thing {
+  min-height: 58px;
+  padding: 4px 2px;
+  border: 2px solid #a98452;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #f3e6cf;
+  font-size: 12.5px;
+  line-height: 1.1;
+}
+#daily.g-shelf .thing .icon { display: block; font: 24px/1.2 var(--emoji); }
+#daily.g-shelf .thing[aria-pressed="true"] { border: 3px solid var(--accent); background: #ffffff; box-shadow: 0 6px 8px -2px rgb(45 25 5 / 0.5); transform: translateY(-4px); }
+#daily.g-shelf .back { width: 100%; min-height: 44px; margin-top: 8px; border: 2px solid #a98452; color: var(--ink); background: #f3e6cf; font-size: 14px; }
+
+/* ---- the clues ---- */
+
+#daily.g-shelf .clues { margin-top: 18px; }
+#daily.g-shelf .clues h2 { font-size: 18px; }
+#daily.g-shelf .clues ul { list-style: none; margin-top: 6px; padding: 0; display: grid; gap: 6px; }
+#daily.g-shelf .clue {
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--card);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+}
+#daily.g-shelf .clue .icons { margin-right: 8px; font: 16px/1 var(--emoji); white-space: nowrap; }
+#daily.g-shelf .clue b { margin-left: 8px; color: var(--accent); white-space: nowrap; }
+#daily.g-shelf .clue.broken { border: 2px dashed var(--accent); }
+#daily.g-shelf .clue.about { padding-left: 5px; border-left: 6px solid var(--accent); background: #f6faf4; }
+#daily.g-shelf .clue[aria-pressed="true"] { background: none; }
+#daily.g-shelf .clue[aria-pressed="true"] .text { color: var(--soft); text-decoration: line-through; }
+#daily.g-shelf .clue[aria-pressed="true"] .icons { opacity: 0.5; }
+
+/* ---- fitting the screen ---- */
+
+/* Upright phones: the shelf stays in sight while the clues scroll under it. */
+@media (max-width: 619px) and (min-height: 620px) {
+  #daily.g-shelf #d-game { margin-top: 32px; } /* room for the shadow below, so it doesn't cover the help text */
+  #daily.g-shelf .playing { position: sticky; top: -14px; z-index: 2; background: var(--bg); box-shadow: 0 -30px 0 var(--bg); }
+  #daily.g-shelf .playing::after { content: ""; position: absolute; inset: 100% 0 auto; height: 12px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  #daily.g-shelf .playing .cat { height: 32px; }
+  #daily.g-shelf .playing .spot { height: 76px; }
+  #daily.g-shelf .playing .nook { font-size: 36px; }
+  #daily.g-shelf .playing .news { padding-bottom: 4px; font-size: 15px; }
+  #daily.g-shelf .thing, #daily.g-shelf .clue { scroll-margin-top: 350px; }
+}
+
+/* Wider screens: the clues go beside the shelf. */
+@media (min-width: 620px) {
+  #daily.g-shelf #d-game {
+    display: grid;
+    grid-template: "wall clues" auto "box clues" auto "check clues" 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
+  }
+  #daily.g-shelf .wall { grid-area: wall; }
+  #daily.g-shelf .box { grid-area: box; }
+  #daily.g-shelf .clues { grid-area: clues; margin-top: 8px; }
+  #daily.g-shelf .main { grid-area: check; }
+}
+
+/* ---- moving ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  #daily.g-shelf .landed .nook { animation: shelf-drop 0.25s ease-in; }
+  #daily.g-shelf .won .nook { animation: shelf-hop 0.5s ease-out 0.2s 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #daily.g-shelf .cat .body { animation: none; }
+}
+@keyframes shelf-breathe { 50% { transform: scaleY(1.04); } }
+@keyframes shelf-drop { from { padding-bottom: 16px; } }
+@keyframes shelf-hop { 40% { padding-bottom: 12px; } }

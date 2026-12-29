@@ -1,0 +1,1059 @@
+# The themes and words for Jake's Chain. Restart the bot after changing this file.
+#
+# To add a word, put it anywhere under its theme, with commas between words.
+# Join names for the same thing with =, main name first:   cougar = puma = mountain lion
+# Simple plurals (dogs, foxes, ponies) work by themselves, but odd ones need adding:   mouse = mice
+# Every name has to start and end with a letter. No brands, no people, nothing rude.
+#
+# To add a theme, copy the top of another one:
+#   [Name]
+#   icon: an emoji
+#   nouns: what to call its words, as in "my list of ..."
+#   about: what counts, in a few words
+#   start: words the day can start with, all on the list too. Leave it out and it can be any of them
+#   plurals: no       only if adding an s makes no sense
+# Give it at least 100 words, starting with as many different letters as you can.
+# Don't rename or remove a theme on a day people are playing it.
+
+[Animals]
+icon: 🐾
+nouns: animals
+about: Mammals, birds, fish, bugs, reptiles, and dog breeds too.
+start: tiger, elephant, penguin, giraffe, otter, falcon, hamster, crocodile, badger, dolphin, spider, porcupine
+aardvark, aardwolf = aardwolves, abalone, adder, afghan hound, agouti, akita, albatross, alligator = gator, alpaca,
+anaconda, anchovy, angelfish, ant, anteater, antelope, ape, aphid, arctic fox, arctic hare, arctic tern, armadillo,
+auk, avocet, axolotl, aye-aye
+baboon, badger, bald eagle, bandicoot, barn owl, barnacle, barracuda, bass, basset hound, bat, beagle, bear, beaver,
+bedbug, bee, beetle, beluga = beluga whale, bird, bison, black bear, black widow, blackbird, blue jay, blue whale,
+bluebird, boa constrictor = boa, boar = wild boar, bobcat, bonobo, border collie, boxer, brown bear,
+budgie = budgerigar, buffalo, bull, bulldog, bullfrog, bumblebee, bush baby = galago, butterfly, buzzard
+caiman, calf = calves, camel, canary, capybara, cardinal, caribou = reindeer, carp, cassowary, cat, caterpillar,
+catfish, centipede, chameleon, chamois, cheetah, chick, chickadee, chicken, chihuahua, chimpanzee = chimp,
+chinchilla, chipmunk, cicada, civet, clam, clownfish, coati, cobra, cockatiel, cockatoo, cockle, cockroach = roach,
+cod, collie, colt, conch, condor, copperhead, coral, coral snake, corgi, cormorant, corn snake,
+cougar = puma = mountain lion, cow, coyote, crab, crane, crayfish = crawfish = crawdad, cricket, crocodile = croc,
+crow, cub, cuckoo, curlew, cuttlefish
+dachshund, dalmatian, deer, dingo, dinosaur, doberman, dodo, doe, dog, dogfish, dolphin, donkey, dormouse = dormice,
+dove, dragonfly, duck, duckling, dugong, dung beetle
+eagle, eagle owl, eaglet, earthworm, earwig, echidna, eel, egret, eider duck = eider, eland, electric eel, elephant,
+elephant seal, elephant shrew, elk = wapiti, emperor penguin, emu, english setter, ermine = stoat, ewe
+falcon, fawn, fennec fox = fennec, ferret, filly, finch, fire ant, firefly = lightning bug, fish, flamingo, flea,
+flounder, fly = housefly, flying fish, flying squirrel, foal, fossa, fox, foxhound, french bulldog, frog,
+fruit bat = flying fox, fruit fly
+garter snake, gazelle, gecko, gerbil, german shepherd, gharial = gavial, gibbon, gila monster, giraffe, gnat,
+gnu = wildebeest, goat, golden eagle, golden retriever, goldfinch, goldfish, goose = geese, gopher, gorilla, goshawk,
+gosling, grasshopper, great dane, great white shark, greyhound, grizzly bear = grizzly, groundhog = woodchuck,
+grouper, grouse, grub, guinea fowl, guinea pig, gull = seagull, guppy
+haddock, hagfish, halibut, hammerhead shark = hammerhead, hamster, hare, harp seal, harrier, hartebeest, hawk,
+hedgehog, hen, hermit crab, heron, herring, hippopotamus = hippo, honey badger, honeybee, hoopoe, hornet, horse,
+horsefly, horseshoe crab, hound, howler monkey, hummingbird, humpback whale = humpback, husky = siberian husky, hyena, hyrax
+ibex, ibis, iguana, impala, inchworm, indigo bunting, insect, irish setter, irish wolfhound, isopod
+jack russell terrier = jack russell, jackal, jackdaw, jackrabbit, jaguar, javelina = peccary, jay, jellyfish, jerboa,
+joey, junco, june bug = june beetle
+kakapo, kangaroo, katydid, kestrel, killdeer, killer whale = orca, king cobra, king crab, king penguin, kingfisher,
+kinkajou, kite, kitten, kiwi, koala = koala bear, koi, komodo dragon, kookaburra, krill, kudu
+labrador = labrador retriever, lacewing, ladybug = ladybird, lamb, lamprey, lapwing, lark, leafcutter ant,
+leatherback turtle, leech, lemming, lemur, leopard, leopard seal, limpet, lion, lioness, lionfish, lizard, llama,
+lobster, locust, loon, loris = slow loris, louse = lice, lovebird, lungfish, lynx, lyrebird
+macaque, macaw, mackerel, maggot, magpie, mallard, mamba = black mamba, mammoth = woolly mammoth, manatee = sea cow,
+mandrill, manta ray, mantis = praying mantis, mare, marlin, marmoset, marmot, marten = pine marten, mastiff,
+mastodon, mayfly, meerkat, millipede, mink, minnow, mockingbird, mole, mole rat = naked mole rat,
+monarch butterfly = monarch, mongoose, monitor lizard, monkey, monkfish, moose, moray eel, mosquito, moth,
+mountain goat, mouse = mice, mudskipper, mule, muntjac, musk ox = musk oxen, muskrat, mussel
+narwhal, nautilus, needlefish, newfoundland dog = newfoundland, newt, night heron, nighthawk, nightingale, nightjar,
+numbat, nurse shark, nuthatch, nutria = coypu, nyala
+ocean sunfish = sunfish, ocelot, octopus = octopi, okapi, old english sheepdog, opossum = possum, orangutan,
+orb weaver, oriole, oryx, osprey, ostrich, otter, owl, owlet, ox = oxen, oyster, oystercatcher
+panda = giant panda, pangolin, panther, parakeet, parrot, parrotfish, partridge, peacock = peahen = peafowl, pelican,
+penguin, perch, peregrine falcon, persian cat, pheasant, pig = hog, pigeon, piglet, pika, pike,
+pill bug = woodlouse = woodlice = roly-poly, pilot whale, piranha, pit bull, pit viper, platypus = duck-billed platypus, plover,
+pointer, poison dart frog, polar bear, polecat, pomeranian, pony, poodle, porcupine, porpoise, prairie dog, prawn,
+pronghorn, ptarmigan, pufferfish = blowfish, puffin, pug, puppy = pup, python
+quahog, quail, quarter horse, queen bee, quetzal, quokka, quoll
+rabbit = bunny = bunny rabbit, raccoon = racoon, rainbow trout, ram, rat, rattlesnake = rattler, raven, razorbill,
+red deer, red fox, red panda, red squirrel, redback spider, reef shark, remora, rhinoceros = rhino, ringtail,
+roadrunner, robin, roe deer, rooster = cockerel, rottweiler, roundworm
+salamander, salmon, sand dollar, sandpiper, sardine, sawfish, scallop, scarab beetle = scarab, schnauzer, scorpion,
+sea anemone = anemone, sea bass, sea cucumber, sea horse, sea lion, sea otter, sea slug, sea snake, sea turtle,
+sea urchin = urchin, seal, shark, sheep, sheepdog, shih tzu, shrew, shrimp, siamese cat, sidewinder, silkworm,
+silverfish, skink, skunk, sloth, slug, snail, snake, snapping turtle, snipe, snow leopard, snowy owl,
+spaniel = cocker spaniel, sparrow, sperm whale, spider, spider monkey, sponge, spoonbill, springbok, squid, squirrel,
+squirrel monkey, st bernard = saint bernard, stag, stallion, starfish = sea star, starling,
+stick insect = walking stick, stingray, stonefish, stork, sturgeon, sugar glider, sun bear, swallow, swan, swift, swordfish
+tadpole, tamarin, tapeworm, tapir, tarantula, tarsier, tasmanian devil, termite, tern, terrapin, terrier, thrush, tick,
+tiger, tiger shark, tilapia, timber wolf = timber wolves, toad, tortoise, toucan, tree frog, trout, tuatara, tuna, turbot,
+turkey, turkey vulture, turtle
+uakari, umbrellabird, urial
+vampire bat, vaquita, vervet monkey = vervet, vicuña, viper, vizsla, vole, vulture
+wallaby, walleye, walrus, warbler, warthog, wasp, water buffalo, water snake, weasel, weevil, weimaraner,
+west highland terrier = westie, whale, whale shark, whelk, whippet, whooping crane, wigeon, wildcat,
+wolf = wolves = gray wolf = grey wolf, wolf spider, wolfhound, wolverine, wombat, woodcock, woodpecker, worm, wren
+yabby, yak, yellow jacket, yellowtail, yorkshire terrier = yorkie
+zander, zebra, zebra finch, zebrafish, zebu, zorilla
+
+[Food and drink]
+icon: 🍽️
+nouns: foods and drinks
+about: Meals, ingredients, fruit, vegetables, snacks, sweets and drinks.
+start: pancake, burger, popcorn, carrot, cheese, noodle, waffle, cucumber, lemon, yogurt, butter, melon
+açai = acai berry, aioli, ale, alfredo sauce, allspice, almond, almond milk, anchovy, angel food cake, antipasto = antipasti, apple,
+apple juice, apple pie, applesauce, apricot, artichoke, arugula = rocket, asparagus, avocado, avocado toast
+bacon, bagel, baguette, baked beans, baked potato = jacket potato, baklava, banana, banana bread, banana split,
+barbecue sauce = bbq sauce, barley, basil, bass, bean, bean sprout, beef, beef jerky = jerky, beer, beet = beetroot,
+bell pepper = green pepper, bibimbap, biryani, biscuit, bisque, black bean, black pepper, blackberry, blt, blue cheese, blueberry,
+blueberry muffin, bok choy = pak choi, bologna = baloney, bolognese, borscht = borsch, bran, bratwurst, brazil nut,
+bread, bread roll = roll, breadstick, brie, brioche, brisket, broccoli, broth, brown rice, brownie, bruschetta, brussels sprout,
+bubble gum, bubble tea = boba, buckwheat, bun, burger = hamburger, burrito, butter, butter chicken, buttermilk, butternut squash,
+butterscotch
+cabbage, caesar salad, cake, calamari, calzone, camembert, candy, candy apple = toffee apple, candy cane, cannelloni,
+cannoli, cantaloupe, caper, cappuccino, caramel, caraway, cardamom, carrot, carrot cake, cashew, casserole, catfish,
+cauliflower, caviar, celery, cereal, challah, champagne, chapati, chard = swiss chard, cheddar = cheddar cheese,
+cheese, cheeseburger, cheesecake, cherry, cherry pie, chestnut, chicken, chicken nugget, chicken soup, chicken wing,
+chickpea = garbanzo bean = garbanzo, chili = chilli = chili con carne, chili pepper = chilli pepper, chive,
+chocolate, chocolate cake, chocolate chip cookie, chorizo, chow mein, chowder = clam chowder, churro, chutney, ciabatta,
+cider = apple cider, cilantro = coriander, cinnamon, cinnamon roll, clam, clementine, clove, cocktail, cocoa, coconut,
+coconut milk, cod, coffee, cola, coleslaw = slaw, collard greens = collards, cookie, corn = sweetcorn, corn dog,
+corn on the cob, cornbread, corned beef, cornflakes, cottage cheese, couscous, crab, crab cake, cracker, cranberry,
+cranberry juice, crayfish = crawfish, cream, cream cheese, crème brûlée, crepe, croissant, crouton, crumpet, cucumber,
+cumin, cupcake, currant, curry, curry powder, custard
+daikon, danish pastry = danish, dark chocolate, date, deviled egg, dill, dim sum, dip, dosa, doughnut = donut,
+dragon fruit, dressing = salad dressing, dried fruit, duck, dumpling, durian
+earl grey tea = earl grey, easter egg, eclair = chocolate eclair, edamame, eel, egg, egg noodle, egg roll, egg salad,
+eggnog, eggplant = aubergine, eggs benedict, elderberry, emmental, empanada, enchilada, endive, energy drink,
+english breakfast, english muffin, escargot, escarole, espresso, evaporated milk
+fajita, falafel, farro, fennel, feta = feta cheese, fettuccine, fig, filet mignon, fish, fish and chips,
+fish stick = fish finger, flan, flapjack, flatbread, flour, focaccia, fondue, fortune cookie,
+french fries = french fry = fries, french onion soup, french toast, fried chicken, fried egg, fried rice, frittata,
+frosting = icing, frozen yogurt, fruit, fruit punch, fruit salad, fruitcake, fudge, funnel cake
+garlic, garlic bread, gazpacho, gelatin, gelato, gherkin, ginger, ginger ale, ginger beer, gingerbread, gnocchi,
+goat cheese, goji berry, gorgonzola, gouda, goulash, graham cracker, granola, granola bar, grape, grape juice, grapefruit,
+gravy, greek salad, greek yogurt, green bean, green onion = scallion = spring onion, green tea, grilled cheese, grits,
+gruyere, guacamole, guava, gum = chewing gum, gumbo, gummy bear, gyro
+haddock, haggis, halibut, halloumi, halva, ham, hash brown, hazelnut, herb, herring, hoisin sauce,
+hollandaise sauce = hollandaise, honey, honeydew melon = honeydew, horseradish, hot chocolate, hot cross bun, hot dog,
+hot pot, hot sauce, hummus, hush puppy
+ice cream, ice cream cake, ice cream cone, ice cream sandwich, ice pop = ice lolly, iceberg lettuce, iced coffee,
+iced tea = ice tea, instant noodles, irish coffee, irish stew, italian dressing, italian sausage
+jackfruit, jalapeño, jam, jambalaya, jasmine rice, jasmine tea, jelly, jelly bean, jerk chicken, jicama, jollof rice,
+juice, juniper berry
+kale, kasha, kebab = kabob = shish kebab, kefir, ketchup = catsup, kettle corn, key lime pie, kidney bean, kielbasa,
+kimchi, king crab, kipper, kiwi = kiwi fruit, kohlrabi, kombucha, korma, kumquat, kung pao chicken
+ladyfinger, lager, lamb, lamb chop, lasagna = lasagne, latke, latte = caffe latte, leek, lemon, lemon meringue pie,
+lemon tart, lemonade, lemongrass, lentil, lentil soup, lettuce, licorice = liquorice, lima bean, lime, limeade,
+linguine, liver, lobster, lobster roll, lollipop, lox, lychee
+macadamia nut = macadamia, macaroni, macaroni and cheese = mac and cheese, macaroon, macaron, mackerel, mango, maple syrup,
+margarine, margarita, marinara sauce = marinara, marmalade, marshmallow, martini, marzipan, masala,
+mashed potatoes = mashed potato = mash, matcha, matzo = matzah = matzoh, mayonnaise = mayo, meat, meatball, meatloaf,
+melon, meringue, milk, milk chocolate, milkshake, millet, mince pie, minestrone, mint, miso, miso soup, mocha, mochi,
+molasses, moussaka, mousse = chocolate mousse, mozzarella, muesli, muffin, mulberry, mushroom, mussel, mustard, mutton
+naan = naan bread, nacho, napa cabbage, navy bean, nectarine, nigiri, noodle, noodle soup, nori, nougat, nut, nutmeg
+oat, oat milk, oatmeal, oatmeal cookie, octopus, okra, olive, olive oil, omelet = omelette, onigiri, onion,
+onion ring, orange, orange chicken, orange juice, orange soda, oregano, orzo, oxtail, oyster, oyster sauce
+pad thai, paella, pancake, pancetta, paneer, panini, panna cotta, papaya, paprika, parfait, parmesan = parmesan cheese,
+parsley, parsnip, passion fruit, pasta, pastrami, pastry, pasty, pea, pea soup, peach, peach cobbler, peanut,
+peanut brittle, peanut butter, pear, pecan, pecan pie, penne, pepper, peppermint, pepperoni, persimmon, pesto, pho,
+pickle, pie, pierogi, pilaf, pine nut, pineapple, pineapple juice, pinto bean, pistachio, pita bread = pita, pizza,
+plantain, plum, polenta, pomegranate, popcorn, poppy seed, pork, pork chop, porridge, pot pie, pot roast, potato,
+potato chip = chip = crisp, potato salad, poutine, pretzel, prosciutto, protein bar, protein shake, provolone, prune,
+pudding, pulled pork, pumpernickel, pumpkin, pumpkin pie, pumpkin seed
+quail, quail egg, quesadilla, queso, quiche, quince, quinoa
+rack of lamb, radicchio, radish, raisin, ramen, ranch dressing = ranch, raspberry, ratatouille, ravioli,
+red beans and rice, red onion, red pepper, red velvet cake, red wine, relish, rhubarb, rib, rice, rice cake,
+rice pudding, ricotta, rigatoni, risotto, roast beef, roast chicken, roast potato, rocky road, romaine lettuce = romaine,
+rooibos tea = rooibos, root beer, rosemary, roti, rum, rutabaga = swede, rye, rye bread
+saffron, sage, sake, salad, salami, salmon, salsa, salt, samosa, sandwich, sangria, sardine, sashimi, satay, sauce, sauerkraut,
+sausage, scampi, scone, scrambled eggs = scrambled egg, seafood, seaweed, seitan, semolina, sesame seed, shallot,
+shepherd's pie, sherbet, shortbread, shrimp = prawn, sirloin = sirloin steak, smoked salmon, smoothie, snow cone, snow pea,
+soda = soda pop = pop, sorbet, soufflé, soup, sour cream, sourdough = sourdough bread, soy milk, soy sauce,
+soybean = soya bean, spaghetti, spaghetti and meatballs, spare ribs, sparkling water, spinach, split pea soup,
+sponge cake, spring roll, squash, squid, sriracha, star fruit, steak, stew = beef stew, sticky bun, stir-fry,
+strawberry, strawberry jam, strawberry shortcake = shortcake, string cheese, strudel, stuffing, sugar, sugar cookie, sundae = ice cream sundae,
+sunflower seed, sushi, sweet and sour chicken, sweet potato, swiss cheese, swiss roll, syrup
+t-bone steak, tabbouleh, taco, taffy, tahini, tamale, tandoori chicken, tangerine, tapas, tapioca, taro, tarragon,
+tart, tartar sauce = tartare sauce, tea, tempeh, tempura, tequila, teriyaki sauce = teriyaki, thyme,
+tikka masala = chicken tikka masala, tiramisu, toast, toffee, tofu, tomato, tomato juice, tomato sauce, tomato soup,
+tonic water, tortellini, tortilla, tortilla chip, trail mix, treacle, trifle, trout, truffle, tuna, tuna salad,
+turkey, turkish delight, turmeric, turnip, tzatziki
+udon = udon noodles, umeboshi, unagi, upside-down cake = pineapple upside-down cake
+vanilla, vanilla extract, vanilla ice cream, veal, vegetable, vegetable oil, vegetable soup, vegetable stock,
+veggie burger, venison, vermicelli, victoria sponge, vinaigrette, vindaloo, vinegar, vodka
+waffle, waldorf salad, walnut, wasabi, water, water chestnut, watercress, watermelon, wheat, whipped cream,
+whiskey = whisky, white bread, white chocolate, white rice, white wine, whole wheat bread, wild rice, wine, wonton,
+wonton soup, worcestershire sauce, wrap
+yakisoba, yakitori, yam, yeast, yellow pepper, yerba mate, yogurt = yoghurt, yorkshire pudding, yuca = cassava, yuzu
+zabaglione, ziti, zucchini = courgette, zucchini bread
+
+[Countries and capital cities]
+icon: 🌍
+nouns: countries and capital cities
+about: Countries of the world and their capitals.
+start: Canada, Brazil, Egypt, Japan, Madrid, Berlin, Portugal, Kenya, Lisbon, Chile, Dublin, Vietnam
+plurals: no
+Abu Dhabi, Abuja, Accra, Addis Ababa, Afghanistan, Albania, Algeria, Algiers, Amman, Amsterdam, Andorra,
+Andorra la Vella, Angola, Ankara, Antananarivo, Antigua and Barbuda = Antigua, Apia, Argentina, Armenia, Ashgabat, Asmara,
+Astana, Asunción, Athens, Australia, Austria, Azerbaijan
+Baghdad, Bahamas, Bahrain, Baku, Bamako, Bandar Seri Begawan, Bangkok, Bangladesh, Bangui, Banjul, Barbados,
+Basseterre, Beijing, Beirut, Belarus, Belfast, Belgium, Belgrade, Belize, Belmopan, Benin, Berlin, Bern = Berne, Bhutan,
+Bishkek, Bissau, Bloemfontein, Bogotá, Bolivia, Bosnia and Herzegovina = Bosnia, Botswana, Brasília, Bratislava, Brazil, Brazzaville,
+Bridgetown, Brunei, Brussels, Bucharest, Budapest, Buenos Aires, Bulgaria, Burkina Faso, Burundi
+Cairo, Cambodia, Cameroon, Canada, Canberra, Cape Town, Cape Verde = Cabo Verde, Caracas, Cardiff, Castries,
+Central African Republic, Chad, Chile, China, Chișinău, Colombia, Colombo, Comoros, Conakry, Copenhagen, Costa Rica,
+Croatia, Cuba, Cyprus, Czech Republic = Czechia
+Dakar, Damascus, Democratic Republic of the Congo = DR Congo, Denmark, Dhaka, Dili, Djibouti, Dodoma, Doha, Dominica,
+Dominican Republic, Dublin, Dushanbe
+East Timor = Timor-Leste, Ecuador, Edinburgh, Egypt, El Salvador, England, Equatorial Guinea, Eritrea, Estonia,
+Eswatini = Swaziland, Ethiopia
+Fiji, Finland, France, Freetown, Funafuti
+Gabon, Gaborone, Gambia, Georgetown, Georgia, Germany, Ghana, Gitega, Greece, Grenada, Guatemala, Guatemala City,
+Guinea, Guinea-Bissau, Guyana
+Haiti, Hanoi, Harare, Havana, Helsinki, Honduras, Honiara, Hungary
+Iceland, India, Indonesia, Iran, Iraq, Ireland = Republic of Ireland, Islamabad, Israel, Italy, Ivory Coast = Côte d'Ivoire
+Jakarta, Jamaica, Japan, Jerusalem, Jordan, Juba
+Kabul, Kampala, Kathmandu, Kazakhstan, Kenya, Khartoum, Kigali, Kingston, Kingstown, Kinshasa, Kiribati, Kosovo,
+Kuala Lumpur, Kuwait, Kuwait City, Kyiv = Kiev, Kyrgyzstan
+La Paz, Laos, Latvia, Lebanon, Lesotho, Liberia, Libreville, Libya, Liechtenstein, Lilongwe, Lima, Lisbon, Lithuania,
+Ljubljana, Lomé, London, Luanda, Lusaka, Luxembourg = Luxembourg City
+Madagascar, Madrid, Majuro, Malabo, Malawi, Malaysia, Maldives, Malé, Mali, Malta, Managua, Manama, Manila, Maputo,
+Marshall Islands, Maseru, Mauritania, Mauritius, Mbabane, Mexico, Mexico City, Micronesia, Minsk, Mogadishu, Moldova, Monaco,
+Mongolia, Monrovia, Montenegro, Montevideo, Morocco, Moroni, Moscow, Mozambique, Muscat, Myanmar = Burma
+N'Djamena, Nairobi, Namibia, Nassau, Nauru, Naypyidaw, Nepal, Netherlands = Holland, New Delhi = Delhi, New Zealand,
+Ngerulmud, Niamey, Nicaragua, Nicosia, Niger, Nigeria, North Korea, North Macedonia = Macedonia, Northern Ireland, Norway,
+Nouakchott, Nuku'alofa
+Oman, Oslo, Ottawa, Ouagadougou
+Pakistan, Palau, Palestine, Palikir, Panama, Panama City, Papua New Guinea, Paraguay, Paramaribo, Paris, Peru, Philippines,
+Phnom Penh, Podgorica, Poland, Port Louis, Port Moresby, Port of Spain, Port Vila, Port-au-Prince, Porto-Novo,
+Portugal, Prague, Praia, Pretoria, Pristina, Pyongyang
+Qatar, Quito
+Rabat, Republic of the Congo = Congo, Reykjavik, Riga, Riyadh, Romania, Rome, Roseau, Russia, Rwanda
+Samoa, San José, San Marino, San Salvador, Sana'a, Santiago, Santo Domingo, São Tomé, São Tomé and Príncipe, Sarajevo,
+Saudi Arabia, Scotland, Senegal, Seoul, Serbia, Seychelles, Sierra Leone, Singapore, Skopje, Slovakia, Slovenia, Sofia,
+Solomon Islands, Somalia, South Africa, South Korea = Korea, South Sudan, South Tarawa = Tarawa, Spain, Sri Jayawardenepura Kotte = Kotte, Sri Lanka, St George's = Saint George's,
+St John's = Saint John's, St Kitts and Nevis = Saint Kitts and Nevis, St Lucia = Saint Lucia,
+St Vincent and the Grenadines = Saint Vincent and the Grenadines, Stockholm, Sucre, Sudan, Suriname, Suva, Sweden,
+Switzerland, Syria
+Taipei, Taiwan, Tajikistan, Tallinn, Tanzania, Tashkent, Tbilisi, Tegucigalpa, Tehran, Thailand, Thimphu, Tirana, Togo,
+Tokyo, Tonga, Trinidad and Tobago, Tripoli, Tunis, Tunisia, Turkey = Türkiye, Turkmenistan, Tuvalu
+Uganda, Ukraine, Ulaanbaatar = Ulan Bator, United Arab Emirates = UAE, United Kingdom = UK = Great Britain = Britain,
+United States = United States of America = USA = US = America, Uruguay, Uzbekistan
+Vaduz, Valletta, Vanuatu, Vatican City = Vatican, Venezuela, Victoria, Vienna, Vientiane, Vietnam, Vilnius
+Wales, Warsaw, Washington DC = Washington, Wellington, Windhoek
+Yamoussoukro, Yaoundé, Yemen, Yerevan
+Zagreb, Zambia, Zimbabwe
+
+[Jobs]
+icon: 🧰
+nouns: jobs
+about: Any kind of work someone can do for a living.
+start: baker, pilot, teacher, dentist, plumber, surgeon, farmer, artist, librarian, nurse, judge, astronaut
+accountant, acrobat, actor = actress, actuary, acupuncturist, air traffic controller, ambassador, ambulance driver,
+anesthesiologist = anesthetist = anaesthetist, animator, announcer, anthropologist, appraiser, apprentice, arborist = tree surgeon,
+archaeologist = archeologist, architect, archivist, art dealer, art director, art teacher, artist, assistant, astronaut,
+astronomer, athlete, auctioneer, audiologist, auditor, author
+babysitter, baggage handler, bailiff, baker, ballet dancer = ballerina, bank teller = teller, banker, barber, barista,
+barrister, bartender = barman = barmaid = barkeeper, baseball player, basketball player, beautician, beekeeper, bellhop = bellboy, biochemist,
+biologist, blacksmith, blogger, boat builder, bodyguard, bookbinder, bookkeeper, bookseller, botanist, bouncer, boxer,
+brewer, bricklayer, broadcaster, broker, builder, bus driver, business owner, butcher, butler, buyer
+cabinetmaker, calligrapher, camera operator = cameraman, candlemaker, captain, cardiologist, caregiver = care worker = carer,
+caretaker, carpenter, cartographer = mapmaker, cartoonist, cashier, caterer, cellist, ceo, chauffeur, cheesemaker, chef,
+chemist, chief, childminder, chimney sweep, chiropractor, choreographer, civil engineer, cleaner, clerk, clockmaker,
+clown, coach, coast guard, cobbler = shoemaker, columnist, comedian, commentator, composer, concierge, conductor,
+confectioner, construction worker, consultant, contractor, cook, copywriter, coroner, cosmetologist, costume designer,
+counselor = counsellor, courier, cowboy = cowgirl, crane operator, critic, crossing guard, curator, customer service representative,
+customs officer
+dairy farmer, dancer, data analyst, deckhand, data scientist, daycare worker, decorator, delivery driver, dental hygienist,
+dentist, deputy, dermatologist, designer, detective, dietitian = dietician, diplomat, director, disc jockey = dj,
+dishwasher, dispatcher, diver, doctor = physician, dog groomer, dog trainer, dog walker, doorman, drama teacher,
+dressmaker, driver, driving instructor, drummer, dry cleaner
+ecologist, economist, editor, electrical engineer, electrician, embalmer, emergency medical technician = emt, engineer,
+engraver, entertainer, entomologist, entrepreneur, environmental scientist, epidemiologist,
+estate agent = real estate agent, esthetician, event planner, examiner, executive, explorer,
+exterminator = pest controller
+factory worker, falconer, farmer, farmhand, farrier, fashion designer, film director = movie director, film editor,
+financial adviser = financial advisor, financial analyst, fire chief, firefighter = fireman, fisherman = fisher, fishmonger,
+fitness instructor, flight attendant = steward = stewardess, florist, food critic, football coach, football player = footballer, foreman,
+forensic scientist, forester, fortune teller, fruit picker, fundraiser, funeral director = undertaker = mortician,
+furniture maker
+game designer, game warden, gamekeeper, garbage collector = garbage man = trash collector = refuse collector, gardener,
+general, geneticist, geographer, geologist, ghostwriter, glassblower, glazier, goldsmith, golfer, governor,
+graphic designer, greengrocer, grocer, groundskeeper, guard, guide, guitarist, gym teacher = pe teacher, gymnast
+hairdresser = hairstylist, handyman, harpist, head chef, head coach, historian, hockey player, horse trainer, horticulturist,
+host = hostess, hotel manager, hotelier, house painter, house sitter, housekeeper, human resources manager, hunter, hypnotist
+ice cream vendor = ice cream man, ice sculptor, ice skater, illusionist, illustrator, immigration officer, importer,
+innkeeper, inspector, instructor, insurance agent, interior designer = interior decorator, intern, interpreter, inventor,
+investment banker, investor, ironworker, it technician
+jailer = jailor, janitor = custodian, jazz musician, jeweler = jeweller, jockey, joiner, journalist, judge, juggler
+karate instructor, kennel worker, keyboardist, kindergarten teacher, kitchen assistant, kitchen porter, knife thrower
+lab technician = laboratory technician, laborer = labourer, landlord = landlady, landscape architect,
+landscaper = landscape gardener, language teacher, lawyer = attorney, leatherworker, lecturer, legal secretary, librarian, life coach,
+lifeguard, lighthouse keeper, lighting technician, line cook, linguist, loan officer, lobbyist, locksmith,
+lumberjack = logger
+machinist, magician, magistrate, maid, mail carrier = mailman = postman = postal worker, makeup artist,
+management consultant, manager, manicurist = nail technician, marine biologist, market researcher,
+marketing manager = marketer, massage therapist = masseur = masseuse, math teacher = maths teacher, mathematician, mayor,
+mechanic = auto mechanic = car mechanic, mechanical engineer, medic, merchant, messenger, metalworker,
+meteorologist = weather forecaster = weatherman, microbiologist, midwife = midwives, military officer, milkman, miller, miner,
+minister, model, monk, mountain guide, mover, museum guide, music producer, music teacher, musician
+nanny, naturalist, naval officer, navigator, network engineer, neurologist, neurosurgeon,
+news anchor = newsreader = newscaster, newspaper editor, night watchman, notary = notary public, novelist, nuclear engineer,
+nuclear physicist, nun, nurse, nurse practitioner, nursery school teacher, nurse's aide = nursing assistant, nutritionist
+obstetrician, occupational therapist, oceanographer, office assistant, office manager, office worker, oil rig worker,
+oncologist, opera singer, operator, ophthalmologist, optician, optometrist, orderly, organist, ornithologist,
+orthodontist, orthopedic surgeon, osteopath
+painter, paleontologist = palaeontologist, paralegal, paramedic, park ranger = ranger, parking attendant, pastor,
+pastry chef, pathologist, pediatrician = paediatrician, perfumer, personal assistant, personal shopper, personal trainer, pet sitter,
+pharmacist, philosopher, photographer, photojournalist, physical therapist = physiotherapist, physicist, pianist,
+piano teacher, piano tuner, pilot = airline pilot, plasterer, playwright, plumber, podiatrist, poet, police chief,
+police officer = policeman = policewoman = cop, politician, pop star, porter, postmaster, potter, preacher, president,
+priest, prime minister, principal = headmaster = headmistress = headteacher, printer, prison guard = prison officer, private chef,
+private investigator = private detective = private eye, producer, professor, programmer = computer programmer = coder,
+project manager, proofreader, prosecutor, psychiatrist, psychologist, psychotherapist, publicist, publisher, puppeteer
+quality controller = quality inspector, quantity surveyor, quarry worker, quilter, quizmaster
+rabbi, race car driver = racing driver, radio host = radio presenter, radiographer = x-ray technician, radiologist,
+ranch hand, rancher, rapper, receptionist, recruiter, referee, registrar, repairman, reporter, researcher, restaurant owner = restaurateur,
+retail worker, roadie, robotics engineer, rock star, rocket scientist, rodeo clown, roofer
+sailor, sales assistant = shop assistant = sales associate, sales representative, salesperson = salesman = saleswoman, scaffolder,
+school bus driver, school counselor, school nurse, scientist, screenwriter, sculptor, seamstress, secretary,
+security guard, senator, set designer, shepherd, sheriff, ship captain, shipbuilder,
+shopkeeper = shop owner = storekeeper, silversmith, singer, ski instructor, soccer player, social media manager,
+social worker, sociologist, software engineer = software developer, soldier, solicitor, sommelier, songwriter,
+sound engineer, sous-chef, speech therapist, spy = secret agent, stable hand, stage manager, stagehand, stand-up comedian,
+statistician, stockbroker, stonemason = mason, store manager, storyteller, street performer = busker, street sweeper,
+stunt performer = stuntman = stunt double, stylist, substitute teacher, superintendent, surfer, surgeon, surveyor,
+sushi chef, swim coach, swimming instructor = swimming teacher
+tailor, talent agent, talent scout, tanner, tattoo artist, tax collector, tax inspector, taxi driver = cab driver = cabbie,
+taxidermist, teacher, teaching assistant = teacher's assistant, technician, telemarketer, tennis coach, tennis player, theater director,
+therapist, ticket inspector, tiler, toll collector, tour guide, toymaker, traffic warden,
+train conductor, train driver = train engineer, trainee, trainer, translator, trapeze artist, travel agent, travel writer, treasurer,
+truck driver = trucker = lorry driver, tutor, tv presenter = tv host = television presenter, typist
+umpire, underwriter, upholsterer, urban planner = city planner = town planner, urologist, usher
+valet, ventriloquist, vet = veterinarian, vicar, vice president, video editor, videographer, violinist, virologist,
+vocalist, voice actor, voice coach
+waiter = waitress = server, warden, warehouse worker, watchmaker, weaver, web designer, web developer, wedding planner,
+welder, wig maker, wildlife photographer, window cleaner = window washer, window dresser, winemaker = vintner, woodcarver,
+woodworker, wrestler, writer
+yacht captain, yoga instructor = yoga teacher, youth worker
+zookeeper, zoologist
+
+[Things at home]
+icon: 🏠
+nouns: things at home
+about: Furniture, rooms, kitchen things, and what's in the drawers.
+start: lamp, blanket, mirror, pillow, table, teapot, curtain, bookcase, kettle, toaster, drawer, spoon
+address book, air conditioner, air freshener, air fryer, air mattress, air vent, alarm clock, aluminum foil = tin foil = foil,
+answering machine, antenna, apron, aquarium = fish tank, area rug, armchair, armoire, artwork = art, ashtray, attic
+baby monitor, back door, backpack, baking sheet = baking tray, balcony, ball, banister, basement = cellar, basin, basket,
+bath mat, bath towel, bathrobe, bathroom, bathtub = bath = tub, battery, bean bag = bean bag chair, bed, bedding, bedroom,
+bedspread, bench, bidet, birdcage, blanket, bleach, blender, blind, board game, boiler, book, bookcase, bookend,
+bookshelf = bookshelves, bottle, bottle opener, bowl, box, breadbox = bread bin, briefcase, broom, brush, bucket = pail,
+bulletin board = noticeboard, bunk bed, butter dish, button
+cabinet, cable, calculator, calendar, camera, can opener = tin opener, candle, candle holder, candlestick, carpet,
+casserole dish, ceiling, ceiling fan, chair, chandelier, chess set, china cabinet, chopstick,
+clock, closet, clothes hanger = coat hanger = hanger, clothesline = washing line, coaster, coat rack = hat stand,
+coffee maker = coffee machine, coffee mug, coffee pot, coffee table, colander, comb, comforter, computer, cookbook, cooker,
+cookie jar, corkscrew, cot, counter = countertop = worktop, cradle, crib, crockery, cup, cupboard, curtain = drapes, curtain rod,
+cushion, cutlery = silverware, cutting board = chopping board
+deck, dehumidifier, den, desk, desk lamp, detergent = laundry detergent, dining room, dining table, dinner plate, dish,
+dish rack, dish soap = dishwashing liquid, dish towel = tea towel, dishcloth, dishwasher, door, door handle, doorbell, doorknob,
+doormat = welcome mat, doorstop, drain, drawer, dresser = chest of drawers, driveway, dryer = tumble dryer = clothes dryer,
+duster, dustpan, duvet, dvd player
+earphones = earbuds, easel, easy chair, egg beater, egg carton, egg cup, egg timer, eiderdown, electric blanket,
+electric heater, electric toothbrush, end table = side table, entertainment center, entryway = entrance hall = entrance,
+envelope, eraser, espresso machine, exercise bike, extension cord = extension lead, eyeglasses = glasses = spectacles
+fan = electric fan, faucet = tap, fence, fire alarm, fire extinguisher, fireplace, first aid kit, fish bowl,
+flashlight = torch, floor, floor lamp, floorboard, flower pot = plant pot, folding chair, food processor,
+footstool, fork, freezer, front door, frying pan = skillet, furniture, fuse box, futon, fruit bowl
+game console, garage, garage door, garbage bag = trash bag = bin bag, garden, garden hose = hose = hosepipe, garlic press,
+gate, glass = drinking glass, glue, grater = cheese grater, gravy boat, grill = barbecue, guest room = spare room, guitar, gutter
+hair dryer = blow dryer, hairbrush, hairspray, hallway = hall, hammer, hammock, hand mirror, hand mixer, hand soap, hand towel,
+headboard, headphones, heater, hook, hot tub, hot water bottle, houseplant = potted plant = indoor plant, humidifier
+ice bucket, ice chest = cooler, ice cream scoop, ice cube tray, ice maker, incense, iron, ironing board
+jar, jewelry box = jewellery box, jigsaw puzzle = jigsaw = puzzle, jug = pitcher, juicer, junk drawer
+kettle = tea kettle = electric kettle, key, key hook, key ring, keyboard, keychain, kitchen, kitchen island, kitchen scale,
+kitchen table, kitty litter = cat litter, knickknack, knife = knives, knife block, knob
+ladder, ladle, lamp, lampshade, landing, laptop, laundry, laundry basket = laundry hamper = hamper, laundry room, lawn,
+lawn mower, light, light bulb, light switch, lighter, linen closet, lint roller, living room, lock, loft, lotion,
+lounge, lounge chair, loveseat, lunchbox
+magazine, magazine rack, magnet = fridge magnet, mailbox = letterbox, marker, mat, match, mattress, measuring cup,
+measuring spoon, medicine cabinet, microwave = microwave oven, mirror, mixer, mixing bowl, mop, mousetrap, mouthwash,
+muffin tin = muffin pan, mug, music box
+nail, nail brush, nail clippers = nail clipper, nail file, nail polish, napkin, napkin holder, napkin ring, needle,
+newspaper, night light, nightstand = bedside table, notebook, notepad, nursery, nutcracker
+office, office chair, oil lamp, ornament, ottoman, outlet = power outlet = socket = plug socket, oven,
+oven mitt = oven glove, oven rack
+padlock, paint, paintbrush, painting, pan, pantry = larder, paper, paper clip, paper towel, patio, patio furniture, pen,
+pencil, pencil sharpener, pepper grinder = pepper mill, pepper shaker, perfume, phone = telephone, phone charger = charger,
+photo album, photograph = photo, piano, picture, picture frame = photo frame, piggy bank, pillow, pillowcase, pipe,
+place mat, plate, playing cards = deck of cards, playroom, plug, plunger, pool table, porch, poster, pot, pot holder,
+potty, power strip, pressure cooker, printer
+quilt, quilt cover, quilt rack
+radiator, radio, railing, rake, razor = electric razor, record player = turntable, recliner, recycling bin,
+refrigerator = fridge, remote control = remote, rice cooker, roasting pan, rocking chair, rocking horse, rolling pin, roof,
+room, router, rubber band, rubber duck, rug, ruler
+safe, safety pin, salad bowl, salad spinner, salt shaker, saucepan, saucer, scale, scissors, scrapbook, screen door,
+screwdriver, scrubbing brush, sewing kit, sewing machine, shampoo, shed, sheet = bed sheet, shelf = shelves, shoe rack,
+shopping bag, shower, shower curtain, shower head, shutter, sideboard, sink = kitchen sink, skylight, sleeping bag,
+slow cooker, smoke alarm = smoke detector, soap, soap dish, soap dispenser, sofa = couch, sofa bed, spatula, speaker,
+spice rack, sponge, spoon, stairs = stair = staircase = stairway, stapler, step stool, stereo, stool, storage box, stove,
+strainer = sieve, study, sugar bowl, sunroom
+table, table lamp, table runner, tablecloth, tablespoon, tape, tape measure, tea bag, teacup, teapot, teaspoon,
+teddy bear, television = tv, tv stand = television stand, thermometer, thermostat, tile, timer = kitchen timer, tissue,
+tissue box, toaster, toaster oven, toilet, toilet brush, toilet paper = toilet roll, toilet seat, tongs, toolbox,
+toothbrush, toothbrush holder, toothpaste, toothpick, towel, towel rack = towel rail, toy, toy box,
+trash can = garbage can = bin = rubbish bin = wastebasket, tray, treadmill, trivet, tweezers, typewriter
+umbrella, umbrella stand, upright piano, urn, usb cable, utensil, utensil holder, utility room
+vacuum cleaner = vacuum, valance, vanity, vase = flower vase, vegetable peeler = peeler = potato peeler, vent, veranda = verandah,
+video game
+waffle iron = waffle maker, walk-in closet, wall, wall clock, wallpaper, wardrobe, washcloth, washing machine = washer,
+water bottle, water filter, water heater, watering can, whisk, window, window box, windowsill, wine glass,
+wine rack, wok, wooden spoon, workbench, wrapping paper, wreath
+yard, yardstick, yarn, yoga mat
+zester
+
+[Clothes and fabrics]
+icon: 🧵
+nouns: clothes and fabrics
+about: Anything you wear, plus shoes, jewelry, bags and cloth.
+start: jacket, sweater, denim, scarf, slipper, helmet, glove, blazer, sandal, cardigan, sneaker, bonnet
+a-line skirt, acrylic, alpaca wool = alpaca, angora, ankle boot, ankle sock, anklet, anorak, apron, argyle, arm warmer, ascot
+backpack, balaclava, ball gown, ballet flats, ballet shoe = ballet slipper, bandana = bandanna, baseball cap,
+baseball jersey, bathrobe = dressing gown, beanie, belt, beret, bib, bikini, blazer, blouse,
+boa = feather boa, board shorts, boat shoe, bodice, bodysuit, bomber jacket, bonnet, boot, bootie, bow, bow tie,
+bowler hat, boxer shorts = boxers, bra = brassiere, bracelet, breeches, briefs, brocade, brogue, brooch, bucket hat,
+buckle = belt buckle, burlap = hessian, button, button-down shirt = button-up shirt
+calico, camisole, canvas, cap, cape, capri pants = capris, cardigan, cargo pants, cargo shorts, cashmere, chaps,
+charm bracelet, chef's hat, chiffon, chinos, chintz, cloak, clog, clutch bag = clutch, coat, cocktail dress, collar,
+corduroy, corsage, corset, costume, cotton, cowboy boot, cowboy hat, cravat, crepe, crew neck, crinoline,
+crochet, crop top, crown, cuff, cufflink, culottes, cummerbund, cycling shorts = bike shorts
+damask, denim, denim jacket = jean jacket, derby hat, diamond ring, diaper = nappy, dinner jacket, dirndl, down jacket,
+drawstring bag, dress, dress pants, dress shirt, dress shoe, duffel bag, duffel coat = duffle coat, dungarees
+earmuffs, earring, elastic, elbow pad, embroidery, engagement ring, ensemble, epaulette = epaulet, espadrille,
+evening gloves, evening gown = evening dress, eye mask = sleep mask, eye patch, eyelet
+face mask, faux fur, feather, fedora, felt, fez, fingerless gloves, fishnet stockings = fishnets, flannel, flannel shirt,
+flat cap, flats, fleece, fleece jacket, flip-flop, football jersey, formal wear, fringe, frock, fur, fur coat, fur hat
+gabardine, gaiter, galoshes, garter, gauze, gilet, gingham, glasses = eyeglasses = spectacles, glove, goggles,
+golf shoe, gown, graduation cap = mortarboard, graduation gown, grass skirt, gym shorts
+hair clip, hair tie, hairnet, halter top, handbag = purse, handkerchief = hanky, harem pants, hat,
+hawaiian shirt, headband = hairband, headdress, headscarf = headscarves, helmet, hemp, herringbone, high heels = heels = high heel,
+high tops, hiking boot, hood, hoodie = hooded sweatshirt, hoop earrings = hoop earring, hoop skirt, hosiery, hospital gown, houndstooth
+ice skates = ice skate, ikat, infinity scarf, insole, interfacing, irish linen
+jacket, jean shorts = denim shorts, jeans, jeggings, jerkin, jersey, jewelry = jewellery, jodhpurs,
+jogging pants = joggers, jumpsuit, jute
+kaftan = caftan, kerchief, khaki, kilt, kimono, knapsack, knee pad, knee socks, knee-high boots, knickers, knitwear, kurta
+lab coat, lace, lapel, leather, leather jacket, leather pants, lederhosen, leg warmers = leg warmer, leggings, lehenga,
+leotard, life jacket = life vest, linen, lingerie, lining, little black dress, loafer, locket, loincloth,
+long johns = long underwear, loungewear
+madras, mantle, mask, maternity dress, maxi dress, merino wool = merino, mesh, microfiber, midi skirt, military uniform,
+miniskirt, mink coat, mitten, moccasin, mohair, motorcycle jacket = biker jacket, muff, muslin, muumuu
+neck warmer, neckerchief, necklace, needlepoint, netting = net, newsboy cap, nightcap, nightgown = nightdress = nightie,
+nightshirt, nose ring, nylon
+obi, oilskin, opera gloves, organza, outerwear, outfit, overalls, overcoat, overshirt, overshoes, oxford shirt,
+oxford shoes = oxfords
+padded jacket, paisley, pajamas = pyjamas = pjs, panama hat, pants = trousers, pantsuit = trouser suit,
+pantyhose = tights = nylons, parka, party dress, party hat, pashmina, patch, patent leather, peacoat,
+pearl necklace = pearls, pencil skirt, pendant, percale, petticoat, pillbox hat, pinafore, pinstripe suit, plaid,
+plaid shirt = lumberjack shirt = checked shirt, platform shoes, pleat, pleated skirt, plimsoll, plush, pocket, pocket square,
+pocket watch, polo shirt, polyester, poncho, poplin, prom dress, puffer jacket, pumps
+quilted jacket, quilted vest
+rag, rain boots = rubber boots = wellingtons = wellies = gumboots, rain hat, raincoat, rash guard, raw silk, rayon,
+reading glasses, ribbon, riding boots, ring, robe, roller skates = roller skate, romper, rubber gloves, rucksack, ruffle, rugby shirt,
+running shoe, running shorts
+safety vest = hi-vis vest, sandal, sari = saree, sarong, sash, satin, scarf = scarves, school uniform, scrubs, scrunchie,
+seersucker, sequin, serge, shawl, sheepskin, shift dress, shin guard, shirt, shoe, shoelace, shorts, shoulder bag,
+shoulder pads, silk, ski boot, ski goggles, ski jacket, ski mask, ski pants, skinny jeans, skirt, skort, slacks, sleeve,
+slip, slipper, smock, smoking jacket, snapback, sneaker = trainers = tennis shoes, snow boot, snow pants, snowsuit, sock,
+sombrero, spandex = elastane, spats, sports bra, sports jacket = sport coat, stilettos = stiletto, stocking, stole, straw hat, stud earrings, suede,
+suit, suit jacket, sun hat, sundress, sunglasses = shades, suspenders = braces, sweater = jumper = pullover,
+sweater vest, sweatband, sweatpants, sweatshirt, swim trunks = swimming trunks = swim shorts, swimming cap = swim cap,
+swimsuit = bathing suit = swimming costume
+t-shirt = tee shirt = tee, taffeta, tailcoat = tails, tank top, tap shoes, tartan, tassel, terry cloth,
+thermal underwear = thermals, three-piece suit, tiara, tie = necktie, tie clip, toe ring, toga, top, top hat, tote bag = tote,
+tracksuit, trench coat, trilby, tulle, tunic, turban, turtleneck = polo neck, tutu, tuxedo = tux, tweed, tweed jacket, twill
+ugly sweater, umbrella, underpants, undershirt, underskirt, underwear = undies, uniform
+v-neck, varsity jacket = letterman jacket, veil, velour, velvet, velvet dress, velveteen, vest = waistcoat, vinyl, viscose, visor
+waders, waistband, wallet, watch = wristwatch, waterproof jacket, wedding dress = wedding gown, wedding ring, wedding veil,
+wedges, wetsuit, white shirt, wig, windbreaker, winter coat, wool, wool hat = woolly hat, wool socks, work boots, worsted, wrap,
+wrap dress, wristband
+yarmulke = kippah, yarn, yoga pants
+zipper = zip, zoot suit
+
+[Nature and weather]
+icon: ⛅
+nouns: nature and weather words
+about: Landscapes, skies, seasons and storms.
+start: forest, thunder, river, island, sunset, desert, mountain, blizzard, glacier, meadow, breeze, summer
+acorn, air, air pressure, algae, altocumulus, antarctica, archipelago, arctic, arroyo, ash, atmosphere, atoll,
+aurora = aurora borealis = northern lights, autumn = fall, avalanche
+badlands, bark, barometer, bay, bayou, beach, bedrock, beehive = hive, berry, biome, black ice, blizzard, blossom, blue sky,
+bog, boulder, branch, breeze, brook, bud, burrow, bush, butte
+canopy, canyon, cape, cave = cavern, chasm, chill, cirrus = cirrus cloud, clay, clearing, cliff, climate, cloud, cloudburst, coast,
+cobweb, cold, cold front, continent, coral, coral reef, cove, crag, crater, creek, crevasse, crevice, crystal,
+cumulonimbus, cumulus = cumulus cloud, current, cyclone
+dale, dam, darkness, dawn, day, daylight, delta, desert, dew, dewdrop, dirt, downdraft, downpour, drift, driftwood, drizzle,
+drought, dry season, dune = sand dune, dusk, dust, dust devil, dust storm
+earth, earthquake = quake, east wind, echo, eclipse = solar eclipse, ecosystem, eddy, el niño, elevation, environment,
+epicenter = epicentre, equator, equinox = spring equinox = vernal equinox = autumnal equinox, erosion, eruption, escarpment, estuary, evaporation,
+evening, evergreen, eye of the storm
+fault line = fault, fauna, feather, fen, fern, field, fjord = fiord, flash flood, flint, flood, floodplain, flora, flower,
+flurry = snow flurry, fog, foliage, foothill, forecast = weather forecast, forest, fossil, freeze, freezing rain, fresh air,
+freshwater, frost, frostbite, full moon, fungus = fungi, funnel cloud
+gale, garden, geyser, glacier, glade, glen, gorge, granite, grass, grassland, gravel, gravity, greenhouse effect, grotto,
+ground, groundwater, grove, gulch, gulf, gully, gust
+habitat, hail, hailstone, hailstorm, harvest, haze, headland, heat, heath, heatwave, hedge, hedgerow, high pressure, high tide,
+highland, hill, hillside, hilltop, hoarfrost, hollow, horizon, hot spring, humidity, hurricane
+ice, ice age, ice cap, ice floe, ice sheet, ice storm, iceberg, icicle, igneous rock, inland sea, inlet, island = isle, isthmus, ivy
+jet stream, jungle
+karst, kelp, kelp forest, king tide, knoll
+lagoon, lake, lake effect snow, land, landslide = landslip, lava, leaf = leaves, leaf litter, ledge, lichen, light breeze,
+lightning = lightning bolt, lightning storm, limestone, loam, loch, log, low pressure, low tide, lowland, lunar eclipse
+magma, mangrove, mantle, marble, marsh, meadow, meander, mesa, meteor = shooting star, meteor shower, meteorite, midday,
+midnight, midnight sun, milky way, mineral, mist, monsoon, moon, moonlight, moor = moorland, moraine, morning, moss,
+mound, mountain, mountain range, mountaintop, mud, mudflat, mudslide, mushroom
+national park, nature, nature reserve, nebula, nectar, nest = bird's nest, new moon, night, nightfall, nimbostratus = nimbus, noon,
+nor'easter, north pole, north star = pole star, north wind, nut
+oasis = oases, obsidian, ocean, ocean breeze, ocean current, open sea, orchard, ore, outback, outcrop, overcast sky = overcast,
+oxbow lake, oxygen, ozone, ozone layer
+pasture, peak, peat, peat bog, pebble, peninsula, permafrost, petal, pine cone, pine forest, pine needle, plain, planet,
+plant, plateau, polar vortex, pollen, pond, pool, prairie, precipice, precipitation, prevailing wind, promontory, puddle
+quagmire, quarry, quartz, quicksand
+rain, rain cloud, rain shower = shower, rainbow, raindrop, rainfall, rainforest = tropical rainforest, rainstorm, rainwater,
+rainy season, rapids, ravine, reed, reef, reservoir, ridge, rime, rip current = riptide, river, riverbank, riverbed, rock,
+rockslide = rockfall, root
+salt flat, salt marsh, sand, sandbar, sandstone, sandstorm, sap, savanna = savannah, scree, scrubland, sea, sea breeze,
+sea level, seabed = sea floor, seashell = shell, season, seaweed, sediment, seed, shade, shadow, shale, shoal,
+shore = seashore = seaside, shoreline, shrub, silt, sinkhole, sky, slate, sleet, slope, slush, smog, smoke, snow, snowball, snowbank,
+snowdrift, snowfall, snowflake, snowman, snowstorm, soil, solstice = summer solstice = winter solstice, south pole, south wind,
+spider web = web, spring, squall, stalactite, stalagmite, star, starlight, steppe, stick, stone, storm, storm cloud, storm surge,
+strait, stratosphere, stratus = stratus cloud, stream, summer, summit, sun, sunbeam, sunlight, sunrise, sunset, sunshine,
+supercell, surf, swamp, swell
+taiga, temperature, tempest, terrain, thaw, thicket, thunder, thunderbolt, thunderclap, thundercloud, thunderstorm,
+tidal wave, tide, tide pool = rock pool, timber, topsoil, tornado = twister, torrent, trade wind, tree, tree line, tree trunk, tributary,
+tropical storm, tropics, tsunami, tundra, twig, twilight, typhoon
+ultraviolet light = uv light = uv rays, undergrowth = underbrush, undertow, universe, updraft, upland
+vale, valley, vapor = vapour = water vapor = water vapour, vegetation, vine, vista, volcanic ash, volcano, vortex = vortices
+warm front, water, water cycle, waterfall, waterhole = watering hole, waterspout, wave, weather, weather vane, weed,
+west wind, wet season, wetland, whirlpool, whirlwind, whiteout, wilderness, wildfire = forest fire = bushfire, wildflower,
+wildlife, wind, wind chill, windstorm, winter, wood, woodland = woods
+year
+zenith, zephyr
+
+[Sports and games]
+icon: 🏅
+nouns: sports and games
+about: Team sports, races, exercise, board games, card games and playground games.
+start: tennis, soccer, chess, lacrosse, cricket, karate, squash, snooker, darts, dodgeball, softball, bridge
+acrobatics, aerobics, aikido, air hockey, alpine skiing = downhill skiing, american football, arcade game, archery, arm wrestling,
+artistic gymnastics, athletics = track and field, auto racing = car racing = motor racing,
+australian rules football = aussie rules
+backgammon, backstroke, badminton, balance beam, ballroom dancing, bandy, base jumping, baseball, basketball,
+baton twirling, beach volleyball, biathlon, billiards, bingo, blackjack, blind man's bluff = blind man's buff, bmx racing = bmx,
+board game, bobsled = bobsleigh = bobsledding, bocce = bocce ball, boccia, bodyboarding, bodybuilding, bouldering,
+bowling = ten-pin bowling, boxing, breakdancing = breaking, breaststroke, bridge, broad jump, broomball, bull riding,
+bungee jumping, butterfly stroke = butterfly
+canasta, canoe slalom, canoeing, capoeira, capture the flag, card game, caving = spelunking, charades, checkers = draughts,
+cheerleading, chess, chinese checkers, climbing = rock climbing, cornhole, crazy eights, cribbage, cricket, croquet,
+cross-country running = cross country, cross-country skiing, crossword = crossword puzzle, curling, cycling = biking = bike riding,
+cyclo-cross
+dancing = dance, darts, decathlon, dice, disc golf, discus = discus throw, diving, dodgeball, dog sledding, dominoes, double dutch,
+drag racing, dragon boat racing, dressage, duck duck goose
+easter egg hunt = egg hunt, egg and spoon race, eight ball, endurance race, equestrian = horseback riding = horse riding,
+escape room, esports, euchre, eventing, exercise
+fantasy football, fencing, field hockey, figure skating, fishing = angling, five-a-side, flag football, floor exercise,
+floorball, fly fishing, foosball = table football, football, four square, free diving, freestyle skiing, freeze tag,
+front crawl = freestyle = freestyle swimming, futsal
+gaelic football, giant slalom, gin rummy, gliding, go, go fish, go-karting = karting, goalball, golf, grappling,
+grass skiing, greco-roman wrestling, greyhound racing, gymnastics
+half marathon, hammer throw, handball, hang gliding, hangman, hapkido, harness racing, hearts, heptathlon, hide and seek,
+high diving, high jump, hiking, hockey, hopscotch, horse racing, horseshoes, hot potato, hunting, hurdles = hurdling, hurling
+i spy, ice climbing, ice dancing = ice dance, ice fishing, ice hockey, ice skating, indoor climbing, indoor rowing, indoor soccer,
+inline hockey, inline skating
+jacks, jai alai, javelin = javelin throw, jigsaw puzzle = jigsaw, jiu-jitsu = jujitsu = brazilian jiu-jitsu, jogging, jousting,
+judo, juggling, jump rope = skipping rope = skipping, jumping jacks
+kabaddi, karate, kayaking, keep away, keepy-uppy, kendo, kick the can, kickball, kickboxing, kite flying,
+kitesurfing = kiteboarding, korfball, krav maga, kung fu
+lacrosse, laser tag, lawn bowling = lawn bowls = bowls, leapfrog, limbo, log rolling, long jump, long-distance running, lotto, ludo, luge
+mahjong, mancala, marathon, marbles, marco polo, martial arts, memory = memory game, mini golf = miniature golf = crazy golf,
+mixed martial arts = mma, modern pentathlon = pentathlon, mogul skiing, monkey bars, mother may i, motocross,
+motorcycle racing, mountain biking, mountaineering = mountain climbing, muay thai, musical chairs
+netball, nine-ball, ninepins, nordic combined, nordic skiing, nordic walking
+obstacle course, obstacle race, off-road racing, old maid, open water swimming, orienteering, outrigger canoeing
+pachisi, paddle tennis, paddleboarding = stand-up paddleboarding, padel, paintball, parachuting, paragliding,
+parallel bars, parasailing, parkour = free running, party game, peekaboo, pétanque = boules, pickleball, pilates,
+pin the tail on the donkey, pinball, pinochle, poker, pole vault = pole vaulting, polo, pommel horse, pool, powerlifting,
+pull-up, push-up = press-up, puzzle
+quad biking, quadball, quiz, quoits
+race, race walking, racquetball, rafting = white water rafting, rally driving = rally racing, rallycross, red light green light, red rover,
+relay race = relay, reversi, rhythmic gymnastics, riddle, ring toss, rings, road racing, rock paper scissors, rodeo, roller derby,
+roller hockey, roller skating, rope climbing, roulette, rounders, rowing, rugby = rugby union, rugby league, rummy, running
+sack race, sailing, sandboarding, sardines, scavenger hunt, scuba diving, sepak takraw, shinty, shogi, shooting, shot put,
+show jumping, shuffleboard, simon says, skateboarding, skeet shooting = clay pigeon shooting, skeleton, ski jumping, skiing, skydiving,
+slacklining, slalom, sledding = tobogganing, snakes and ladders, snap, snooker, snorkeling, snowball fight, snowboarding,
+snowmobiling, snowshoeing, soccer = association football, softball, solitaire = patience, spades, speed climbing, speed skating,
+sprinting = sprint, squash, steeplechase, stickball, street hockey, sudoku, sumo wrestling = sumo, surfing, swimming,
+synchronized swimming = artistic swimming
+t-ball = tee ball, table tennis = ping pong, taekwondo, tag, tai chi, target shooting, telemark skiing, tennis, tetherball,
+three-legged race, tic-tac-toe = noughts and crosses, tiddlywinks, touch football, touch rugby, track cycling, trail running,
+trampolining = trampoline, treasure hunt, triathlon, triple jump, trivia, truth or dare, tug of war, tumbling, twenty questions
+ultimate, ultramarathon, underwater hockey, uneven bars, unicycling
+vault = vaulting, video game, volleyball
+wakeboarding, walking, water aerobics, water balloon fight, water polo, water skiing, weightlifting, wheelchair basketball,
+wheelchair racing, wheelchair rugby, wheelchair tennis, whist, windsurfing, wingsuit flying, word search, wrestling, wushu
+yachting, yo-yo, yoga
+zip-lining = zip line
+flying disc = frisbee
+jet skiing
+
+[Music]
+icon: 🎵
+nouns: music words
+about: Instruments, styles, singing, and words musicians use.
+start: guitar, trumpet, violin, concert, chorus, clarinet, tambourine, rhythm, banjo, flute, soprano, orchestra
+a cappella, accompaniment, accordion, acoustic guitar, acoustics, adagio, afrobeat, album, allegro, alphorn, alto, alto saxophone = alto sax,
+ambient music = ambient, amplifier = amp, andante, anthem, aria, arpeggio, arrangement, audience, audition
+backing track, backing vocals, backup singer = backing singer, bagpipes = bagpipe, balalaika, ballad, band, bandleader,
+bandstand, banjo, bar, bar line, baritone, baroque music = baroque, bass, bass clarinet, bass clef, bass drum = kick drum,
+bass guitar, bassline, bassoon, baton, beat, beatboxing = beatbox, bell, big band, bluegrass, blues, bodhran,
+bongo drums = bongo, boombox, bossa nova, bow, brass, brass band, bridge, bugle
+cadence, cadenza, cantata, capo, carol = christmas carol, cassette tape = cassette, castanets, cd = compact disc, celesta, cello,
+chamber music, chamber orchestra, chant, chimes = chime, choir, choirmaster = choir director, choral music, chord, chorus,
+clapping = clap, clarinet, classical guitar, classical music = classical, clave, clavichord, clef, coda, composer, composition,
+concert, concert hall, concertina, concerto, conductor, conga drum = conga, conservatory = music school, contrabassoon, contralto,
+cor anglais = english horn, cornet, counterpoint, country music = country, cover band, cover song = cover version, cowbell, crescendo, cymbal
+dance music, decrescendo = diminuendo, demo, didgeridoo, disc jockey = dj, disco, dissonance, distortion, dixieland, djembe,
+double bass = upright bass, downbeat, drum, drum and bass, drum kit = drum set, drum machine, drum roll, drummer, drumstick,
+dubstep, duet, dulcimer, duo, dynamics
+ear training, earphones, earworm, easy listening, echo, effects pedal, eighth note = quaver, electric bass, electric guitar,
+electric piano, electric violin, electronic music = electronica, elegy, emo, encore, ensemble, ep, equalizer, erhu, étude,
+euphonium
+falsetto, fanfare, fermata, festival = music festival, fiddle, fiddler, fife, finale, finger cymbals, fingerpicking, flamenco, flat, flugelhorn, flute,
+flutist = flautist, folk music = folk, folk song, forte, fortissimo, french horn = horn, frequency, fret, fretboard, fugue,
+funk, fusion
+gavotte, gig, girl group, glam rock, glee club, glissando, glockenspiel, gong, gospel music = gospel, grace note,
+gramophone = phonograph, grand piano, gregorian chant, groove, grunge, guiro, guitar, guitar pick = plectrum = pick, guitar solo,
+guitar string, guitarist
+half note = minim, handbell, handpan, hard rock, harmonica = mouth organ, harmonium, harmony, harp, harpist, harpsichord,
+headphones, heavy metal = metal, hi-hat, high note, hip-hop, hit song = hit, hook, horn section, house music = house,
+humming = hum, hurdy-gurdy, hymn
+impromptu, improvisation = improv, indie pop, indie rock = indie, instrument = musical instrument, instrumental, interlude,
+intermezzo, intermission, interval, intonation, introduction = intro, irish flute
+j-pop, jam session = jam, jaw harp, jazz, jazz band, jazz club, jig, jingle, jingle bells, jive, jug band, jukebox
+k-pop, kalimba = thumb piano = mbira, karaoke, kazoo, key, key signature, keyboard, keyboardist, keytar, kora, koto
+largo, latin music, lead guitar, lead singer, ledger line, legato, librettist, libretto, live music, lo-fi, loop, lullaby, lute, lyre,
+lyricist, lyrics = lyric
+madrigal, major key = major, mandolin, maracas = maraca, march, marching band, mariachi, marimba, mazurka, measure,
+medley, melodica, melody = tune, metronome, mezzo-soprano, microphone = mic, middle c, minor key = minor, minstrel, minuet, mixer = mixing desk,
+mixtape, motif, mouthpiece, movement, music box, music stand, music teacher, music video, musical, musician, musicology, mute
+national anthem, natural, new age music = new age, new wave, nocturne, nonet, nose flute, notation = musical notation,
+note = musical note, nursery rhyme, nylon string
+oboe, oboist, ocarina, octave, octet, ode, offbeat, open mic, opera, opera house, opera singer, operetta, opus, oratorio,
+orchestra, orchestra pit, organ = pipe organ, organist, ostinato, oud, overture
+pan pipes = pan flute, percussion, percussionist, perfect pitch, performance, performer, pianissimo, pianist, piano,
+piano keys, piano lesson, piano stool, piano tuner, piccolo, pitch, pizzicato, player piano, playlist, polka, polyphony, pop music = pop, pop song,
+pop star, power ballad, power chord, practice, prelude, producer, progressive rock = prog rock, protest song, psychedelic rock, punk rock = punk
+quarter note = crotchet, quartet, quena, quickstep, quintet
+radio, ragtime, rap = rap music, rapper, rattle, recital, record, record label, record player = turntable, recorder, recording,
+recording studio = studio, reed, refrain, reggae, reggaeton, rehearsal, remix, requiem, resonance, rest, reverb, rhapsody,
+rhythm, rhythm and blues = r&b = rnb, rhythm guitar, riff, rock = rock music, rock and roll = rock 'n' roll, rock band, rock star, rondo,
+root note, round, rumba
+salsa, samba, sample, sampler, saxophone = sax, saxophonist, scale, scat singing = scat, scherzo, score,
+sea shanty = shanty, sequencer, serenade, setlist, shaker, shakuhachi, shamisen, sharp, sheet music, sight-reading, singer = vocalist,
+singer-songwriter, singing, single, sitar, sixteenth note = semiquaver, ska, slide guitar, snare drum, solo, soloist, sonata, song,
+songbook, songwriter, soprano, soul music = soul, sound, sound check, sound system, soundtrack, sousaphone, speaker = loudspeaker,
+spiritual, staccato, staff = stave, stage, steel drum = steelpan, steel guitar, stereo, string, string quartet, string section,
+strumming = strum, suite, swing, symphony, symphony orchestra, syncopation, synth-pop, synthesizer = synth
+tabla, talent show, tambourine, tango, tap dance, techno, tempo, tenor, tenor saxophone = tenor sax, theme song, theremin,
+throat singing, timbre, time signature, timpani = kettle drum, tin whistle = penny whistle, tom-tom, tone, tone deaf, tour, trance, transposition,
+treble, treble clef = g clef, tremolo, triad, triangle, trill, trio, triplet, trombone, trombonist, troubadour, trumpet, trumpeter,
+tuba, tubular bells, tuner, tuning fork, twelve-bar blues
+uilleann pipes, ukulele = uke, unison, upbeat, upright piano
+verse, vibraphone, vibrato, vinyl record = vinyl, viol, viola, violin, violinist, violist, virtuoso, vocal coach, vocals = vocal, voice, volume,
+vuvuzela
+walking bass, waltz, washboard, wedding march, whammy bar, whistle, whole note = semibreve, wind chimes = wind chime, wind instrument,
+wood block, woodwind, work song, world music
+xylophone, xylophonist
+yodeling = yodelling = yodel, yodeler
+zither, zydeco
+
+[Plants]
+icon: 🌱
+nouns: plants
+about: Kinds of trees, flowers, herbs, crops, fruit and vegetables.
+start: tulip, sunflower, maple, clover, carrot, violet, bamboo, lavender, thistle, willow, pumpkin, orchid
+acacia, african violet, agapanthus, agave, alder, alfalfa, allium, almond = almond tree, aloe vera = aloe, alyssum, amaranth, amaryllis,
+anemone, angelica, anise, apple = apple tree, apricot, arborvitae, artichoke, arugula = rocket, ash = ash tree, asparagus,
+aspen = quaking aspen, aspidistra, aster, astilbe, avocado = avocado tree, azalea
+baby's breath, bamboo, banana = banana tree = banana plant, banyan = banyan tree, baobab = baobab tree, barley, basil, bay laurel = bay tree,
+bean, beech = beech tree, beet = beetroot, begonia, bell pepper = pepper, bellflower, bergamot, birch = birch tree = silver birch,
+bird of paradise, black-eyed susan = rudbeckia, blackberry, blackthorn, bluebell, blueberry, bonsai tree = bonsai, borage, bottlebrush,
+bougainvillea, boxwood, bracken, bramble, broccoli, bromeliad, broom, brussels sprouts = brussels sprout, buckthorn, buckwheat,
+bulrush, burdock, buttercup, butterfly bush = buddleia
+cabbage, cactus = cacti, caladium, calendula, calla lily, camellia, candytuft, canna, caraway, cardamom, carnation, carrot,
+cassava, catnip = catmint, cattail, cauliflower, cedar = cedar tree, celandine, celery, chamomile = camomile, cherry blossom,
+cherry tree = cherry, chestnut = chestnut tree, chicory, chives = chive, christmas cactus, christmas tree, chrysanthemum = mum,
+cilantro = coriander, clematis, clover, coconut palm = coconut tree = coconut, coffee plant = coffee, columbine = aquilegia, coneflower = echinacea,
+conifer, cork oak, corn = maize, cornflower, cosmos, cotton, cottonwood, cowslip, crab apple, cranberry, cress,
+crocus, cucumber, currant, cyclamen, cypress
+daffodil, dahlia, daisy, dandelion, daphne, date palm, daylily, deadly nightshade = belladonna, delphinium, dianthus, dill, dock,
+dogwood, douglas fir, dracaena, dragon tree, duckweed, dusty miller
+easter lily, ebony, edelweiss, eggplant = aubergine, elder = elderberry = elderflower, elephant ear, elm = elm tree, endive,
+eucalyptus = gum tree, euonymus, euphorbia, evening primrose, evergreen
+fennel, fenugreek, fern, fescue, feverfew, ficus, field maple, fig = fig tree, fir = fir tree, fireweed, flame tree, flax, flower,
+forget-me-not, forsythia, foxglove, frangipani = plumeria, freesia, fritillary, fruit tree, fuchsia
+gardenia, garlic, gentian, geranium, gerbera daisy = gerbera, ginger, ginkgo = ginkgo tree, ginseng, gladiolus = gladioli, goldenrod,
+gooseberry, gorse, gourd, grapefruit = grapefruit tree, grapevine = grape, grass, green bean, guava
+hawthorn, hazel, heather, hebe, heliotrope, hellebore, hemlock, hemp, herb, hibiscus, hickory, holly, hollyhock, honeysuckle,
+hop, hornbeam, horse chestnut, horseradish, horsetail, hosta, houseplant, hyacinth, hydrangea, hyssop
+ice plant, iceberg lettuce, impatiens = busy lizzie, indigo, iris, ironwood, ivy = english ivy, ixia
+jacaranda, jackfruit, jade plant, japanese maple, jasmine, jonquil, joshua tree, juniper, jute
+kale, kapok tree = kapok, kentucky bluegrass, kiwi = kiwi vine, knapweed, knotweed = japanese knotweed, kohlrabi, kudzu, kumquat
+laburnum, lady's mantle, lantana, larch, larkspur, laurel, lavender, lawn, leek, lemon = lemon tree, lemon balm, lemongrass, lentil,
+lettuce, lilac, lily, lily of the valley, lime = lime tree, linden = linden tree, lisianthus, liverwort, lobelia, lotus = lotus flower,
+lovage, lupin = lupine, lychee
+magnolia = magnolia tree, mahogany, mallow, mandrake, mango = mango tree, mangrove, maple = maple tree, marigold, marjoram,
+meadowsweet, melon, milkweed, millet, mimosa, mint, mistletoe, money plant, monkey puzzle tree = monkey puzzle, monkshood = aconite,
+monstera = swiss cheese plant, moonflower, morning glory, moss, mulberry, mullein, mustard, myrtle
+nandina, narcissus, nasturtium, nectarine = nectarine tree, nemesia, nerine, nettle = stinging nettle, nigella, norway spruce, nut tree, nutmeg = nutmeg tree
+oak = oak tree, oat, okra, old man's beard, oleander, olive = olive tree, onion, orange = orange tree, orchid, oregano, oregon grape,
+osage orange, osier, osteospermum, ox-eye daisy
+palm = palm tree, pampas grass, pansy, papaya, papyrus, parsley, parsnip, passionflower, patchouli, pea, peace lily,
+peach = peach tree, peanut, pear = pear tree, pecan = pecan tree, pelargonium, peony, peppermint, periwinkle = vinca, persimmon, petunia,
+philodendron, phlox, pine = pine tree, pineapple, pitcher plant, plane tree, plantain, plum = plum tree, poinsettia, poison ivy,
+poison oak, pomegranate, poplar, poppy, potato, potentilla, pothos, prickly pear, primrose, primula, privet, protea, pumpkin
+quackgrass, queen anne's lace = wild carrot, quince, quinoa
+radish, ragweed, ragwort, ranunculus, raspberry, red clover, red hot poker, red maple, redbud, redwood, reed, rhododendron,
+rhubarb, rice, rock rose, rose = rose bush, rosemary, rowan = mountain ash, rubber plant = rubber tree, rue, rush, rutabaga = swede, rye, ryegrass
+saffron, sage, sagebrush, saguaro = saguaro cactus, savory, saxifrage, scabious, scots pine = scotch pine, sedge, sedum = stonecrop,
+sequoia = giant sequoia, shamrock, shrub, snake plant, snapdragon, snowdrop, sorghum, sorrel, soybean, spearmint, spider plant,
+spinach, spirea, spruce, squash, star jasmine, statice, strawberry, succulent, sugar cane, sugar maple, sumac, sunflower,
+sweet pea, sweet potato, sweet william, sweetgum, swiss chard = chard, sycamore
+tamarind, tansy, taro, tarragon, tea plant = tea, teak, thistle, thyme, tiger lily, tobacco, tomato, tree, tree fern, trillium,
+trumpet vine, tuberose, tulip, tulip tree, tumbleweed, turmeric, turnip
+umbrella plant = umbrella tree, urn plant
+valerian, vanilla = vanilla orchid, venus flytrap, verbena, veronica = speedwell, vetch, viburnum, vine, viola, violet, virginia creeper
+wallflower, walnut = walnut tree, water lily, watercress, watermelon, wattle, weeping willow, wheat, white clover,
+wild garlic, wild rice, wildflower, willow = willow tree, wintergreen, wisteria, witch hazel, wormwood
+yam, yarrow, yew = yew tree, ylang-ylang, yucca
+zinnia, zucchini = courgette
+
+[Things in a city]
+icon: 🏙️
+nouns: things in a city
+about: Buildings, shops, streets, transport and everything around them.
+start: museum, tunnel, theater, cinema, bridge, fountain, restaurant, stadium, skyscraper, hotel, statue, street
+advertisement = advert, airport, alley = alleyway, ambulance, amusement park = theme park, antique shop, apartment = flat,
+apartment building = apartment block, aquarium, arcade, arch, architecture, arena, art gallery = gallery, art museum,
+atm = cash machine, auditorium, avenue, awning
+bakery, balcony, bank, bar, barber shop, basilica, basketball court, bed and breakfast, bell tower, bench = park bench, bicycle = bike,
+bike lane = bicycle lane = cycle lane, bike rack, bike shop, billboard, bistro, block, bollard, bookstore = bookshop,
+botanical garden, boulevard, boutique, bowling alley, brewery, bridge, building, bus, bus driver, bus lane, bus shelter,
+bus station = bus depot, bus stop, business, busker = street performer, butcher shop = butcher
+cable car, cafe = coffee shop, cafeteria, canal, candy store = sweet shop, capitol building = capitol, car, car dealership, car wash, carousel, casino, castle, cathedral,
+cemetery = graveyard, chapel, chimney, church, cinema = movie theater, citizen, city center = city centre = downtown,
+city hall = town hall, clinic, clock tower, clothes shop = clothing store, college, community center, commuter,
+concert hall, condo = condominium, construction site = building site, construction worker, convenience store,
+convention center, corner shop, courier, courthouse = court, courtyard, crane, crossroads = intersection, crosswalk = zebra crossing = pedestrian crossing,
+crowd, cul-de-sac, curb = kerb, cyclist
+daycare = nursery, deli = delicatessen, delivery truck = delivery van, dentist = dental office, department store, depot, diner,
+distillery, district, dock, doctor's office, dog park, dog walker, doorway, double-decker bus, drain, drawbridge, dry cleaner, duplex
+east side, electric car, electric scooter = e-scooter, electronics store, elementary school = primary school, elevated railway,
+elevator = lift, embankment, embassy, emergency room, entrance, escalator, estate, event space, exhaust fumes, exhibition, exit
+factory, fairground, farmers market, fast food restaurant, ferris wheel, ferry, ferry terminal, fire engine = fire truck,
+fire escape, fire hydrant = hydrant, fire station = firehouse, fish market, flag, flagpole, flea market,
+florist = flower shop, flower bed, flower stand, food court, food stall, food truck, football stadium, footbridge, footpath, fountain,
+fruit stand, furniture store
+garage, garbage truck = trash truck, garden, gas station = petrol station, gate, gazebo, gift shop, golf course, government building,
+graffiti, green space, greenhouse, grocery store, guard, guesthouse, gutter, gym
+hair salon = salon = hairdresser, harbor = harbour, hardware store, headquarters, helicopter, helipad, high school, high street,
+high-rise, highway = freeway = motorway = expressway, home, horse and carriage, hospital, hostel, hot dog stand, hotel, house, housing estate
+ice cream shop = ice cream parlor, ice cream truck = ice cream van, ice rink = skating rink,
+indoor market, industrial park = industrial estate, information booth, information center, information desk, inn, internet cafe, interstate
+jail = prison, jazz club, jewelry store = jeweler, jogger, juice bar, junction, junkyard
+karaoke bar, kebab shop, kindergarten, kiosk
+lake, landmark, lane, laundromat = launderette, library, light rail, lighthouse, limousine = limo, liquor store, litter,
+loading dock, lobby, loft, luxury apartment
+mail truck, mailbox = postbox, mall = shopping mall = shopping center, manhole, manhole cover, mansion, map, marina, market, market stall,
+mayor, memorial, metro station = subway station, middle school, monorail, monument, moped, mosque, motel, motorcycle, mural, museum, music venue
+nail salon, nature center, neighborhood = neighbourhood, neon sign, newspaper, newsstand, night bus, night market, nightclub = club,
+nightlife, noise, noodle bar, nursing home
+observation deck, observatory, office, office building = office block, old town, one-way street, opera house, outdoor cafe,
+outdoor market, outlet mall, overpass = flyover
+pagoda, palace, parade, park, parking garage = multistorey car park, parking lot = car park, parking meter, parking space, path,
+pawn shop, payphone, pedestrian, penthouse, people, pet shop = pet store, pharmacy = drugstore, phone booth = phone box, pier, pigeon,
+pizzeria = pizza place = pizza shop, planetarium, playground, police car = patrol car, police officer, police station,
+pollution = air pollution, pond, port, post office, pothole, power line, power plant = power station, promenade, pub, public restroom = public toilet,
+public transport = public transportation, puddle
+quarter, quay, queue
+radio tower, railroad = railway, ramp, record store = record shop, recycling bin, rental car, residential area, restaurant, rickshaw, ring road,
+river, riverside, road, road sign, roadblock, roadwork = roadworks, rooftop, roundabout = traffic circle,
+row house = townhouse = terraced house, rush hour
+school, school bus, scooter, sculpture, security camera = cctv camera, security guard, sewer, shoe store = shoe shop, shop window, shopper,
+shopping cart, sidewalk = pavement, sign, siren, skate park, skyline, skyscraper, skywalk, souvenir shop, square = town square = plaza,
+stadium, statue, steeple, steps, store = shop, storefront, street, street art, street sign, street sweeper, street vendor,
+streetcar = tram = trolley, streetlight = lamppost = street lamp, strip mall, studio, suburb, subway = metro = underground, supermarket, sushi bar,
+swimming pool = pool, synagogue
+takeout = takeaway, taxi = cab = taxicab, taxi stand = taxi rank, tearoom = tea shop, temple, tennis court, theater = theatre, ticket machine,
+toll booth, tour bus, tourist = sightseer, tower, tower block, toy store = toy shop, traffic, traffic cone, traffic jam,
+traffic light = stoplight, traffic warden, train, train station = railway station, train tracks = railroad tracks, trash can = garbage can = litter bin,
+travel agency, tree, triumphal arch, truck, tunnel, turnstile
+underground parking, underpass, university, uptown, utility pole = telephone pole
+vacant lot, van, vending machine, vendor, vet = veterinary clinic, viaduct, viewpoint, villa, visitor center
+walkway, wall, warehouse, water fountain = drinking fountain, water tower, waterfront, west side, wharf = wharves, windmill, window,
+wine bar, workshop
+yacht, yard, yoga studio, youth center, youth hostel
+zoo
+
+[Science words]
+icon: 🔬
+nouns: science words
+about: Physics, chemistry, biology, space, math and the lab.
+start: magnet, planet, neutron, crystal, telescope, atom, molecule, laser, fossil, orbit, proton, element
+absolute zero, acceleration, acid, aerodynamics, air pressure, algae, algebra, alkali, alloy, alpha particle, aluminum = aluminium,
+amino acid, ammonia, amoeba, ampere = amp, amplitude, anatomy, angle, anion, anode, antenna, antibiotic, antibody, antimatter,
+archaeology, area, argon, arsenic, asteroid, astronaut, astronomy, astrophysics, atmosphere, atom, atomic number, average, axis = axes
+bacteria = bacterium, barometer, base, battery, beaker, big bang, binary, biochemistry, biodiversity, biology, biomass, biome,
+black hole, blood cell, boiling point, bond, boron, botany, brain, bromine, buffer, bunsen burner, buoyancy
+calcium, calculator, calculus, calorie, capacitor, carbohydrate, carbon, carbon dioxide, catalyst, cathode, cation, cell,
+cell membrane, cell wall, celsius = centigrade, centrifuge, centripetal force, charge, chemical, chemical reaction = reaction, chemistry,
+chlorine, chlorophyll, chloroplast, chromium, chromosome, circuit, climate, climate change, clone, cobalt, combustion, comet,
+compound, computer, concentration, condensation, conduction, conductor, constant, constellation, control group, convection,
+copper, core, cosmos, covalent bond, crust, crystal, current, cytoplasm
+dark energy, dark matter, data, deceleration, decibel, decimal, decomposition, density, deposition, diffusion, digestion, dinosaur,
+diode, displacement, dissection, distance, distillation, dna = deoxyribonucleic acid, doppler effect, drag, dwarf planet, dynamo
+earth, earthquake, eclipse, ecology, ecosystem, efficiency, elasticity, electric field, electricity, electrode,
+electrolysis, electrolyte, electromagnet, electromagnetism, electron, electronics, element, ellipse, embryo, emulsion,
+endothermic reaction, energy, engine, engineering, enzyme, epidemic, equation, equator, equilibrium, erosion, ethanol, evaporation,
+evidence, evolution = theory of evolution, exoplanet, exoskeleton, exothermic reaction, experiment, extinction
+fahrenheit, fermentation, fiber optics, filter, filtration, flame test, flask, fluid, fluorine, food chain, food web,
+force, formula, fossil, fossil fuel, fraction, freezing point, frequency, friction, fulcrum, fungus = fungi
+galaxy, gallium, gamma ray, gas, gear, gene, generator, genetics, genome, genus, geology, geometry, geothermal energy, germ,
+germination, glucose, gold, graduated cylinder = measuring cylinder, graph, graphite, gravity, greenhouse effect, greenhouse gas, gyroscope
+habitat, half-life, halogen, heat, helium, hemoglobin = haemoglobin, heredity, hertz, hibernation, hologram, hormone, humidity, hydraulics,
+hydrocarbon, hydroelectricity, hydrogen, hydrogen peroxide, hypothesis = hypotheses
+ice age, immune system, impulse, inclined plane, indicator, inertia, infection, infinity, infrared = infrared light, inorganic chemistry,
+insulation, insulator, insulin, integer, invention, invertebrate, iodine, ion, ionic bond, iron, irrigation, isotope
+jet propulsion, joule, jupiter
+kelvin, kidney, kilogram, kilometer = kilometre, kinetic energy, kinetics, kingdom, krypton
+lab coat, laboratory = lab, larva = larvae, laser, latitude, lava, lead, lens, lever, light, light year, lightning, liquid, liter = litre,
+lithium, lithosphere, litmus paper, litmus test, logic, longitude, lunar eclipse
+machine, magma, magnesium, magnet, magnetic field, magnetism, magnifying glass, mammal, manganese, mantle, mars, mass, mass number,
+mathematics = math = maths, matter, mean, measurement, mechanics, median, medicine, meiosis, melting point, membrane, mercury,
+metabolism, metal, metamorphosis, meteor, meteorite, meteorology, meter = metre, methane, microbe, microbiology, microscope,
+microwave, mineral, mitochondria = mitochondrion, mitosis, mixture, molar mass, mole, molecule, momentum, moon, motion, motor,
+multimeter, multiplication, muscle, mutation
+nanometer = nanometre, nanotechnology, natural selection, nebula = nebulae, neon, nerve, neptune, neuron, neuroscience, neutralization = neutralisation, neutrino,
+neutron, neutron star, newton, niche, nickel, nitrogen, noble gas, nuclear energy = nuclear power, nuclear fission = fission,
+nuclear fusion = fusion, nuclear reactor, nucleotide, nucleus = nuclei, number, nutrient, nutrition
+observation, observatory, ocean, ohm, omnivore, optics, orbit, orbital, organ, organelle, organic chemistry, organism, oscillation,
+oscilloscope, osmosis, outer space = space, oxidation, oxide, oxygen, ozone, ozone layer
+paleontology = palaeontology, parabola, parallel circuit, parasite, particle, particle accelerator, pathogen, pendulum, penicillin, percentage,
+periodic table, petri dish, ph scale = ph, phosphorus, photon, photosynthesis, physics, physiology, pi, pipette, planet, plasma,
+plastic, plate tectonics, platinum, pluto, plutonium, polarity, pollination, polymer, population, potassium, potential energy, power,
+precipitate, precipitation, predator, pressure, prey, prism, probability, proof, protein, proton, psychology, pulley, pulsar
+quadratic equation, quantity, quantum, quantum mechanics = quantum physics = quantum theory, quark, quartz, quasar
+radar, radiation, radio wave, radioactive decay = decay, radioactivity, radium, radius = radii, radon, rate, ratio, reactant, receptor,
+recycling, red blood cell, red giant, reflection, reflex, refraction, relativity = theory of relativity, renewable energy, reproduction,
+research, resistance, resistor, respiration, result, ribosome, richter scale, rna = ribonucleic acid, robot, robotics, rocket,
+rotation, rubidium, rust
+satellite, saturn, scale, science, scientist, seismograph = seismometer, seismology, semiconductor, series circuit, silicon,
+silver, skeleton, sodium, sodium chloride, soil, solar eclipse, solar energy = solar power, solar panel, solar system, solid, solubility, solute,
+solution, solvent, sound, sound wave, space station, spacecraft, species, spectrum, speed, speed of light, speed of sound, star,
+state of matter, static electricity, statistics, steam, stem cell, stethoscope, sublimation, sulfur = sulphur, sun, sunspot, supernova = supernovae,
+surface tension, suspension, symbiosis, symbol, synthesis
+technology, tectonic plate, telescope, temperature, test, test tube, theorem, theory, thermodynamics, thermometer, thermostat,
+tide, time, tin, tissue, titanium, toxin, trait, trajectory, transformer, transistor, transpiration, triangle, trigonometry,
+tungsten, turbine
+ultrasound, ultraviolet light = ultraviolet = uv light, unit, universe, upthrust, uranium, uranus
+vaccine, vacuum, valence electron, valve, vapor = vapour, vaporization = vaporisation, variable, vector, vein, velocity, venom, venus, vertebrate, virology, virus,
+viscosity, vitamin, volcano, volt, voltage, voltmeter, volume
+water, water cycle, watt, wave, wavelength, weather, wedge, weight, wheel and axle, white blood cell, white dwarf, wind energy = wind power,
+wind turbine, work, wormhole
+x chromosome, x-axis, x-ray, xenon, xylem
+y chromosome, y-axis, year, yeast, yttrium
+zero, zinc, zirconium, zoology, zygote
+
+[Travel and vehicles]
+icon: 🚲
+nouns: travel and vehicle words
+about: Things that move, parts of them, trips, tickets and places to stay.
+start: train, helicopter, suitcase, rocket, ticket, passport, canoe, tractor, airport, scooter, sailboat, gondola
+accelerator = gas pedal, adventure, airline, airliner, airplane = aeroplane = plane, airport, airship = blimp = zeppelin, aisle seat,
+all-terrain vehicle = atv = quad bike = quad = four-wheeler, ambulance, amphibious vehicle, anchor, arrival, atlas, autopilot, axle
+backpack, backpacker, backpacking, baggage claim = baggage reclaim, barge, battleship, beach, bed and breakfast, bicycle = bike, biplane,
+boarding pass, boat, bobsled, brake, bridge, brochure = travel brochure, bucket list, buggy, bulldozer, bullet train, bumper, bumper car = dodgem,
+bus, bus pass, bus station, bus stop, business class, business trip
+cabin, cable car, camper van = camper, campfire, campground = campsite, camping, canal boat = narrowboat, canoe, captain, car, car ferry,
+car rental = car hire, caravan, cargo ship, carriage, carry-on = carry-on bag = hand luggage, cart, catamaran, chairlift, chariot, charter flight,
+check-in = check-in desk, city break, coach, cockpit, combine harvester, commute, commuter train, compact car, compass, connecting flight, control tower, convertible,
+convoy, country, crane, crossroads, crosswalk = zebra crossing = pedestrian crossing, cruise, cruise ship, currency, currency exchange, customs, cyclist
+dashboard, day trip, deck, deck chair, delay = flight delay, delivery van = delivery truck, departure, departure lounge, destination, detour,
+diesel engine, dinghy, dining car, directions = direction, dirt bike, dock, dog sled, double-decker bus = double-decker,
+driver, driver's license = driving licence, driveway, driving, dump truck, dune buggy, duty-free shop = duty-free
+e-bike = electric bike, economy class = economy, ecotourism, electric car, electric scooter = e-scooter, elevator = lift, embassy, emergency exit,
+engine, engine room, escalator, exchange rate, excursion, exhaust pipe = exhaust, exit, expedition, explorer, express train
+fare, ferry = ferry boat, fighter jet, fire engine = fire truck, first class, fishing boat, flat tire = flat tyre, flatbed truck, flight, flight attendant = cabin crew,
+flight deck, flight number, flying, food truck, foreign country, foreign language, forklift = forklift truck, four-wheel drive, freight train,
+frequent flyer, frigate, fuel
+galleon, gangway, garage, garbage truck, gas station = petrol station, gasoline = gas = petrol, gate = boarding gate, gear, gear stick, gearbox, getaway, glider,
+globe, glove compartment = glove box, go-kart = go-cart, golf cart, gondola, gps, guesthouse, guidebook, guided tour
+handlebars = handlebar, hang glider, harbor = harbour, hatchback, headlight, hearse, helicopter = chopper, helmet, highway = motorway = freeway = expressway,
+hike, hiking, hitchhiker, hitchhiking, honeymoon, horn, horse and carriage = horse-drawn carriage, horse and cart, hostel,
+hot-air balloon, hotel, houseboat, hovercraft, hubcap, hybrid car = hybrid, hydrofoil
+ice cream truck = ice cream van, icebreaker, immigration, in-flight meal, in-flight movie, inflatable boat, information desk, inn, intercity train,
+interchange, international flight, interstate, island, itinerary
+jet, jet engine, jet lag, jetty, journey, jumbo jet, junction, junk
+kayak, key card = room key, kickstand
+landing, landing gear, landmark, lane, layover = stopover, license plate = number plate, life raft, lifeboat, lighthouse, limousine = limo, lobby,
+locomotive, long-haul flight, lost luggage, lounge, luggage = baggage, luggage rack, luggage tag, lunar rover = moon buggy, luxury hotel
+map, marina, microlight, mile, milk float, minibus, minivan, mobile home, monorail, monster truck, monument, moped, motel, motor, motorcycle = motorbike,
+motorhome = rv = recreational vehicle, mountain bike, mountain pass, moving van, mudguard = fender, muffler = silencer, museum
+national park, nature reserve, nautical mile, navigation, navigator, neck pillow = travel pillow, night bus, night train, non-stop flight
+oar, ocean liner = liner, off-road vehicle = off-roader, oil tanker, one-way ticket, open-top bus, outboard motor, outrigger canoe,
+overhead compartment = overhead bin, overnight bag, overpass, oxcart
+package holiday = package tour, packing, paddle, paddleboard, parachute, paraglider, parking lot = car park, parking meter, parking space,
+passenger, passport, passport control, patrol boat, pedal, pedal boat = pedalo, pedestrian, penny-farthing, phrasebook, pickup truck = pickup,
+pier, pilgrimage, pilot, pirate ship, pit stop, platform, pogo stick, police car = patrol car, pontoon boat = pontoon, port, port of call, porter, porthole,
+postcard, private jet, propeller, punt
+quay, quayside, queue
+race car = racing car, raft, railcar, railroad = railway, ramp, rearview mirror, red-eye flight = red-eye, rental car = hire car,
+reservation = booking, resort, rest stop = rest area = service station, return ticket, rickshaw, road, road map, road sign, road trip, roadster, rocket,
+roller coaster, roller skates = roller skate, roof rack, room service, round trip, roundabout, route, rowboat = rowing boat, rucksack, rudder,
+runway, rush hour
+safari, sail, sailboat = sailing boat, sailor, satnav, scenery, school bus, schooner, scooter = motor scooter, seaplane = floatplane, seat,
+seat belt, security check = airport security, sedan, semi-truck = semi, ship, shuttle bus = shuttle, sidecar, sightseeing, skateboard, ski lift, skiff, skis,
+sled = sledge, sleeper train = sleeper, sleeping bag, sleigh, snowmobile, snowplow = snowplough, souvenir, space shuttle, spaceship = spacecraft,
+spare tire = spare tyre, speed limit, speedboat = motorboat, speedometer, sports car, stagecoach, station, station wagon = estate car, steam train,
+steamboat = paddle steamer, steamroller = road roller, steamship, steering wheel, streetcar = tram = trolley, stroller = pushchair = pram = baby carriage,
+submarine, subway = metro = underground, suitcase, sunroof, sunscreen, surfboard, suv = sport utility vehicle
+tailgate, takeoff, tandem bicycle = tandem, tank, tanker, taxi = cab = taxicab, taxi driver, taxi stand = taxi rank, tent, terminal, theme park,
+ticket, ticket office, time zone, timetable, tire = tyre, toboggan, toll booth, toll road, tour, tour bus, tour guide, tourism, tourist, tourist attraction,
+tow truck, tractor, traffic, traffic jam, traffic light, trail, trailer, train, train station = railway station, train ticket, transit,
+transportation = transport, travel adapter = adapter, travel agent, travel insurance, traveler = traveller, trek, tricycle = trike, trip, trolleybus, truck = lorry, truck driver,
+trunk, tugboat = tug, tuk-tuk, tunnel, turbulence, turn signal = indicator = blinker
+u-boat, u-turn, undercarriage, underpass, unicycle, upgrade
+vacation = holiday, van, vehicle, vessel, viaduct, viewpoint, viking ship = longship, villa, vintage car = classic car, visa = entry visa, visitor, voyage
+wagon, waiting room, walk, walking tour, water skis, water taxi, weekend break, whale watching, wheel, wheelbarrow, wheelchair, windshield = windscreen,
+windshield wiper = windscreen wiper, window seat, wing, wing mirror = side mirror, world cruise, world map, world tour
+yacht, yacht club, yield sign, youth hostel
+zip line
+jet ski
+
+[Body and health]
+icon: 🩺
+nouns: body and health words
+about: Body parts, bones, feeling ill, getting well and staying fit.
+start: shoulder, finger, muscle, elbow, stomach, ankle, doctor, heart, bandage, eyelid, skeleton, throat
+abdomen, abs = abdominals, ache, achilles tendon, acne, acupuncture, adam's apple, adrenal gland, adrenaline, aerobics, airway, allergy,
+ambulance, anatomy, anesthetic = anaesthetic, ankle, antibiotic, antibody, antihistamine, antiseptic, anxiety, aorta, appendix, appetite, appointment, arch,
+arm, armpit = underarm, artery, arthritis, aspirin, asthma, athlete's foot
+back, back pain = backache, bacteria, balance, balanced diet, bandage, beard, bed rest, belly, belly button = navel, biceps = bicep, bile, birthmark,
+bladder, blister, blood, blood cell, blood clot, blood donor, blood pressure, blood test, blood type, blood vessel, body, body temperature,
+bone, bone marrow, brace, brain, breath, breathing, broken arm, broken bone, broken leg, bronchitis, bruise, bunion, burn, burp
+calcium, calf = calves, calorie, cancer, capillary, carbohydrate, cardio, cardiologist, cartilage, cast = plaster cast, cavity, cell, cerebellum,
+checkup, cheek, cheekbone, chest, chest pain, chickenpox, chill, chin, chiropractor, cholesterol, circulation, clinic, cold = common cold,
+collagen, collarbone = clavicle, concussion, contact lens, cornea, cotton swab, cough, cough drop, cough syrup, cramp,
+crutches = crutch, cut, cuticle, cyst
+dandruff, defibrillator, dehydration, dental floss = floss, dentist, dentures, deodorant, dermatologist, dermis, diabetes, diagnosis, diaphragm,
+diet, dietitian = dietician, digestion, dimple, disease, disinfectant, dizziness, doctor, dose, double chin, drowsiness
+ear, ear canal, ear infection, earache, eardrum, earlobe, earwax, eczema, elbow, electrocardiogram = ekg = ecg, emergency, emergency room, emotion,
+enamel, energy, enzyme, epidermis, epilepsy, esophagus = oesophagus, exercise, exhaustion, eye, eye drops, eye test = eye exam, eyeball,
+eyebrow, eyelash, eyelid, eyesight
+face, face mask, facial expression, facial hair, fainting, fasting, fat, fatigue, femur = thigh bone, fever, fiber = fibre, fibula, finger, fingernail,
+fingerprint, fingertip, first aid, first aid kit, fist, fitness, flu = influenza, flu shot = flu jab, food allergy, food poisoning, foot = feet, forearm,
+forehead, fracture, freckle, fresh air, frostbite, frown, funny bone
+gallbladder, gallstone, gargle, gauze, gene, general practitioner = gp, genetics, germ, gland, glasses, glucose, goosebumps, gout, grin, growing pains,
+growth, gum, gut, gym
+hair, hair follicle = follicle, hair loss, hamstring, hand, hand sanitizer, handwashing, hay fever, head, headache, healing, health, healthcare,
+healthy eating, hearing, hearing aid, hearing test, heart, heart attack, heart rate, heartbeat, heartburn, heel, height, hiccups = hiccup = hiccough, hip, hives, hormone,
+hospital, humerus, hunger, hydration, hygiene, hypothermia
+ibuprofen, ice pack, illness, immune system, immunity, incisor, index finger, infection, inflammation, ingrown toenail, inhaler, injection, injury,
+inner ear, insomnia, instep, insulin, intestine, iris, iron, itch, iv drip = iv
+jaundice, jaw, jawbone, jogging, joint, joint pain, jugular vein = jugular
+kidney, kidney stone, knee, kneecap = patella, knuckle
+large intestine = colon, laryngitis, larynx = voice box, laugh, leg, lens, life expectancy, ligament, limb, lip, lip balm, little finger = pinky, little toe, liver, lotion,
+lower back, lump, lung, lymph node
+malaria, massage, measles, medicine = medication, meditation, melatonin, memory, mental health, metabolism, middle ear, middle finger, midwife = midwives,
+migraine, mind, mineral, molar, mole, mosquito bite, motion sickness, mouth, mouthwash, mri scan = mri, mucus, mumps, muscle, mustache = moustache
+nail, nail clippers, nap, nasal passage, nasal spray, nausea, neck, neck pain, nerve, nervous system, neurologist, neuron, nose, nosebleed, nostril, nurse,
+nutrient, nutrition, nutritionist
+obesity, ointment, operating room = operating theater = operating theatre, optic nerve, optician, optometrist, oral hygiene, organ, organ donor, orthodontist,
+osteoporosis, outpatient, oxygen, oxygen mask
+pacemaker, pain, painkiller, palate, palm, pancreas, paramedic, patient, pelvis, personal trainer, pharmacist, pharmacy, pharynx, phlegm,
+physical therapy = physiotherapy, pill = tablet, pimple = zit, pituitary gland, plaque, plasma, plastic surgery, platelet, pneumonia, pollen allergy,
+pore, posture, pregnancy, prescription, protein, psychologist, pulse, pupil, push-up = press-up
+quadriceps = quads = quad
+radius, rash, reading glasses, recovery, red blood cell, reflex, rehabilitation = rehab, relaxation, respiration, rest, retina, rheumatism, rib, rib cage, ring finger,
+root canal, running, runny nose
+saliva = spit, scab, scalp, scar, scrape = graze, scratch, seizure, self-care, sense, shin, shinbone = tibia, shivering = shiver, shock, shoulder,
+shoulder blade = scapula, sick day, sickness, sinus, skeleton, skin, skull = cranium, sleep, sling, small intestine, smell, smile, sneeze = sneezing,
+snoring = snore, sole, sore throat, spasm, spinal cord, spine = backbone = spinal column, spleen, splinter, sprain = sprained ankle, stem cell,
+sternum = breastbone, stethoscope, sting, stitches = stitch, stomach = tummy, stomachache = tummy ache, strain, strength, stress, stretching = stretch,
+stretcher, stroke, stye, sunburn, sunscreen = sunblock, surgeon, surgery = operation, swab, sweat = perspiration, sweat gland, swelling, symptom, syringe
+taste, taste bud, tear, tear duct, temperature, temple, tendon, tetanus, therapist, therapy, thermometer, thigh, thirst, throat, thumb, thumbnail,
+thyroid = thyroid gland, toe, toenail, tongue, tonsillitis, tonsils = tonsil, tooth = teeth, toothache, toothbrush, toothpaste, torso, touch,
+trachea = windpipe, treatment, triceps = tricep, tumor = tumour, tweezers
+ulcer, ulna, ultrasound, umbilical cord, upper arm, upper lip, upset stomach, urine, uvula
+vaccine = vaccination = immunization, varicose vein, vein, vertebra = vertebrae, vertigo, virus, vision, vital signs, vitamin, vocal cords = vocal cord, voice, vomit = vomiting
+waist, waiting room, walking, walking stick, ward, wart, weakness, weight, wellness, wheelchair, wheeze, whiplash, white blood cell, whooping cough,
+wisdom tooth = wisdom teeth, workout, wound, wrinkle, wrist
+x-ray
+yawn, yellow fever, yoga
+zinc
+
+[School]
+icon: 🏫
+nouns: school words
+about: Subjects, supplies, rooms, people and things that happen at school.
+start: teacher, eraser, pencil, locker, crayon, classroom, recess, student, globe, lesson, lunch, computer
+abacus, absence, academic year, accounting, achievement, addition, adjective, adverb, after-school club, algebra, alphabet, answer, answer key, anthology,
+apple, arithmetic, art, art class, art room, art supplies, assembly, assignment, assistant principal = vice principal = deputy head, astronomy, atlas, attendance, auditorium, award
+backpack = schoolbag = book bag, ball, ballpoint pen = ballpoint, band, basketball hoop, beaker, bell = school bell, binder = ring binder, biology,
+blackboard = chalkboard, board, book, book report, bookcase, bookmark, bookshelf = bookshelves, building blocks,
+bulletin board = noticeboard, bunsen burner, bus stop, business studies
+cafeteria = canteen = lunchroom, calculator, calculus, calendar, campus, certificate, chair, chalk, chapter, cheating, cheerleader, chemistry,
+chess club, choir, class, class photo, class president, class reunion = reunion, classmate, classroom, clipboard, cloakroom, clock, club, coach, college,
+colored pencils = coloured pencils = colored pencil, coloring book, comma, compass, composition, comprehension, computer, computer lab, computer science, concert,
+conjunction, correction fluid, coursework, crayon, cubby, curriculum, cursive
+daydream, deadline, dean, debate, debate team = debate club, decimal, degree, desk, detention, diagram, dictation, dictionary, diploma, discipline,
+discussion, display, division, dodgeball, doodle, dormitory = dorm, drama, drama club, drawing, dress code
+easel, economics, education, effort, elective, elementary school = primary school, encyclopedia, english, enrollment, envelope, equation, eraser = rubber, error,
+essay, exam = examination, exam hall, exam results, example, exchange student, exclamation point = exclamation mark, exercise book, experiment, explanation,
+extra credit, extracurricular activity
+faculty, felt-tip pen = felt tip, field, field day = sports day, field trip = school trip, fifth grade, file, final exam = finals, fire drill, first day,
+first grade, flash card, folder, football, foreign language, fountain pen, fourth grade, fraction, free period, french, french class, freshman, friend, friendship
+game, geography, geometry, german, globe, glue, glue stick, gold star, grade, grade book, graduate, graduation, grammar, graph, graph paper,
+group project, group work, guidance counselor = school counselor, gym = gymnasium, gym bag, gym class = pe = physical education, gym teacher = pe teacher
+hall monitor, hall pass, hallway = corridor, hand sanitizer, handout, handwriting, health class, high school, highlighter, history, history book, hole punch,
+holiday, home economics = home ec, homeroom, homework, homework club, honor roll, hopscotch
+id card, idea, illustration, index card, indoor recess, ink, instructions, instructor, interactive whiteboard, intercom, international school, internet, italian, italics
+janitor = custodian = caretaker, jotter, journal, jump rope = skipping rope, jungle gym = climbing frame, junior, junior high = junior high school
+keyboard, kickball, kindergarten, knowledge
+lab coat, lab partner, laboratory = lab = science lab, language, laptop, late slip = tardy slip, latin, learning, lecture, lecture hall, lesson, lesson plan, letter,
+librarian, library, library book, library card, lined paper, literacy, literature, locker, locker room = changing room, long division, loose-leaf paper,
+lost and found = lost property, lunch, lunch box, lunch break, lunch lady = dinner lady, lunch money, lunch tray, lunchtime
+magnet, map, marker = marker pen, mascot, math = maths = mathematics, math class = maths class, mechanical pencil, medal, meeting, memorization,
+microscope, middle school, midterm = midterm exam, mistake, modeling clay, multiple choice, multiplication, music, music class, music room
+name tag, nap time, note, notebook, notepad, noun, novel, number, number line, nurse = school nurse, nurse's office
+office = school office, oil pastels, open book exam, open house, oral exam, orchestra, orientation, origami, outline, overdue book, overhead projector
+packed lunch, page, paint, paintbrush, painting, paper, paper airplane = paper plane, paper clip, paragraph, parent, parent-teacher conference = parents' evening,
+participation, paste, pastel, pen, pencil, pencil case, pencil sharpener = sharpener, percentage, permanent marker, permission slip, philosophy, phonics,
+photocopier, photography, physics, picture book, picture day, plagiarism, playground, playtime, plural, poem, poetry, poster, poster board, preschool = nursery school, presentation,
+principal = headteacher = headmaster = headmistress, principal's office, printer, prize, professor, project, projector, prom, pronoun, protractor, psychology, punctuation, punishment,
+push pin = thumbtack = drawing pin, puzzle
+question, question mark, quill, quiz, quotation marks = quotation mark
+reading, reading corner, reading list, recess = break time = break, recital, recorder, rectangle, red pen, registration, religious studies, report, report card, research,
+research paper, result, revision, reward, rhyme, roll call, rubber band, rubric, rule, ruler, running track
+safety scissors, sandbox = sandpit, scholarship, school, school board, school bus = bus, school dance, school lunch, school newspaper, school play, school supplies, school year,
+science, science fair, science teacher, scissors, scrapbook, seating chart, second grade, secondary school, secretary, seesaw = teeter-totter, semester, seminar, senior,
+sentence, set square, show and tell, silent reading, sketchbook, slide, snack, snack time, snow day, soccer, social studies, sociology, sophomore, spanish,
+spanish class, spelling, spelling bee, spelling test, spiral notebook, sport, spring break, square, staff room = teachers' lounge, stage, staple, stapler, stationery,
+statistics, sticker, sticky note, story, story time, student = pupil, student council, student teacher, study, study guide, study hall, subject, substitute teacher, subtraction,
+summer school, summer vacation = summer break = summer holidays, supply closet, swing, syllabus
+table, tag, talent show, tape, teacher, teacher's desk, teacher's pet, teaching, teaching assistant, team, technology, term, term paper, test,
+test tube, textbook, theater = theatre, thesaurus, third grade, timeline, times table = multiplication table, timetable = class schedule = schedule, track and field, triangle,
+trigonometry, trophy, truancy, true or false, tuition, tutor, typing
+underline, uniform = school uniform, unit test, university, usb drive = flash drive
+vacation, valedictorian, valentine card, vending machine, verb, video, visual aid, vocabulary, volleyball, volunteer, vowel
+wall display, water bottle, water fountain = drinking fountain, watercolors = watercolor = watercolour, whiteboard, whiteboard marker = dry-erase marker, winter break,
+word problem, word search, word wall, woodwork = woodshop, work experience, workbook, worksheet, world map, writing
+xylophone
+yard, yardstick, year, yearbook
+zero, zoology

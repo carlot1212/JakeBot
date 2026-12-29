@@ -31,6 +31,9 @@ Every command works two ways:
 | `/wordscores` | `@JakeBot wordscores` | Shows today's results and everyone's totals |
 | `/stack` | `@JakeBot stack` | Plays today's Jake's Stack (see below) |
 | `/stackscores` | `@JakeBot stackscores` | Shows today's Jake's Stack results and totals |
+| `/play` | `@JakeBot play` | Opens a menu with all the daily games (see below) |
+| `/play game:` | `@JakeBot play tune` | Opens one of the [ten newer games](#more-daily-games) |
+| `/gamescores game:` | `@JakeBot gamescores tune` | Shows today's results and totals for one of them |
 | `/help` | `@JakeBot help` | Lists all commands |
 
 Mention commands:
@@ -97,17 +100,59 @@ The window is a web page that the bot serves and Discord shows inside the app (D
 
 **Who can open it:** Discord limits apps it hasn't verified. You can open the window, and so can people you add to the app as testers or put on its developer team, in servers with fewer than 25 members. Check [Discord's current rules](https://support-dev.discord.com/hc/en-us/articles/26576097154199-What-are-Verified-and-Unverified-Activities). Nobody else can play.
 
-To turn both games off, clear `DISCORD_CLIENT_SECRET` in `.env`, restart the bot and run `tailscale funnel reset`.
+To turn all the games off, clear `DISCORD_CLIENT_SECRET` in `.env`, restart the bot and run `tailscale funnel reset`.
 
 ## Jake's Stack
 
 A daily guessing game: how many of one thing make another, like bowling balls and a car. Everyone gets the same 4 questions, with 3 tries at each. Getting within 10% scores 3, 2 or 1 points depending on the try.
 
-Type `/stack` to play. It opens in the same pop-out window as Jake's Word, so [set that up](#setting-up-the-pop-out-window) first. Buttons at the top of the window switch between the two games. When you finish, the bot posts your score in the channel without giving any answers away.
+Type `/stack` to play. It opens in the same pop-out window as Jake's Word, so [set that up](#setting-up-the-pop-out-window) first. The **All games** button at the top of the window switches to the other games. When you finish, the bot posts your score in the channel without giving any answers away.
 
 - New questions arrive at midnight Pacific time. With 20 questions in the list, they come around again after 5 days.
 - To add questions or change the rules, edit the top of `games/stack_game.py` and restart the bot. Keep every answer under 100,000.
 - Scores are saved in `data/stack_game.json`.
+
+## More daily games
+
+Ten more games, each with a new puzzle every day at midnight Pacific time. Type `/play` for a menu with all of them, or `/play game:` to go straight to one. They open in the same pop-out window as Jake's Word, so [set that up](#setting-up-the-pop-out-window) first.
+
+| Game | What you do | Best score |
+|---|---|---|
+| Jake's Chain | Link words that fit the theme by their last letters | 15 |
+| Jake's Critter | Find the hidden animal with yes-or-no questions | 10 |
+| Jake's Leftovers | Pack 14 words into three groups, then link the two left over | 12 |
+| Jake's Line-Up | Put eight things in order | 24 |
+| Jake's Postcard | Work out which city a smudged postcard came from | 6 |
+| Jake's Shelf | Put nine things in the right spots, using clues | 5 |
+| Jake's Slice | Judge how much of each bake is left | 100 |
+| Jake's Stretch | Name things. Longer answers score more | 50 |
+| Jake's Tune | Play back a short tune by ear | 5 |
+| Jake's Yard Sale | Work out five prices from the deals | 10 |
+
+When someone finishes, the bot posts their score in the channel without giving anything away, with a **Play** button for everyone else. It also mentions a streak if they've played several days in a row. `/gamescores` shows today's results and everyone's totals.
+
+- **Scores** are saved in `data/daily/`, one file for each game.
+- **To change a game,** edit its folder in `games/daily/` and restart the bot. The settings are at the top of `game.py`. Most of the words, places and facts are in a file of their own, and the top of that file says how to add more.
+- **To remove a game,** take its folder out of `games/daily/` and restart the bot.
+- **To add a game,** make a folder with a `game.py`, `page.js` and `page.css`. The top of `games/daily_game.py` explains what goes in them, and the ten games are there to copy from.
+
+### Trying the games without Discord
+
+This opens all the games in your browser, on this computer only. You get new puzzles each time you start it, and nothing is saved. It doesn't start the bot, so it's fine to use while the bot runs somewhere else. It does need the `.venv` folder from the bot's first start.
+
+On Windows:
+
+```powershell
+.venv\Scripts\python -m games.preview
+```
+
+On a Mac:
+
+```bash
+.venv/bin/python -m games.preview
+```
+
+Then open http://127.0.0.1:8770, and press Ctrl+C in the terminal when you're done.
 
 ## Event reminders
 
@@ -135,10 +180,12 @@ cogs/reminders.py event reminders
 cogs/fun.py       joke commands
 cogs/word.py      Jake's Word: commands and results
 cogs/stack.py     Jake's Stack: commands and results
-games/            both games: rules, word list and the pop-out window
+cogs/daily.py     the other daily games: commands and results
+games/            the games' rules, word lists and pop-out window
+games/daily/      a folder for each of the ten newer games
 cogs/_template.py copy this to add your own commands
 .env              your token and server ID (secret - don't share)
-data/             sent reminders and word game scores (created by the bot)
+data/             sent reminders and game scores (created by the bot)
 start.bat         sets up and runs the bot on Windows
 start.sh          sets up and runs the bot in a Mac/Linux Terminal
 macos_service.sh  runs the bot in the background on a Mac, starting at boot

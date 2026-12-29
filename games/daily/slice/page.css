@@ -1,0 +1,72 @@
+/* Jake's Slice: a pastel bakery counter under a striped awning. */
+
+#daily.g-slice {
+  --bg: #e4f5ee;
+  --ink: #4a2c2a;
+  --soft: #74504d;
+  --card: #ffffff;
+  --edge: #f0b7c6;
+  --accent: #b92c5a;
+  --on-accent: #ffffff;
+  --awning: calc(var(--top) + 16px); /* how far down the stripes go before the scallops */
+  padding-top: calc(var(--top) + 48px);
+  /* Scallops, then stripes, then the wall. "local" makes them scroll away with the page. */
+  background:
+    radial-gradient(circle at 14px 0, #f0859f 13.5px, transparent 14px) 0 var(--awning) / 56px 15px repeat-x local,
+    radial-gradient(circle at 42px 0, #ffffff 13.5px, transparent 14px) 0 var(--awning) / 56px 15px repeat-x local,
+    linear-gradient(90deg, #f0859f 50%, #ffffff 50%) 0 0 / 56px var(--awning) repeat-x local,
+    var(--bg);
+}
+
+#daily.g-slice .card { padding: 16px; background: var(--card); border: 2px solid var(--edge); border-radius: 22px; box-shadow: 0 6px 0 #cfe6dc; text-align: center; }
+#daily.g-slice .number { display: inline-block; padding: 2px 12px; background: #fde3ea; border-radius: 99px; font-size: 14px; font-weight: 700; }
+#daily.g-slice h2 { margin-top: 6px; font-size: 23px; line-height: 1.2; }
+#daily.g-slice .visitor { margin-top: 2px; font-size: 15px; }
+#daily.g-slice .visitor span { margin-right: 6px; }
+
+/* The counter, seen from above. */
+#daily.g-slice .scene { margin-top: 12px; padding: 12px; background: linear-gradient(#fff3c9, #ffe9a8); border-bottom: 6px solid #f3cf78; border-radius: 16px; }
+#daily.g-slice svg { display: block; width: 100%; }
+#daily.g-slice .scene svg { max-width: max(220px, min(300px, 44vh)); margin: 0 auto; }
+#daily.g-slice .hint { margin-top: 8px; font-size: 14px; }
+
+#daily.g-slice .ask { display: block; margin-top: 12px; font-size: 18px; font-weight: 700; }
+#daily.g-slice .amount { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; font-size: 28px; font-weight: 700; }
+#daily.g-slice .amount input { width: 84px; height: 50px; padding: 0; font-size: 30px; font-weight: 700; text-align: center; background: #fff7f9; border: 2px solid #a8677a; border-radius: 12px; }
+#daily.g-slice .amount input::placeholder { color: var(--soft); opacity: 1; }
+
+/* The slider: a stick of candy with a big round handle. */
+#daily.g-slice input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 6px 0 0; background: none; border-radius: 22px; cursor: pointer; touch-action: pan-y; }
+#daily.g-slice input[type="range"]::-webkit-slider-runnable-track { height: 14px; border: 2px solid #a8677a; border-radius: 7px; background: repeating-linear-gradient(115deg, #fbc9d6 0 10px, #ffffff 10px 20px); }
+#daily.g-slice input[type="range"]::-moz-range-track { height: 10px; border: 2px solid #a8677a; border-radius: 7px; background: repeating-linear-gradient(115deg, #fbc9d6 0 10px, #ffffff 10px 20px); }
+#daily.g-slice input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -12px; border: 4px solid #ffffff; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+#daily.g-slice input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px solid #ffffff; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+#daily.g-slice .ends { display: flex; justify-content: space-between; font-size: 14px; }
+
+/* Before they've picked a number, the button says so, so keep it easy to read. */
+#daily.g-slice #d-game button.main:disabled { color: var(--soft); background: #f7e2e8; opacity: 1; }
+
+/* ---- after a guess ---- */
+
+#daily.g-slice .verdict { margin-top: 14px; font-size: 21px; font-weight: 700; outline-offset: 4px; }
+#daily.g-slice .bars { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; margin-top: 8px; text-align: left; }
+#daily.g-slice .bars b { min-width: 2.6em; text-align: right; }
+#daily.g-slice .bar { height: 26px; padding: 2px; background: #fff7f9; border: 2px solid #a8677a; border-radius: 9px; overflow: hidden; }
+#daily.g-slice .bar i { display: block; height: 100%; border-radius: 5px; }
+#daily.g-slice .bar.left i { background: var(--bake); border-right: 4px solid var(--ink); }
+#daily.g-slice .bar.you i { background: repeating-linear-gradient(115deg, #d98aa2 0 5px, #ffffff 5px 10px); border-right: 4px solid var(--accent); }
+#daily.g-slice .card .bar i { animation: slice-fill 0.7s ease-out; }
+@keyframes slice-fill { from { width: 0; } }
+
+#daily.g-slice .bakes { list-style: none; padding: 0; display: grid; gap: 10px; }
+#daily.g-slice .card + .bakes { margin-top: 18px; }
+#daily.g-slice .bakes li { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 12px 10px 10px; background: var(--card); border: 2px solid var(--edge); border-radius: 18px; }
+#daily.g-slice .bakes h3 { font-size: 16px; line-height: 1.2; }
+#daily.g-slice .bakes .bars { gap: 3px 8px; margin: 4px 0; font-size: 14px; }
+#daily.g-slice .bakes .bar { height: 16px; padding: 1px; border-radius: 6px; }
+
+#daily.g-slice #d-end { border-width: 2px; border-radius: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #daily.g-slice .card .bar i { animation: none; }
+}
