@@ -10,7 +10,9 @@ in games/word_page/.
 It only listens on this computer. A tunnel (see the README) lets Discord reach it.
 """
 
+import hashlib
 import logging
+import re
 import secrets
 import time
 from pathlib import Path
@@ -83,7 +85,13 @@ class WordWindow:
     async def page(self, _: web.Request) -> web.Response:
         html = (PAGE / "index.html").read_text(encoding="utf-8")
         html = html.replace('data-app="APP_ID"', f'data-app="{self.cog.bot.application_id}"')
-        return web.Response(text=html, content_type="text/html", headers={"Cache-Control": "no-cache"})
+        # Discord can hold on to old copies of the other files, which breaks the page after an update.
+        # Adding ?v=... that changes with the file's contents makes it fetch the new one.
+        html = re.sub(r'(?<=href="|\ssrc=")[a-z]+\.(?:css|js)(?=")', self.versioned, html)
+        return web.Response(text=html, content_type="text/html", headers={"Cache-Control": "no-store"})
+
+    def versioned(self, name: re.Match) -> str:
+        return f"{name[0]}?v={hashlib.sha256((PAGE / name[0]).read_bytes()).hexdigest()[:12]}"
 
     async def file(self, request: web.Request) -> web.FileResponse:
         # Only the files listed in start() get here.
