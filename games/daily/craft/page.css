@@ -1,0 +1,115 @@
+/* Jake's Craft: a workbench in a grassy field, with the recipes laid out in little square trays. */
+
+#daily.g-craft {
+  --bg: #2f4a24;
+  --ink: #fdf6e6;
+  --soft: #d5dfc0;
+  --card: #4a3322;
+  --edge: #7d5a3b;
+  --accent: #f3c62f;
+  --on-accent: #2a1c10;
+  --tray: #d8c8a8;
+  --dark: #2a1c10; /* text and lines on light squares */
+  background:
+    linear-gradient(90deg, #ffffff0a 50%, #0000 0) 0 0 / 64px 64px,
+    linear-gradient(#ffffff0a 50%, #0000 0) 0 0 / 64px 64px,
+    var(--bg);
+}
+#daily.g-craft #d-end { border-width: 3px; border-radius: 6px; }
+
+/* ---- the squares ---- */
+
+#daily.g-craft .cr-grid { --size: 46px; flex: none; display: grid; grid-template-columns: repeat(3, var(--size)); gap: 3px; }
+#daily.g-craft .cr-square { position: relative; width: var(--size); height: var(--size); display: grid; place-items: center; background: var(--tray); border: 2px solid; border-color: #8a7552 #f7edd6 #f7edd6 #8a7552; border-radius: 3px; color: var(--dark); }
+#daily.g-craft .cr-square svg { display: block; width: 84%; height: 84%; }
+#daily.g-craft .cr-square i { font-style: normal; font-weight: 800; font-size: calc(var(--size) * 0.45); line-height: 1; }
+#daily.g-craft .cr-square b { position: absolute; right: -3px; bottom: -3px; width: 18px; height: 18px; display: grid; place-items: center; background: #ffffff; border: 2px solid currentColor; border-radius: 3px; font-size: 12px; line-height: 1; }
+#daily.g-craft .cr-right { background: #74c95e; border-color: #1d6a1d; color: #14500f; }
+#daily.g-craft .cr-near { background: #ffc94a; border-color: #8f5c00; color: #6b4300; }
+#daily.g-craft .cr-wrong { background: #9d938d; border-color: #453d39; color: #2e1a17; }
+#daily.g-craft .cr-filled { background: repeating-linear-gradient(135deg, #f0dfb8 0 5px, #e2cd9c 5px 10px); border: 2px dashed #8f5c00; color: #6b4300; }
+#daily.g-craft .cr-empty { background: #b9a888; border-color: #6e5d40; color: #40331e; }
+
+/* ---- the secret recipe ---- */
+
+#daily.g-craft .cr-table { padding: 14px 16px 16px; background: repeating-linear-gradient(#0000 0 42px, #2a1c1059 42px 44px), var(--card); border: 3px solid var(--edge); border-radius: 6px; box-shadow: 0 6px 0 #1c2d15; scroll-margin-top: calc(var(--top) + 12px); }
+#daily.g-craft .cr-table h2 { font-size: 19px; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+#daily.g-craft .cr-bench { margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+#daily.g-craft .cr-bench .cr-grid { --size: 54px; }
+#daily.g-craft .cr-arrow { flex: none; width: 34px; fill: var(--tray); }
+#daily.g-craft .cr-result { --size: 66px; width: 84px; display: grid; justify-items: center; gap: 6px; font-size: 14px; font-weight: 700; text-align: center; }
+#daily.g-craft .cr-recipe { margin-top: 10px; text-align: center; font-size: 15px; }
+
+#daily.g-craft .cr-hints { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#daily.g-craft .cr-hints p { padding: 6px 10px; display: grid; align-content: start; background: #2a1c10b3; border-radius: 4px; font-size: 14px; }
+#daily.g-craft .cr-hints span { color: #e3d3b6; }
+#daily.g-craft .cr-hints .cr-known b { color: #ffdc6b; font-size: 16px; }
+#daily.g-craft .cr-chips { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+#daily.g-craft .cr-chips span { padding: 2px 8px 2px 4px; display: inline-flex; align-items: center; gap: 5px; background: var(--tray); color: var(--dark); border-radius: 4px; font-weight: 600; }
+#daily.g-craft .cr-chips svg { width: 22px; height: 22px; }
+#daily.g-craft .cr-chips em { font-style: normal; }
+/* Only pictures here, because this list gets long. Screen readers still get the names. */
+#daily.g-craft .cr-not span { position: relative; padding: 3px; background: #8f8580; }
+#daily.g-craft .cr-not span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, #0000 46%, #2a1c10 46% 54%, #0000 54%); border-radius: 4px; }
+#daily.g-craft .cr-not em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- guessing ---- */
+
+#daily.g-craft .cr-picker { margin-top: 20px; scroll-margin-top: calc(var(--top) + 12px); }
+#daily.g-craft .cr-picker label { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+#daily.g-craft .cr-picker label span { color: var(--soft); }
+#daily.g-craft .cr-box { display: flex; gap: 8px; margin-top: 6px; }
+#daily.g-craft .cr-box input { flex: 1; min-width: 0; height: 50px; padding: 0 12px; background: #fffaf0; color: var(--dark); border: 3px solid var(--edge); border-radius: 6px; font-size: 17px; }
+#daily.g-craft .cr-box input::placeholder { color: #6d5a45; opacity: 1; }
+#daily.g-craft .cr-box .main { width: auto; min-width: 88px; min-height: 50px; margin: 0; padding: 0 16px; border-radius: 6px; }
+#daily.g-craft .cr-found { list-style: none; padding: 0; margin-top: 8px; max-height: 318px; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 2px; background: var(--edge); border-radius: 6px; }
+#daily.g-craft .cr-found:not(:empty) { border: 2px solid var(--edge); }
+#daily.g-craft .cr-found button { width: 100%; min-height: 60px; padding: 5px 10px 5px 6px; display: flex; align-items: center; gap: 12px; background: #fffaf0; color: var(--dark); border-radius: 0; text-align: left; }
+#daily.g-craft .cr-found button:hover, #daily.g-craft .cr-found button:focus-visible { background: #ffe9a6; filter: none; }
+#daily.g-craft .cr-found button:focus-visible { outline: 3px solid #2f4a24; outline-offset: -3px; }
+#daily.g-craft .cr-found .cr-grid { --size: 16px; gap: 1px; }
+#daily.g-craft .cr-found .cr-square { border-width: 0; border-radius: 1px; background: #e3d5b7; }
+#daily.g-craft .cr-found .cr-square svg { width: 100%; height: 100%; }
+#daily.g-craft .cr-found .cr-square i { display: none; }
+#daily.g-craft .cr-label { min-width: 0; display: grid; overflow-wrap: anywhere; line-height: 1.25; }
+#daily.g-craft .cr-label small { color: #6a5743; font-size: 14px; font-weight: 400; }
+#daily.g-craft .cr-found .cr-out { background: #d9cfc0; }
+#daily.g-craft .cr-out small { color: #8a1f12; font-weight: 700; }
+#daily.g-craft .cr-hint { min-height: 1.5em; margin: 8px 0; font-size: 15px; font-weight: 700; }
+
+/* On a phone, room to scroll the list up above the keyboard. */
+@media (pointer: coarse) {
+  #daily.g-craft:has(.cr-box input:focus) { padding-bottom: 80vh; }
+}
+
+/* ---- the guesses ---- */
+
+#daily.g-craft .cr-table + .cr-guesses { margin-top: 20px; }
+#daily.g-craft .cr-key { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--soft); font-size: 14px; }
+#daily.g-craft .cr-key span { display: inline-flex; align-items: center; gap: 5px; }
+#daily.g-craft .cr-key .cr-square { --size: 20px; font: 800 13px/1 system-ui, sans-serif; }
+#daily.g-craft .cr-guesses ol { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 10px; }
+#daily.g-craft .cr-guesses ol > li { padding: 12px; display: flex; align-items: center; gap: 14px; background: var(--card); border: 3px solid var(--edge); border-radius: 6px; scroll-margin: 12px; }
+#daily.g-craft .cr-guesses ol > .cr-won { border-color: #74c95e; }
+#daily.g-craft .cr-words { flex: 1; min-width: 0; display: grid; gap: 5px; overflow-wrap: anywhere; line-height: 1.3; }
+#daily.g-craft .cr-words > b { font-size: 18px; }
+#daily.g-craft .cr-words ul { list-style: none; padding: 0; display: grid; gap: 3px; font-size: 15px; }
+#daily.g-craft .cr-words ul li { display: flex; align-items: baseline; gap: 7px; }
+#daily.g-craft .cr-sign { flex: none; width: 18px; height: 18px; display: inline-grid; place-items: center; border: 1px solid; border-radius: 3px; font-size: 12px; font-weight: 800; line-height: 1; }
+#daily.g-craft .cr-words small { color: #e3d3b6; font-size: 14px; }
+#daily.g-craft .cr-legal { margin-top: 22px; color: var(--soft); font-size: 13px; text-align: center; }
+
+@media (max-width: 359px) {
+  #daily.g-craft .cr-table { padding-inline: 10px; }
+  #daily.g-craft .cr-bench { gap: 8px; }
+  #daily.g-craft .cr-bench .cr-grid { --size: 46px; }
+  #daily.g-craft .cr-arrow { width: 24px; }
+  #daily.g-craft .cr-result { --size: 56px; width: 72px; }
+  #daily.g-craft .cr-guesses ol > li { padding: 10px; gap: 10px; }
+  #daily.g-craft .cr-guesses .cr-grid { --size: 38px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #daily.g-craft .cr-fresh .cr-square { animation: cr-drop 0.3s ease-out backwards; animation-delay: calc(var(--i) * 70ms); }
+}
+@keyframes cr-drop { from { transform: scale(0.4); opacity: 0; } }

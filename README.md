@@ -32,7 +32,7 @@ Every command works two ways:
 | `/stack` | `@JakeBot stack` | Plays today's Jake's Stack (see below) |
 | `/stackscores` | `@JakeBot stackscores` | Shows today's Jake's Stack results and totals |
 | `/play` | `@JakeBot play` | Opens a menu with all the daily games (see below) |
-| `/play game:` | `@JakeBot play tune` | Opens one of the [ten newer games](#more-daily-games) |
+| `/play game:` | `@JakeBot play tune` | Opens one of the [eleven newer games](#more-daily-games) |
 | `/gamescores game:` | `@JakeBot gamescores tune` | Shows today's results and totals for one of them |
 | `/help` | `@JakeBot help` | Lists all commands |
 
@@ -114,11 +114,12 @@ Type `/stack` to play. It opens in the same pop-out window as Jake's Word, so [s
 
 ## More daily games
 
-Ten more games, each with a new puzzle every day at midnight Pacific time. Type `/play` for a menu with all of them, or `/play game:` to go straight to one. They open in the same pop-out window as Jake's Word, so [set that up](#setting-up-the-pop-out-window) first.
+Eleven more games, each with a new puzzle every day at midnight Pacific time. Type `/play` for a menu with all of them, or `/play game:` to go straight to one. They open in the same pop-out window as Jake's Word, so [set that up](#setting-up-the-pop-out-window) first.
 
 | Game | What you do | Best score |
 |---|---|---|
 | Jake's Chain | Link words that fit the theme by their last letters | 15 |
+| Jake's Craft | Guess the secret Minecraft item by comparing crafting recipes | 6 |
 | Jake's Critter | Find the hidden animal with yes-or-no questions | 10 |
 | Jake's Leftovers | Pack 14 words into three groups, then link the two left over | 12 |
 | Jake's Line-Up | Put eight things in order | 24 |
@@ -133,8 +134,9 @@ When someone finishes, the bot posts their score in the channel without giving a
 
 - **Scores** are saved in `data/daily/`, one file for each game.
 - **To change a game,** edit its folder in `games/daily/` and restart the bot. The settings are at the top of `game.py`. Most of the words, places and facts are in a file of their own, and the top of that file says how to add more.
+- **Jake's Craft** has 282 items, with recipes checked against Minecraft Java Edition 26.1.2 and 26.4.1. After a big Minecraft update, check `recipes.txt` in its folder for changes. The pictures were drawn for this game, and it isn't an official Minecraft product.
 - **To remove a game,** take its folder out of `games/daily/` and restart the bot.
-- **To add a game,** make a folder with a `game.py`, `page.js` and `page.css`. The top of `games/daily_game.py` explains what goes in them, and the ten games are there to copy from.
+- **To add a game,** make a folder with a `game.py`, `page.js` and `page.css`. The top of `games/daily_game.py` explains what goes in them, and the others are there to copy from.
 
 ### Midnight summary
 
@@ -193,7 +195,7 @@ cogs/stack.py     Jake's Stack: commands and results
 cogs/daily.py     the other daily games: commands and results
 cogs/summary.py   the midnight summary of everyone's results
 games/            the games' rules, word lists and pop-out window
-games/daily/      a folder for each of the ten newer games
+games/daily/      a folder for each of the eleven newer games
 cogs/_template.py copy this to add your own commands
 .env              your token and server ID (secret - don't share)
 data/             sent reminders, summaries and game scores (created by the bot)
