@@ -136,6 +136,16 @@ When someone finishes, the bot posts their score in the channel without giving a
 - **To remove a game,** take its folder out of `games/daily/` and restart the bot.
 - **To add a game,** make a folder with a `game.py`, `page.js` and `page.css`. The top of `games/daily_game.py` explains what goes in them, and the ten games are there to copy from.
 
+### Midnight summary
+
+Just after midnight Pacific time, when the new games arrive, the bot posts everyone's results from the day before. It covers all the games, including Jake's Word and Jake's Stack, with a 👑 for the best score in each and the number of days in a row that someone in the server has finished a game.
+
+- It goes in the channel where someone last finished a game, or in `#general` if the bot can't post there. To always use the same channel, set `CHANNEL` at the top of `cogs/summary.py` and restart the bot.
+- Nobody gets pinged, and it doesn't buzz anyone's phone.
+- If nobody finished a game that day, there's no post.
+- If the bot is off at midnight, it posts when it's back, as long as it's still the next day.
+- To see how today's looks so far and where it will go, type `/summary` (admins only).
+
 ### Trying the games without Discord
 
 This opens all the games in your browser, on this computer only. You get new puzzles each time you start it, and nothing is saved. It doesn't start the bot, so it's fine to use while the bot runs somewhere else. It does need the `.venv` folder from the bot's first start.
@@ -181,11 +191,12 @@ cogs/fun.py       joke commands
 cogs/word.py      Jake's Word: commands and results
 cogs/stack.py     Jake's Stack: commands and results
 cogs/daily.py     the other daily games: commands and results
+cogs/summary.py   the midnight summary of everyone's results
 games/            the games' rules, word lists and pop-out window
 games/daily/      a folder for each of the ten newer games
 cogs/_template.py copy this to add your own commands
 .env              your token and server ID (secret - don't share)
-data/             sent reminders and game scores (created by the bot)
+data/             sent reminders, summaries and game scores (created by the bot)
 start.bat         sets up and runs the bot on Windows
 start.sh          sets up and runs the bot in a Mac/Linux Terminal
 macos_service.sh  runs the bot in the background on a Mac, starting at boot

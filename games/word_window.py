@@ -207,6 +207,8 @@ class WordWindow:
             await player.channel.send(**result)
         except discord.HTTPException as error:
             log.warning("Couldn't post a game result: %s", error)
+        else:
+            self.cog.bot.dispatch("game_result", player.channel)  # cogs/summary.py posts the day's summary there
 
     def describe(self, player: Player, note: str = "") -> dict:
         """Everything the page needs to draw the board. The word is only in it once they've finished."""
